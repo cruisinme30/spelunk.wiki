@@ -14,22 +14,30 @@ flowchart LR
   D --> IX[("Index on disk")]
 ```
 
-## Start here
+## Use it
 
-| I want to… | Read |
-| --- | --- |
-| Install it and run my first search | [[Getting Started]] |
-| Learn every operator and rule | [[Query Language]] |
-| Learn the keys, suggestions and previews | [[Using the Panel]] |
-| Know what happens on errors, empty results, indexing or no Git | [[How Searches Behave]] |
-| Change a setting or find a command | [[Settings and Commands]] |
-| See how the pieces fit | [[Architecture Overview]] |
-| Follow one keystroke end to end | [[Search Flow]] |
-| Find the code for something | [[Daemon]] · [[Extension Host]] · [[Webview]] |
-| Know the rules I must not break | [[Invariants]] |
-| See what the product looks like | [[Screens]] |
-| Know why it was built this way | [[Decisions]] |
-| Build, test or release | [[Contributing]] · [[Testing]] |
+- [[Getting Started]]: install, first run, first searches
+- [[Query Language]]: every operator and rule
+- [[Using the Panel]]: keys, suggestions, recent queries, previews
+- [[How Searches Behave]]: errors, empty results, indexing, folders without Git
+- [[Settings and Commands]]
+
+## See it
+
+- [[Screens]]: all 22 design mocks, with the built panel beside them
+
+## Understand it
+
+- [[Architecture Overview]]: the three processes and who owns what
+- [[Search Flow]]: one keystroke, end to end
+- [[Protocol]] and [[Indexing]]
+- Code map: [[Daemon]] · [[Extension Host]] · [[Webview]]
+
+## Change it
+
+- [[Invariants]]: rules a change must not break
+- [[Decisions]]: why it was built this way
+- [[Contributing]] and [[Testing]]
 
 ## In the repo
 
