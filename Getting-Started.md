@@ -6,12 +6,15 @@ workspace. Everything is indexed and searched on your machine; nothing is sent a
 
 ## Install
 
-There is no Marketplace release yet. Build and install the `.vsix` from a clone of the repo:
+Spelunk isn't on the Marketplace yet. Download the `.vsix` for your platform (macOS, Linux or Windows, x64 or arm64)
+from the [latest release](https://github.com/cruisinme30/spelunk/releases/latest) and run
+**Extensions: Install from VSIX…** in VS Code, or from a terminal:
 
 ```sh
-npm install && npm run package
-code --install-extension out/spelunk-*.vsix
+code --install-extension spelunk-1.0.0-darwin-arm64.vsix
 ```
+
+To build it from a clone instead, see [Contributing](Contributing).
 
 It works the same in desktop VS Code and code-server.
 
