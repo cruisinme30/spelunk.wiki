@@ -1,0 +1,1 @@
+Source of truth for code-level detail: [ARCHITECTURE.md](https://github.com/cruisinme30/unified-search/blob/main/ARCHITECTURE.md) · [docs/](https://github.com/cruisinme30/unified-search/blob/main/docs/README.md) · [Design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F)
