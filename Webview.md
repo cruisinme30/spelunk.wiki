@@ -9,6 +9,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, results, preview |
 | [`operators.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
 | [`queryEdit.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/queryEdit.ts) | Pure text edits behind fix-its, the Aa / ab / .* toggles and the repo menu |
+| [`pinnedQueries.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/pinnedQueries.ts) | What starring, naming, unpinning and removing an empty-box query change, and the message for the host |
 | [`helpPage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpPage.ts), [`helpContent.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpContent.ts) | The help page; its examples are data, and a test runs each one against the real daemon |
 | [`welcomePage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/welcomePage.ts) | First run: shortcut choice, what to index, per-repo progress |
 

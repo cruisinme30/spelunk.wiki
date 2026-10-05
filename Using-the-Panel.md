@@ -9,6 +9,9 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 
 - **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
   and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`).
+- **Pinned queries** above them: the **☆** on a recent query pins it and asks for an optional name (↵ saves it, Esc
+  skips it). The pencil renames a pin, and the filled **★** or ⇧⌫ unpins it. Pins live in `ui.pinnedQueries`
+  ([mock 31](Discovering-Operators#31-pinned-queries-star-a-recent-query-name-it-keep-it-on-top)).
 - **The operator sheet** on the right, or below the recent queries in a narrow panel: click an operator to insert it.
   Press `?` in an empty box to scroll it into view.
 - **The divider** between them: drag it, or focus it and press ← →. Double-click resets it. The width is remembered.
@@ -55,12 +58,12 @@ After you open a result the panel hides (`open.closeOnOpen`), except when opened
 | Key | Does |
 | --- | --- |
 | ⌘P or your chosen key | Open search |
-| ↑ ↓ | Move through suggestions, recent queries or results |
+| ↑ ↓ | Move through suggestions, pinned and recent queries, or results |
 | Tab | Insert the selected suggestion |
 | ↵ / ⌘↵ | Open the result / open it to the side |
 | ⌘. | Apply the first suggested fix |
 | ? | Show the operator sheet (in an empty box) |
-| ⇧⌫ | Remove the selected recent query (in an empty box) |
+| ⇧⌫ | Remove the selected recent query, or unpin the selected pin (in an empty box) |
 | F4 / ⇧F4 | Next / previous result, without reopening the panel |
 | Esc | Close the repo menu or suggestions, then close the panel |
 

@@ -23,6 +23,7 @@ How you learn the language without leaving the box.
 | 4 | [Empty box: recent queries + operator sheet](Discovering-Operators#4-empty-box-recent-queries--operator-sheet) | `empty-box` | M2 | ✓ screenshot |
 | 5 | [Autocomplete: operators](Discovering-Operators#5-autocomplete-operators) | `operator-suggestions` | M2 | ✓ screenshot |
 | 6 | [Autocomplete: author values](Discovering-Operators#6-autocomplete-author-values) | `value-suggestions` | M3 | ✓ screenshot |
+| 31 | [Pinned queries: star a recent query, name it, keep it on top](Discovering-Operators#31-pinned-queries-star-a-recent-query-name-it-keep-it-on-top) | `pinned-queries` | 1.1 | ✓ screenshot |
 
 ## [[Operators in Action|Operators in Action]]
 

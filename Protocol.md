@@ -20,6 +20,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `result.open` | Opens the file at the line, or the commit diff |
 | `results.more` | Loads the next page |
 | `panel.close` | Hides the panel, keeps the query |
+| `pinned.save` / `pinned.remove` | Pins, renames or unpins a query in `spelunk.ui.pinnedQueries` |
 
 | Host → webview | Drives |
 | --- | --- |
@@ -27,7 +28,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
-| `state.restore` | Reopening where you left off |
+| `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |
 
 ## Extension host ↔ daemon
 
