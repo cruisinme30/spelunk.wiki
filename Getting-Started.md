@@ -41,6 +41,7 @@ The welcome page opens once, after installing (**Spelunk: Show Welcome** opens i
 | `author:jane timeout` | Jane's commits that mention `timeout` in a changed line or the message |
 | `message:"fix flaky"` | Commits whose message says "fix flaky" |
 | `since:2w timeout` | Files changed in the last two weeks that contain `timeout` |
+| `since:2026-09 until:2026-09 timeout` | Files last changed in September 2026 that contain `timeout` |
 
 Click a result to preview it, press ↵ to open it at the match, and F4 to jump to the next one later.
 

@@ -33,7 +33,7 @@ The planner sends each query to **exactly one** engine:
 
 | Query has… | Engine | Results |
 | --- | --- | --- |
-| Text, `file:`, `language:`, `symbol:`, `type:file`, `since:` | Working tree (`trigram`) | File names, code lines, symbol definitions |
+| Text, `file:`, `language:`, `symbol:`, `type:file`, `since:`, `until:` | Working tree (`trigram`) | File names, code lines, symbol definitions |
 | `author:`, `message:`, `type:commit` | History (`history`) | Commits whose changed lines or message match |
 | `type:added`, `type:removed` | History (`history`) | Commits whose added (or removed) lines match |
 

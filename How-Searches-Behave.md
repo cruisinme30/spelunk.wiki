@@ -25,6 +25,7 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `sinse:6m timeout` | Unknown operator | The nearest one: `since:6m` |
 | `wibble:x y` | Unknown operator, nothing close | Quote it: `"wibble:x"` |
 | `since:6x`, `count:-1`, `lang:pyhton` | Bad value | A valid one: `since:30d`, `count:50`, `lang:python` |
+| `since:2026-02-30`, `until:2026-13` | Not a date: February 2026 has 28 days; months go from 01 to 12 | The nearest date: `since:2026-02-28`, `until:2026-12` |
 | `author:` | `author:` needs a value | |
 | `author:/j.*/` | `author:` takes a name, not a regex | |
 | `(case:yes a) OR b` | `case:` applies to the whole query | Move it out: `case:yes ((a) OR b)` |
@@ -45,7 +46,8 @@ Warnings don't stop the search; they flag something you probably didn't mean.
 | --- | --- | --- |
 | `daemon\|search` | The pipe is matched literally | `daemon OR search`, or `/daemon\|search/` |
 | `since:30m` | `m` means months (warned above 12m) | `since:30min` |
-| `type:commit /\d+/` | The regex has no 3-character literal, so every commit is scanned | None; add `author:`, `since:` or `file:` to narrow it |
+| `since:2026-09 until:2026-08` | `until:` ends before `since:` starts, so nothing can match both | None |
+| `type:commit /\d+/` | The regex has no 3-character literal, so every commit is scanned | None; add `author:`, `since:`, `until:` or `file:` to narrow it |
 
 ## When nothing is found
 

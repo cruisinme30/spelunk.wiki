@@ -24,6 +24,10 @@ Screen id `since-values` · milestone M2
 
 </details>
 
+`until:` offers the same windows, each saying when it ends instead of when it starts: `2w` reads "More than 2 weeks
+ago · Before Sat, Sep 19", with how many files haven't changed since, under the headings Calendar days, Hours ago and
+Longer ago. Neither suggests dates; type one (`2026-09-30` or `2026-09`) and it's checked as you go.
+
 ## 21 Values: file types and folders for `f:`
 
 Screen id `path-values` · milestone M2

@@ -84,7 +84,8 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | `file:` | `f:` | A regex on the path (`\.go$`) or a glob (`*.go`, `src/**/*.ts`) | `file:_test\.py$ timeout` | Both |
 | `repo:` | `r:` | A regex (`^web`) or a glob (`web-*`) on the repo name | `repo:payments retry` | Both |
 | `language:` | `l:` | A language or alias: `python`, `py`, `ts`, `golang` | `language:python retry` | Both |
-| `since:` | `d:` | `today`, `yesterday`, or a number + `min`, `h`, `d`, `w`, `m` (months), `y` | `since:2w timeout` | Both |
+| `since:` | `d:` | `today`, `yesterday`, a number + `min`, `h`, `d`, `w`, `m` (months), `y`, or a date: `2026-09-30` (from that day's midnight) or `2026-09` (from the 1st) | `since:2w timeout` | Both |
+| `until:` | `u:` | `since:`'s values; keeps what is before the end of the day or month (`until:2026-09` is before October), or older than the length of time (`until:2w`) | `since:2026-09 until:2026-09 timeout` | Both |
 | `type:` | `t:` | `file` (names only), `code` (lines only), `commit` (switches to history), or `added` or `removed` (history, only the lines commits added or removed) | `type:file retry` | Both |
 | `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
 | `kind:` | `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | `kind:class symbol:Retry` | Files only |
@@ -127,7 +128,14 @@ when something went away. A note counts the commits that matched only elsewhere 
 by `type:added` · Search every changed line", which switches to `type:commit`). Operators
 marked "Both" adapt: `file:` keeps commits that changed a matching path, and `since:` keeps commits made in the
 window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
-changed now. `is:test` keeps commits' changes to test files too.
+changed now.
+
+`until:` is the other end of `since:`: `since:` keeps changes from when its value starts, `until:` keeps changes before
+its value ends. A day or a month counts in full, so `until:2026-09-30` and `until:2026-09` both keep everything
+before October 1, `until:yesterday` everything before today and `until:today` everything up to now. A length of
+time ends where `since:` would start: `until:2w` keeps what is older than two weeks. Together they make a range:
+`since:2026-09 until:2026-09` is September 2026. Dates and `today` are in your time zone, and a date that doesn't
+exist (`2026-02-30`) is an error that offers the nearest real one. `is:test` keeps commits' changes to test files too.
 
 A test file is one in a `test/`, `tests/`, `__tests__/`, `spec/`, `e2e/` or `testdata/` folder, or one named the
 way its language names tests: `client_test.go`, `test_client.py`, `client_test.py`, `conftest.py`,
