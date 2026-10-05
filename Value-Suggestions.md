@@ -28,4 +28,32 @@ Screen id `path-values` · milestone M2
 
 Screen id `other-values` · milestone M2
 
-<a href="images/mocks/OtherValues.png"><img src="images/mocks/OtherValues.png" alt="Mock 22: Values: repo:, lang:, type:, case:, count:, sym:, msg:" width="900"></a>
+One board on the canvas, switched by its operator tweak. Each operator's values:
+
+### `repo:`
+
+<a href="images/mocks/OtherValues-repo.png"><img src="images/mocks/OtherValues-repo.png" alt="Mock 22: values for repo:" width="900"></a>
+
+### `lang:`
+
+<a href="images/mocks/OtherValues-lang.png"><img src="images/mocks/OtherValues-lang.png" alt="Mock 22: values for lang:" width="900"></a>
+
+### `type:`
+
+<a href="images/mocks/OtherValues-type.png"><img src="images/mocks/OtherValues-type.png" alt="Mock 22: values for type:" width="900"></a>
+
+### `case:`
+
+<a href="images/mocks/OtherValues-case.png"><img src="images/mocks/OtherValues-case.png" alt="Mock 22: values for case:" width="900"></a>
+
+### `count:`
+
+<a href="images/mocks/OtherValues-count.png"><img src="images/mocks/OtherValues-count.png" alt="Mock 22: values for count:" width="900"></a>
+
+### `sym:`
+
+<a href="images/mocks/OtherValues-sym.png"><img src="images/mocks/OtherValues-sym.png" alt="Mock 22: values for sym:" width="900"></a>
+
+### `msg:`
+
+<a href="images/mocks/OtherValues-msg.png"><img src="images/mocks/OtherValues-msg.png" alt="Mock 22: values for msg:" width="900"></a>
