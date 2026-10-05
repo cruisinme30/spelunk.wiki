@@ -42,6 +42,7 @@ Each operator family on real results.
 | 26 | [`is:test` keeps test files](Operators-in-Action#26-istest-keeps-test-files) | `test-files` | 1.1 | ✓ screenshot |
 | 27 | [`author:` + `is:test` → the test changes in commits](Operators-in-Action#27-author--istest--the-test-changes-in-commits) | `test-history` | 1.1 | ✓ screenshot |
 | 28 | [`word:yes` keeps whole words](Operators-in-Action#28-wordyes-keeps-whole-words) | `whole-words` | 1.1 | ✓ screenshot |
+| 29 | [`case:smart` matches case when the query has a capital](Operators-in-Action#29-casesmart-matches-case-when-the-query-has-a-capital) | `smart-case` | 1.1 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 

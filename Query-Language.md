@@ -8,9 +8,19 @@ A query is words and operators. Results update as you type.
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
 
-Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting. A word also
+Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting; `case:smart`
+matches case only when the query has a capital letter. A word also
 matches inside longer words (`retry` finds `retryCount`) unless you add `word:yes`, press **ab**, or turn on the Whole
 Word setting.
+
+### Smart case
+
+With `case:smart`, or the Case Sensitive setting on `smart`, case matches only when what you search for has a capital
+letter: `retry` finds `retry`, `Retry` and `RETRY`, but `RetryPolicy` finds only `RetryPolicy`. As in ripgrep's
+`--smart-case`, only the text terms and the values of `symbol:` and `message:` count, not filters such as `file:` or
+`repo:`. In a regex only literal letters count, so `/\W+retry/`, `/\p{Lu}/`, `/[A-Z]/` and letters after `(?i)` don't
+make it match case. When smart case matches case, the panel says what that hid ("18 matches hidden by `case:smart` ·
+Ignore case").
 
 ### Whole words
 
@@ -50,7 +60,7 @@ still work.
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
-| `case:` | `c:` | `yes` or `no` | `case:yes RetryPolicy` | Both |
+| `case:` | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
 | `word:` | `w:` | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
 | `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
 | `order:` | `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |

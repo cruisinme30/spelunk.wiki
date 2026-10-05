@@ -49,6 +49,7 @@ Warnings don't stop the search; they flag something you probably didn't mean.
 The panel says "No results" (or "No symbol is named …" for `symbol:`) and why:
 
 - `case:yes` is on, so capital letters have to match;
+- smart case matches case when the query has a capital letter;
 - `word:yes` is on, so only whole words match;
 - or filters hid results, listed below with their counts ("3 commits hidden by `-file:vendor/` · Show them");
 - otherwise, try fewer terms.

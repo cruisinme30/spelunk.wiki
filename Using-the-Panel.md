@@ -19,7 +19,7 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 | --- | --- |
 | **Suggestions** | From the first letter, matching operators (a one-letter short name lists its operator first). After an operator, up to 10 of its values: authors with commit counts and when they last committed, repos with their index state, languages, time windows with how many files changed, file types and folders, symbol names, commit-message words. Tab inserts one; `?` opens Help |
 | **Chips** under the box | How the query was read, operator by operator, and whether it searches **Working tree** or **Commit history** (`ui.showParsedQuery`) |
-| **Aa**, **ab** and **.\*** | Toggle `case:yes`, `word:yes` (whole words only) and regex on the text. They edit the query text, so what you see is what runs |
+| **Aa**, **ab** and **.\*** | Toggle `case:yes`, `word:yes` (whole words only) and regex on the text. They edit the query text, so what you see is what runs. Under smart case (`case:smart`, or the setting) **Aa** carries a dot and is pressed when the query's capital letters made case match; clicking it writes `case:no` or `case:yes` |
 | **All repos · N** | The repo menu: each repo with its index state. Pick one to scope the query (adds `repo:`); All repos removes it |
 | **Errors and warnings** | What's wrong, with fixes. ⌘. applies the first one; ⌘Z undoes it |
 

@@ -18,7 +18,7 @@ Search for "Spelunk" in Settings.
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F), or `none` |
-| `spelunk.caseSensitive` | `false` | Match case by default. A `case:` in the query always wins |
+| `spelunk.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. A `true` or `false` saved by an older version reads as `on` or `off`, and is rewritten that way |
 | `spelunk.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
 | `spelunk.defaultCount` | `500` | Results per page without `count:` |
 | `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |

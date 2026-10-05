@@ -160,3 +160,20 @@ Screen id `whole-words` · milestone 1.1
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/whole-words.png" alt="Built panel for whole-words" width="900">
 
 </details>
+
+## 29 `case:smart` matches case when the query has a capital
+
+Screen id `smart-case` · milestone 1.1
+
+`case:smart Retry` matches case because `Retry` has a capital letter: `RetryPolicy` and `RetryConfig`, but not
+`retry_policy` or `retry()`. **Aa** is pressed and carries a dot, which means smart case decided; its tooltip says
+which way. A note counts the matches that differed only in case, with **Ignore case**, which writes `case:no`. With
+the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without the `case smart` chip.
+
+<a href="images/mocks/SmartCase.png"><img src="images/mocks/SmartCase.png" alt="Mock 29: case:smart matches case when the query has a capital" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/smart-case.png" alt="Built panel for smart-case" width="900">
+
+</details>
