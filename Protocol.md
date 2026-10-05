@@ -28,7 +28,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | Host → webview | Drives |
 | --- | --- |
 | `parse.result` | Chips, errors, autocomplete, Aa, ab and .* toggles |
-| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes |
+| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it) |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |

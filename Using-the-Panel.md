@@ -42,6 +42,9 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
   whose file is gone shows **No longer exists**.
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
   removes the filter.
+- **Facets** above the results count them by repo, language and top folder (repo, author and month for commits).
+  Click a bucket to keep only it, Alt-click to leave it out; click a pressed or struck-through bucket to take its
+  filter back out. See [mock 30](Operators-in-Action#30-facets--counts-by-repo-language-and-folder-author-and-month-for-commits-narrow-the-results).
 
 | To | Do |
 | --- | --- |

@@ -178,6 +178,29 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 
 </details>
 
+## 30 Facets — counts by repo, language and folder (author and month for commits) narrow the results
+
+Screen id `result-facets` · milestone 1.1
+
+A row between the query chips and the results counts every result the search found, not just the page shown: by
+repo, language and top folder for file names and code, and by repo, author and month (newest first) for commits.
+Each facet shows its five biggest buckets, then **+N** for the rest. Click a bucket to keep only its results: it adds
+that bucket's filter to the query, such as `repo:payments-api`, `lang:python`, `f:^src/`, `author:"Jane Doe"` or, for a
+month, `since:2026-09 until:2026-09`. Alt-click (or Alt+Enter) adds the filter that leaves it out instead
+(`-repo:shared-libs`, or `-(since:2026-09 until:2026-09)`). A bucket the query keeps shows pressed; one it leaves out
+stays in the row, struck through, though it no longer finds anything. Clicking either takes its filter back out. The
+row hides when there's nothing to choose between, such as one repo and one language.
+
+<a href="images/mocks/Facets.png"><img src="images/mocks/Facets.png" alt="Mock 30: Facets — counts by repo, language and folder (author and month for commits) narrow the results" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/result-facets.png" alt="Built panel for result-facets" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/result-facets-commits.png" alt="Built panel for result-facets: commits, with an author kept and a repo left out" width="900">
+
+</details>
+
 ## 32 Replace in current files: preview every edit, then one undoable change
 
 Screen id `replace-in-files` · milestone 1.1

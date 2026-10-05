@@ -44,6 +44,7 @@ Each operator family on real results.
 | 27 | [`author:` + `is:test` → the test changes in commits](Operators-in-Action#27-author--istest--the-test-changes-in-commits) | `test-history` | 1.1 | ✓ screenshot |
 | 28 | [`word:yes` keeps whole words](Operators-in-Action#28-wordyes-keeps-whole-words) | `whole-words` | 1.1 | ✓ screenshot |
 | 29 | [`case:smart` matches case when the query has a capital](Operators-in-Action#29-casesmart-matches-case-when-the-query-has-a-capital) | `smart-case` | 1.1 | ✓ screenshot |
+| 30 | [Facets — counts by repo, language and folder (author and month for commits) narrow the results](Operators-in-Action#30-facets--counts-by-repo-language-and-folder-author-and-month-for-commits-narrow-the-results) | `result-facets` | 1.1 | ✓ screenshot |
 | 32 | [Replace in current files: preview every edit, then one undoable change](Operators-in-Action#32-replace-in-current-files-preview-every-edit-then-one-undoable-change) | `replace-in-files` | 1.1 | ✓ screenshot |
 | 33 | [Bare words find file names by their letters in order](Operators-in-Action#33-bare-words-find-file-names-by-their-letters-in-order) | `fuzzy-file-names` | 1.1 | ✓ screenshot |
 | 34 | [`type:added` finds the commits that added a line](Operators-in-Action#34-typeadded-finds-the-commits-that-added-a-line) | `added-removed-lines` | 1.1 | ✓ screenshot |
