@@ -1,4 +1,4 @@
-The 22 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
+The 23 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/mocks.md)).
 
 ## [[Core Query Modes|Core Query Modes]]
@@ -33,6 +33,7 @@ Each operator family on real results.
 | 10 | [`since:` on current files](Operators-in-Action#10-since-on-current-files) | `since-on-files` | M4 |  |
 | 11 | [`msg:"phrase"` + `repo:` + `count:`](Operators-in-Action#11-msgphrase--repo--count) | `message-repo-count` | M3 |  |
 | 12 | [`type:file` + `lang:`](Operators-in-Action#12-typefile--lang) | `file-names-only` | M2 | ✓ screenshot |
+| 23 | [Bare words match commit messages too](Operators-in-Action#23-bare-words-match-commit-messages-too) | `words-in-messages` | M3 |  |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 

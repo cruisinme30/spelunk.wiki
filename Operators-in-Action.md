@@ -53,3 +53,9 @@ Screen id `file-names-only` · milestone M2
 <img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/file-names-only.png" alt="Built panel for file-names-only" width="900">
 
 </details>
+
+## 23 Bare words match commit messages too
+
+Screen id `words-in-messages` · milestone M3
+
+<a href="images/mocks/MessageWords.png"><img src="images/mocks/MessageWords.png" alt="Mock 23: Bare words match commit messages too" width="900"></a>

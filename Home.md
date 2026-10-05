@@ -4,7 +4,7 @@
 author:jane file:.*test\.py$ timeout
 ```
 
-That finds Jane's commits that changed a Python test and added or removed `timeout`. Drop `author:` and the same
+That finds Jane's commits that changed a Python test and mention `timeout` in a changed line or the message. Drop `author:` and the same
 query searches today's files instead.
 
 ```mermaid
@@ -24,7 +24,7 @@ flowchart LR
 
 ## See it
 
-- [[Screens]]: all 22 design mocks, with the built panel beside them
+- [[Screens]]: all 23 design mocks, with the built panel beside them
 
 ## Understand it
 
