@@ -3,8 +3,8 @@
 | **Cancellation** | Every keystroke sends `$/cancelRequest` for the previous search. Daemon loops check `ctx.Done()`; the webview drops responses with an older `seq` |
 | **Offsets** | Every `Span`, `Range` and `Hit` counts UTF-16 code units, like JavaScript and VS Code |
 | **Regexes** | RE2 (Go `regexp`): linear time, no backreferences or lookaround |
-| **Limits** | Queries up to 1,000 characters; `count:all` stops at 50,000; a search returns what it has after 2 s |
-| **Crashes** | The host restarts the daemon up to 3 times a minute, then offers a Restart button |
+| **Limits** | Queries up to 1,000 characters; `count:all` stops at 50,000 and reports `truncated` |
+| **Crashes** | The host restarts the daemon after a pause that doubles from 200 ms to 30 s, at most 3 times a minute, then offers a Restart button |
 | **Observability** | `UNIFIED_SEARCH_TRACE=<file>` records the JSON-RPC transcript; the extension logs to the "Unified Search" output channel |
 | **Testing** | Each contract has its own tests, so a change breaks the cheapest layer first. See [[Testing]] |
 
