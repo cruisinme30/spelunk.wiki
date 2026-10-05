@@ -1,0 +1,49 @@
+**Unified Search** is a VS Code extension that replaces several searches with one box. Type a query and see, as you
+type, matching **file names**, **code lines**, **symbol definitions** and **Git commits** from every repo in your
+workspace. Everything is indexed and searched on your machine; nothing is sent anywhere.
+
+<img src="images/mocks/Main.png" alt="The search panel: file names and code matches for retry_policy, with a preview" width="900">
+
+## Install
+
+There is no Marketplace release yet. Build and install the `.vsix` from a clone of the repo:
+
+```sh
+npm install && npm run package
+code --install-extension out/unified-search-*.vsix
+```
+
+It works the same in desktop VS Code and code-server.
+
+## First run
+
+The welcome page opens once, after installing (**Unified Search: Show Welcome** opens it again):
+
+1. **Pick the key that opens search.** ⌘P (Ctrl+P) is recommended; VS Code's Quick Open moves to ⌥⌘P (Ctrl+Alt+P).
+   Or take over ⇧⌘F (Ctrl+Shift+F), or record your own key.
+2. **Choose what to index:** how much history (2 years, 6 months or all) and whether to find definitions for
+   `symbol:`.
+3. **Watch each repo index.** You can search straight away; a repo that is still indexing returns partial results
+   until it finishes. A folder that isn't a Git repository gets files but no history.
+
+<img src="images/mocks/FirstRun.png" alt="The welcome page: shortcut choice and per-repo indexing" width="900">
+
+## Your first searches
+
+| Type | You get |
+| --- | --- |
+| `retry_policy` | Files whose name or contents contain it |
+| `file:*.py retry` | Only Python files |
+| `symbol:RetryPolicy` | Where `RetryPolicy` is defined |
+| `author:jane timeout` | Jane's commits that added or removed `timeout` |
+| `message:"fix flaky"` | Commits whose message says "fix flaky" |
+| `since:2w timeout` | Files changed in the last two weeks that contain `timeout` |
+
+Click a result to preview it, press ↵ to open it at the match, and F4 to jump to the next one later.
+
+## Next
+
+- [[Query Language]]: every operator, value and rule
+- [[Using the Panel]]: keys, suggestions, recent queries, previews
+- [[How Searches Behave]]: errors, empty results, indexing, Git and limits
+- [[Settings and Commands]]

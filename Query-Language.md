@@ -1,0 +1,75 @@
+A query is words and operators. Results update as you type.
+
+## Words
+
+| Write | Matches |
+| --- | --- |
+| `retry policy` | Files that contain **both** words, anywhere in the file or its name |
+| `"read timeout"` | The exact phrase, spaces included |
+| `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
+
+Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting.
+
+## Logic
+
+| Write | Means |
+| --- | --- |
+| `a b` or `a AND b` | Both must match |
+| `a OR b` | Either matches |
+| `( … )` | Group terms |
+| `-word`, `-"phrase"`, `-file:vendor/` | Exclude a word, a phrase, or anything an operator matches |
+
+**AND binds tighter than OR:** `a b OR c` means `(a b) OR c`. Use parentheses whenever you mix them. A pipe inside a
+plain word is just a character: `daemon|search` matches the text `daemon|search`, and the panel warns and offers
+`daemon OR search` or `/daemon|search/` instead.
+
+## Operators
+
+Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
+still work.
+
+| Full | Short | Takes | Example | Searches |
+| --- | --- | --- | --- | --- |
+| `file:` | `f:` | A regex on the path (`\.go$`) or a glob (`*.go`, `src/**/*.ts`) | `file:_test\.py$ timeout` | Both |
+| `repo:` | `r:` | A regex (`^web`) or a glob (`web-*`) on the repo name | `repo:payments retry` | Both |
+| `language:` | `l:` | A language or alias: `python`, `py`, `ts`, `golang` | `language:python retry` | Both |
+| `since:` | `d:` | `today`, `yesterday`, or a number + `min`, `h`, `d`, `w`, `m` (months), `y` | `since:2w timeout` | Both |
+| `type:` | `t:` | `file` (names only), `code` (lines only), or `commit` (switches to history) | `type:file retry` | Both |
+| `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
+| `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
+| `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
+| `case:` | `c:` | `yes` or `no` | `case:yes RetryPolicy` | Both |
+| `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
+
+`type:`, `case:` and `count:` apply to the whole query, so each may appear once, outside parentheses, `OR` and `-`.
+
+## Files or commits
+
+Every query searches **one** of two things:
+
+| The query has… | It searches | Each result is | Text matches |
+| --- | --- | --- | --- |
+| No history operator | Current files | A file name, a code line, or a definition | File names and contents |
+| `author:`, `message:` or `type:commit` | Git history, newest first | A commit, opened as a diff | The lines each commit added or removed |
+
+So `author:jane timeout` finds Jane's commits whose diff touches `timeout`, not files that mention it today. Operators
+marked "Both" adapt: `file:` keeps commits that changed a matching path, and `since:` keeps commits made in the
+window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
+changed now.
+
+`symbol:` only works on current files, and `author:` and `message:` only on history, so the panel flags
+`author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
+same thing: `author:jane OR file:x` is an error.
+
+## Worked examples
+
+| Find | Query |
+| --- | --- |
+| Tests Jane changed this month that mention a timeout | `author:jane since:30d file:_test\.py$ timeout` |
+| Where `RetryPolicy` is defined | `symbol:RetryPolicy` |
+| Python files with "retry" in the name | `type:file language:python retry` |
+| Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |
+| Timeouts outside vendored code, either spelling | `(timeout OR time_out) -file:vendor/` |
+| Jane's Python test changes in six months, about timeouts or retries, outside vendor | `author:jane file:.*test\.py$ (timeout OR retry) -file:vendor/ since:6m` |
+
+See every operator's value list on the [[Value Suggestions]] screens.
