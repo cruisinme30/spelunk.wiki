@@ -1,7 +1,7 @@
 ## Opening it
 
 Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧⌘F (Ctrl+Shift+F). The command
-**Unified Search: Open** works too. The panel reopens with your last query and results.
+**Spelunk: Open** works too. The panel reopens with your last query and results.
 
 ## The empty box
 
@@ -62,5 +62,5 @@ On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
 
 ## Help
 
-**Unified Search: Open Help** opens a guide with every operator, worked examples (each with a **Try** button), keys
+**Spelunk: Open Help** opens a guide with every operator, worked examples (each with a **Try** button), keys
 and settings.

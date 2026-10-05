@@ -1,5 +1,5 @@
 The 23 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
-e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/mocks.md)).
+e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 ## [[Core Query Modes|Core Query Modes]]
 

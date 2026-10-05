@@ -1,6 +1,6 @@
 Every message that crosses a process boundary is defined once, in
-[`protocol/protocol.schema.json`](https://github.com/cruisinme30/unified-search/blob/main/protocol/protocol.schema.json). `npm run gen` writes the TypeScript and Go
-types from it; nothing else defines a cross-boundary type. See [ADR 0002](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0002-json-schema-as-protocol-source.md).
+[`protocol/protocol.schema.json`](https://github.com/cruisinme30/spelunk/blob/main/protocol/protocol.schema.json). `npm run gen` writes the TypeScript and Go
+types from it; nothing else defines a cross-boundary type. See [ADR 0002](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0002-json-schema-as-protocol-source.md).
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 ## Extension host ↔ daemon
 
 JSON-RPC 2.0 on the daemon's stdin/stdout with LSP-style `Content-Length` framing. No network port.
-See [ADR 0001](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0001-go-daemon-over-stdio.md).
+See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go-daemon-over-stdio.md).
 
 | Method | Kind |
 | --- | --- |
@@ -50,4 +50,4 @@ See [ADR 0001](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/
 2. Additive changes (a new optional field or message) keep the protocol version.
 3. Anything an older peer would misread bumps it.
 
-Full field-level detail: [implementation plan, contracts 2 and 3](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/implementation-plan.md#contract-2-webview--extension-host).
+Full field-level detail: [implementation plan, contracts 2 and 3](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/implementation-plan.md#contract-2-webview--extension-host).

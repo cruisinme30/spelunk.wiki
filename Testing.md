@@ -1,4 +1,4 @@
-Put each test in the cheapest layer that can prove the behaviour. Full detail: [test plan](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/test-plan.md).
+Put each test in the cheapest layer that can prove the behaviour. Full detail: [test plan](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/test-plan.md).
 
 | Layer | Proves | When |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Put each test in the cheapest layer that can prove the behaviour. Full detail: [
 ## Oracles
 
 - **ripgrep** checks working-tree results; **`git log -G`** checks history results.
-- Fixture repos in [`testdata/workspace/`](https://github.com/cruisinme30/unified-search/blob/main/testdata/workspace) match the [[Screens]], and daemon tests run the mocks' queries.
+- Fixture repos in [`testdata/workspace/`](https://github.com/cruisinme30/spelunk/blob/main/testdata/workspace) match the [[Screens]], and daemon tests run the mocks' queries.
 
 ## Spec coverage
 

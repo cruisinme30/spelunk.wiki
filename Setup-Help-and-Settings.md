@@ -8,7 +8,7 @@ Screen id `first-run` · milestone M5
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/first-run.png" alt="Built panel for first-run" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/first-run.png" alt="Built panel for first-run" width="900">
 
 </details>
 
@@ -26,7 +26,7 @@ Screen id `help-page` · milestone M2
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/help-page.png" alt="Built panel for help-page" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/help-page.png" alt="Built panel for help-page" width="900">
 
 </details>
 

@@ -1,4 +1,4 @@
-**Unified Search** is a VS Code extension that replaces several searches with one box. Type a query and see, as you
+**Spelunk** is a VS Code extension that replaces several searches with one box. Type a query and see, as you
 type, matching **file names**, **code lines**, **symbol definitions** and **Git commits** from every repo in your
 workspace. Everything is indexed and searched on your machine; nothing is sent anywhere.
 
@@ -10,14 +10,14 @@ There is no Marketplace release yet. Build and install the `.vsix` from a clone 
 
 ```sh
 npm install && npm run package
-code --install-extension out/unified-search-*.vsix
+code --install-extension out/spelunk-*.vsix
 ```
 
 It works the same in desktop VS Code and code-server.
 
 ## First run
 
-The welcome page opens once, after installing (**Unified Search: Show Welcome** opens it again):
+The welcome page opens once, after installing (**Spelunk: Show Welcome** opens it again):
 
 1. **Pick the key that opens search.** ⌘P (Ctrl+P) is recommended; VS Code's Quick Open moves to ⌥⌘P (Ctrl+Alt+P).
    Or take over ⇧⌘F (Ctrl+Shift+F), or record your own key.

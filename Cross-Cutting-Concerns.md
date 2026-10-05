@@ -5,7 +5,7 @@
 | **Regexes** | RE2 (Go `regexp`): linear time, no backreferences or lookaround |
 | **Limits** | Queries up to 1,000 characters; `count:all` stops at 50,000 and reports `truncated` |
 | **Crashes** | The host restarts the daemon after a pause that doubles from 200 ms to 30 s, at most 3 times a minute, then offers a Restart button |
-| **Observability** | `UNIFIED_SEARCH_TRACE=<file>` records the JSON-RPC transcript; the extension logs to the "Unified Search" output channel |
+| **Observability** | `SPELUNK_TRACE=<file>` records the JSON-RPC transcript; the extension logs to the "Spelunk" output channel |
 | **Testing** | Each contract has its own tests, so a change breaks the cheapest layer first. See [[Testing]] |
 
 ## Performance budgets (p95)

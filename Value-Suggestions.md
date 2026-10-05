@@ -8,7 +8,7 @@ Screen id `author-values` · milestone M3
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/author-values.png" alt="Built panel for author-values" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/author-values.png" alt="Built panel for author-values" width="900">
 
 </details>
 

@@ -96,9 +96,9 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 
 | Problem | What happens | What you can do |
 | --- | --- | --- |
-| The search process crashes | Restarted automatically, after a pause that starts at 200 ms and doubles each time up to 30 s, at most 3 times a minute. The panel shows "Search restarting…", then "Search stopped" if it keeps failing | Click **Restart** in the panel, or run **Unified Search: Restart Search** |
+| The search process crashes | Restarted automatically, after a pause that starts at 200 ms and doubles each time up to 30 s, at most 3 times a minute. The panel shows "Search restarting…", then "Search stopped" if it keeps failing | Click **Restart** in the panel, or run **Spelunk: Restart Search** |
 | A saved index is damaged | That repo is rebuilt; others keep working | Nothing |
 | The disk is full | The new index is used for this session but not saved ("Index not saved") | Free space, then **Rebuild Index** |
-| Anything else | Details are in the **Unified Search** output channel (View → Output) | **Unified Search: Rebuild Index** starts the index from scratch |
+| Anything else | Details are in the **Spelunk** output channel (View → Output) | **Spelunk: Rebuild Index** starts the index from scratch |
 
 Indexes stay on your machine under `index.location`. Nothing is sent anywhere.

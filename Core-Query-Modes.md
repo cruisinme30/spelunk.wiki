@@ -8,7 +8,7 @@ Screen id `plain-text-search` · milestone M1
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/plain-text-results.png" alt="Built panel for plain-text-search" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/plain-text-results.png" alt="Built panel for plain-text-search" width="900">
 
 </details>
 
@@ -20,7 +20,7 @@ Screen id `path-scoped-search` · milestone M1
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/path-scoped-results.png" alt="Built panel for path-scoped-search" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/path-scoped-results.png" alt="Built panel for path-scoped-search" width="900">
 
 </details>
 
@@ -32,6 +32,6 @@ Screen id `author-history` · milestone M3
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/author-history.png" alt="Built panel for author-history" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/author-history.png" alt="Built panel for author-history" width="900">
 
 </details>

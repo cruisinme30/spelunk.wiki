@@ -8,7 +8,7 @@ Screen id `empty-box` · milestone M2
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/empty-box-recent-and-operators.png" alt="Built panel for empty-box" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/empty-box-recent-and-operators.png" alt="Built panel for empty-box" width="900">
 
 </details>
 
@@ -20,7 +20,7 @@ Screen id `operator-suggestions` · milestone M2
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/operator-suggestions.png" alt="Built panel for operator-suggestions" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/operator-suggestions.png" alt="Built panel for operator-suggestions" width="900">
 
 </details>
 

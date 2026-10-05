@@ -8,7 +8,7 @@ Screen id `query-errors` · milestone M1
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/query-errors-keep-last-results.png" alt="Built panel for query-errors" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/query-errors-keep-last-results.png" alt="Built panel for query-errors" width="900">
 
 </details>
 
@@ -20,6 +20,6 @@ Screen id `no-results-while-indexing` · milestone M4
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/no-results.png" alt="Built panel for no-results-while-indexing" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/no-results.png" alt="Built panel for no-results-while-indexing" width="900">
 
 </details>

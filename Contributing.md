@@ -1,4 +1,4 @@
-Needs **Go 1.22+**, **Node 20+**, **Git** and golangci-lint v2. Full guide: [CONTRIBUTING.md](https://github.com/cruisinme30/unified-search/blob/main/CONTRIBUTING.md).
+Needs **Go 1.22+**, **Node 20+**, **Git** and golangci-lint v2. Full guide: [CONTRIBUTING.md](https://github.com/cruisinme30/spelunk/blob/main/CONTRIBUTING.md).
 
 ```sh
 npm install

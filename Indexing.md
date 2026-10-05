@@ -1,5 +1,5 @@
 Each workspace root has two indexes, both built in-house on trigram posting lists
-([ADR 0003](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0003-in-house-trigram-index.md), [ADR 0004](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0004-in-house-history-index.md)).
+([ADR 0003](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0003-in-house-trigram-index.md), [ADR 0004](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0004-in-house-history-index.md)).
 
 | Index | Package | Holds | Powers |
 | --- | --- | --- | --- |

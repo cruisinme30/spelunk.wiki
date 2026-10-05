@@ -1,16 +1,16 @@
 The search panel, help page and welcome page. A pure view: it never reads files, calls Git or reaches the daemon.
-Lives in [`webview/src`](https://github.com/cruisinme30/unified-search/blob/main/webview/src).
+Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webview/src).
 
 | File | Owns |
 | --- | --- |
-| [`panel.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/panel.ts) | `SearchPanel`: input, keyboard, host messages; calls the renderers |
-| [`state.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/state.ts) | `ViewState` |
-| [`host.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/host.ts) | The only code that talks to VS Code |
-| [`render/`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, results, preview |
-| [`operators.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
-| [`queryEdit.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/queryEdit.ts) | Pure text edits behind fix-its, the Aa / .* toggles and the repo menu |
-| [`helpPage.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/helpPage.ts), [`helpContent.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/helpContent.ts) | The help page; its examples are data, and a test runs each one against the real daemon |
-| [`welcomePage.ts`](https://github.com/cruisinme30/unified-search/blob/main/webview/src/welcomePage.ts) | First run: shortcut choice, what to index, per-repo progress |
+| [`panel.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/panel.ts) | `SearchPanel`: input, keyboard, host messages; calls the renderers |
+| [`state.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/state.ts) | `ViewState` |
+| [`host.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/host.ts) | The only code that talks to VS Code |
+| [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, results, preview |
+| [`operators.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
+| [`queryEdit.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/queryEdit.ts) | Pure text edits behind fix-its, the Aa / .* toggles and the repo menu |
+| [`helpPage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpPage.ts), [`helpContent.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpContent.ts) | The help page; its examples are data, and a test runs each one against the real daemon |
+| [`welcomePage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/welcomePage.ts) | First run: shortcut choice, what to index, per-repo progress |
 
 Fix-its, completions and toggles are text edits followed by an ordinary `query.changed`. See [[Screens]] for what
 each state looks like.

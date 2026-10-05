@@ -1,4 +1,4 @@
-**Unified Search** is a VS Code extension with one search box for file names, code, symbols and Git history across every repo in your workspace.
+**Spelunk** is a VS Code extension with one search box for file names, code, symbols and Git history across every repo in your workspace.
 
 ```text
 author:jane file:.*test\.py$ timeout
@@ -41,6 +41,6 @@ flowchart LR
 
 ## In the repo
 
-- [README](https://github.com/cruisinme30/unified-search/blob/main/README.md) and [CHANGELOG](https://github.com/cruisinme30/unified-search/blob/main/CHANGELOG.md)
-- [Implementation plan](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/implementation-plan.md): the full original design
-- [Progress](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/progress.md): what each milestone delivered
+- [README](https://github.com/cruisinme30/spelunk/blob/main/README.md) and [CHANGELOG](https://github.com/cruisinme30/spelunk/blob/main/CHANGELOG.md)
+- [Implementation plan](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/implementation-plan.md): the full original design
+- [Progress](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/progress.md): what each milestone delivered
