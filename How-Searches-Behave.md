@@ -20,6 +20,7 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `a ) b` | Unmatched `)` | Remove it |
 | `a () b` | Empty parentheses | Remove them |
 | `a OR` | OR with nothing after it | Remove the OR |
+| `a NOT` | NOT with nothing after it | Remove the NOT |
 | `x "abc` / `x /abc` | Unclosed quote / regex | Close it |
 | `sinse:6m timeout` | Unknown operator | The nearest one: `since:6m` |
 | `wibble:x y` | Unknown operator, nothing close | Quote it: `"wibble:x"` |
@@ -33,7 +34,7 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `sym:Retry kind:func` | Bad value for `kind:` | The nearest kind: `kind:function` |
 | `ref:/Retry.*/` | `ref:` takes a name, not a regex | |
 | `/Retry(/`, `f:a[b` | Invalid regular expression | |
-| `-timeout` | Nothing to search for: every term is excluded | |
+| `-timeout`, `NOT timeout` | Nothing to search for: every term is excluded | |
 | A query over 1,000 characters | Too long | |
 
 ## Warnings

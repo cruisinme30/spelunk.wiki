@@ -67,15 +67,17 @@ counts too, and so does the name in a comment or a string.
 | `a OR b` | Either matches |
 | `( … )` | Group terms |
 | `-word`, `-"phrase"`, `-file:vendor/` | Exclude a word, a phrase, or anything an operator matches |
+| `NOT word`, `NOT file:vendor/` | The same as `-`, spelled as GitHub and Sourcegraph do |
 
 **AND binds tighter than OR:** `a b OR c` means `(a b) OR c`. Use parentheses whenever you mix them. A pipe inside a
-plain word is just a character: `daemon|search` matches the text `daemon|search`, and the panel warns and offers
+plain word is just a character, and lowercase `and`, `or` and `not` are words to search for: `daemon|search` matches the text `daemon|search`, and the panel warns and offers
 `daemon OR search` or `/daemon|search/` instead.
 
 ## Operators
 
 Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
-still work.
+still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it. `content:` has no short name, since
+`c:` is `case:`.
 
 | Full | Short | Takes | Example | Searches |
 | --- | --- | --- | --- | --- |
@@ -87,6 +89,7 @@ still work.
 | `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
 | `kind:` | `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | `kind:class symbol:Retry` | Files only |
 | `ref:` | `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
+| `content:` | | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | `content:retry` | Both |
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
@@ -95,8 +98,16 @@ still work.
 | `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
 | `order:` | `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |
 
-`type:`, `case:`, `word:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`
-and `-`.
+`type:`, `case:`, `word:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`,
+`-` and `NOT`.
+
+### Text only
+
+A word matches file names as well as the text inside files. `content:retry` matches only the text: it lists the lines
+that mention `retry` but not `retry.ts` as a file name, and in a commit search it matches the changed lines but not
+the message. It is a word in every other way: it takes a `"phrase"` or a `/regex/`, counts for smart case, gets its
+own highlight color, and `word:yes` applies to it. Its value is searched as written, so `content:"type:file"` finds
+that text instead of reading it as an operator.
 
 ## Files or commits
 
@@ -136,6 +147,7 @@ same thing: `author:jane OR file:x` is an error.
 | Every interface whose name has "Retry" | `kind:interface symbol:Retry` |
 | Where `RetryPolicy` is used, not defined | `ref:RetryPolicy` |
 | Retries outside the tests | `retry -is:test` |
+| Lines that mention retry, without the files named after it | `content:retry` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |
 | Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |
