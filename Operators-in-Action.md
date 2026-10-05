@@ -144,3 +144,19 @@ hidden until **Show all**.
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/test-history.png" alt="Built panel for test-history" width="900">
 
 </details>
+
+## 28 `word:yes` keeps whole words
+
+Screen id `whole-words` · milestone 1.1
+
+`word:yes` keeps only the matches that are whole words: `retry()` and `import retry`, but not `retry_policy.py`,
+`RetryPolicy` or `autoretry`. **ab** is pressed, and a note counts the matches that were only parts of words, with
+**Match parts of words** to show them.
+
+<a href="images/mocks/WholeWords.png"><img src="images/mocks/WholeWords.png" alt="Mock 28: word:yes keeps whole words" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/whole-words.png" alt="Built panel for whole-words" width="900">
+
+</details>

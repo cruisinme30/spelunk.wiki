@@ -41,6 +41,7 @@ Each operator family on real results.
 | 25 | [`order:path` keeps path order](Operators-in-Action#25-orderpath-keeps-path-order) | `path-order` | 1.1 | ✓ screenshot |
 | 26 | [`is:test` keeps test files](Operators-in-Action#26-istest-keeps-test-files) | `test-files` | 1.1 | ✓ screenshot |
 | 27 | [`author:` + `is:test` → the test changes in commits](Operators-in-Action#27-author--istest--the-test-changes-in-commits) | `test-history` | 1.1 | ✓ screenshot |
+| 28 | [`word:yes` keeps whole words](Operators-in-Action#28-wordyes-keeps-whole-words) | `whole-words` | 1.1 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 
@@ -71,4 +72,4 @@ What autocomplete offers after each operator.
 | 19 | [Values: every author for `author:`](Value-Suggestions#19-values-every-author-for-author) | `author-values` | M3 | ✓ screenshot |
 | 20 | [Values: time windows for `since:`](Value-Suggestions#20-values-time-windows-for-since) | `since-values` | M2 | ✓ screenshot |
 | 21 | [Values: file types and folders for `f:`](Value-Suggestions#21-values-file-types-and-folders-for-f) | `path-values` | M2 | ✓ screenshot |
-| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `order:`, `is:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-count-order-is-sym-msg) | `other-values` | M2 | ✓ screenshot |
+| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-word-count-order-is-sym-msg) | `other-values` | M2 | ✓ screenshot |

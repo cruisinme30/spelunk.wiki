@@ -36,7 +36,7 @@ Screen id `path-values` · milestone M2
 
 </details>
 
-## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
+## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
 
 Screen id `other-values` · milestone M2
 
@@ -63,6 +63,10 @@ One board on the canvas, switched by its operator tweak. Each operator's values:
 ### `case:`
 
 <a href="images/mocks/OtherValues-case.png"><img src="images/mocks/OtherValues-case.png" alt="Mock 22: values for case:" width="900"></a>
+
+### `word:`
+
+<a href="images/mocks/OtherValues-word.png"><img src="images/mocks/OtherValues-word.png" alt="Mock 22: values for word:" width="900"></a>
 
 ### `count:`
 

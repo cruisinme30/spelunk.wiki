@@ -19,6 +19,7 @@ Search for "Spelunk" in Settings.
 | --- | --- | --- |
 | `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F), or `none` |
 | `spelunk.caseSensitive` | `false` | Match case by default. A `case:` in the query always wins |
+| `spelunk.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
 | `spelunk.defaultCount` | `500` | Results per page without `count:` |
 | `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
 | `spelunk.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |

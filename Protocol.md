@@ -23,7 +23,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 
 | Host → webview | Drives |
 | --- | --- |
-| `parse.result` | Chips, errors, autocomplete, Aa and .* toggles |
+| `parse.result` | Chips, errors, autocomplete, Aa, ab and .* toggles |
 | `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |

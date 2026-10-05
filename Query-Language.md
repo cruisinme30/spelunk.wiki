@@ -8,7 +8,18 @@ A query is words and operators. Results update as you type.
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
 
-Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting.
+Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting. A word also
+matches inside longer words (`retry` finds `retryCount`) unless you add `word:yes`, press **ab**, or turn on the Whole
+Word setting.
+
+### Whole words
+
+With `word:yes`, a word, phrase or regex matches only where it is a whole word: `retry` finds `retry()` and
+`(retry)` but not `retryCount`, `autoretry` or `retry_policy`. Letters, digits and `_` make up words, in any
+language. As in VS Code, an end of the term that is itself punctuation needs no boundary, so `word:yes foo.` finds
+`foo.bar` and `word:yes ->` finds `a->b`. It applies to the words of the query wherever they match: code lines, file
+names, and a commit's changed lines and message. Operator values such as `file:`, `symbol:` and `message:` are not
+affected.
 
 ## Logic
 
@@ -40,10 +51,11 @@ still work.
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | `case:` | `c:` | `yes` or `no` | `case:yes RetryPolicy` | Both |
+| `word:` | `w:` | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
 | `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
 | `order:` | `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |
 
-`type:`, `case:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`
+`type:`, `case:`, `word:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`
 and `-`.
 
 ## Files or commits
