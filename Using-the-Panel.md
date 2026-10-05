@@ -53,6 +53,26 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 
 After you open a result the panel hides (`open.closeOnOpen`), except when opened to the side.
 
+## Replace
+
+<img src="images/mocks/Replace.png" alt="The Replace row, with each match shown struck out and replaced" width="900">
+
+**⇄** beside **.\*** (or ⌥⌘F, or Ctrl+H) opens the Replace row. Type the replacement, and each code match shows
+struck out with its replacement after it, in the results and the preview; the row counts the matches and files.
+**Replace all** (⌘↵) then changes every one of them, not just the loaded page, as one edit:
+
+- It changes **code matches in current files** only, never commits, file names or definitions.
+- The query needs **exactly one search term**; filters such as `file:`, `lang:` or `-word` are fine. `a OR b`
+  can't be replaced, since each term would need its own replacement.
+- With a `/regex/` term, `$1` or `${name}` in the replacement inserts what a group matched. Otherwise the
+  replacement goes in as typed.
+- Over 10,000 matches, narrow the search first: a replace is all or nothing.
+- A file edited since it was indexed is **skipped whole**, and the row names it, so no edit lands on a line that
+  moved. If the matches changed since the preview, nothing is replaced and the new preview shows.
+- The files are left **unsaved**: ⌘Z in any of them undoes the whole replace, and **Save them** saves them.
+
+Esc closes the row, and the results show the search again.
+
 ## Keys
 
 | Key | Does |
@@ -62,6 +82,8 @@ After you open a result the panel hides (`open.closeOnOpen`), except when opened
 | Tab | Insert the selected suggestion |
 | ↵ / ⌘↵ | Open the result / open it to the side |
 | ⌘. | Apply the first suggested fix |
+| ⌥⌘F or Ctrl+H | Open or close the Replace row |
+| ⌘↵ (in the Replace row) | Replace all |
 | ? | Show the operator sheet (in an empty box) |
 | ⇧⌫ | Remove the selected recent query, or unpin the selected pin (in an empty box) |
 | F4 / ⇧F4 | Next / previous result, without reopening the panel |

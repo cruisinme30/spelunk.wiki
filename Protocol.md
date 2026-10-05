@@ -19,6 +19,9 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `result.select` | Fetches a preview |
 | `result.open` | Opens the file at the line, or the commit diff |
 | `results.more` | Loads the next page |
+| `replace.preview` | Asks the daemon what replacing the query's matches would change (`replace/plan`) |
+| `replace.apply` | Plans again and, if the matches are still the previewed count, applies the edits as one `WorkspaceEdit` |
+| `replace.save` | Saves the files the last replace changed |
 | `panel.close` | Hides the panel, keeps the query |
 | `pinned.save` / `pinned.remove` | Pins, renames or unpins a query in `spelunk.ui.pinnedQueries` |
 
@@ -29,6 +32,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |
+| `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
 
 ## Extension host ↔ daemon
 
@@ -43,6 +47,7 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | `search/start` → `search/batch` × n | Request, results streamed as notifications |
 | `$/cancelRequest` | Cancel a running search |
 | `preview/get`, `open/resolve` | Requests on a result's `ref` |
+| `replace/plan` | Request: every edit replacing a query's matches would make, as UTF-16 ranges into whole lines |
 | `index/status`, `index/progress`, `index/rebuild` | Index state |
 
 ## Changing the protocol

@@ -178,6 +178,23 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 
 </details>
 
+## 32 Replace in current files: preview every edit, then one undoable change
+
+Screen id `replace-in-files` · milestone 1.1
+
+**⇄** (or ⌥⌘F) opens the Replace row under the box. As you type `BackoffPolicy`, every code match of
+`RetryPolicy` shows struck out with its replacement after it, in the results and the preview, and the row counts
+**5 matches in 3 files**. The file names that match are listed but never renamed. **Replace all** (⌘↵) changes the
+code matches in one undoable edit; the files stay unsaved.
+
+<a href="images/mocks/Replace.png"><img src="images/mocks/Replace.png" alt="Mock 32: Replace in current files: preview every edit, then one undoable change" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/replace-in-files.png" alt="Built panel for replace-in-files" width="900">
+
+</details>
+
 ## 33 Bare words find file names by their letters in order
 
 Screen id `fuzzy-file-names` · milestone 1.1
