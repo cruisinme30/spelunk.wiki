@@ -36,7 +36,7 @@ sequenceDiagram
 - **Searches read snapshots.** The indexer publishes complete indexes in one step, so a search never sees a
   half-written one.
 - **Pages never overlap.** In best-match order the engine sorts candidate files by what it knows before reading
-  them (definitions, file names, recent changes, tests, vendored and generated code), then scans them in that order,
+  them (definitions, file names, open and recently changed files, tests, vendored and generated code), then scans them in that order,
   so the Nth result is the same whichever page asks for it. How well lines match only reorders files within a page,
   which is held until it is full or 50 ms have passed.
 

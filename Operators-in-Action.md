@@ -89,9 +89,9 @@ Screen id `words-in-messages` · milestone M3
 Screen id `ranked-results` · milestone 1.1
 
 Results from current files come best match first: `http/retry.py` defines `retry` and is named after it, so it leads
-both sections, and the tests sink to the bottom. Each section title says the order, and a badge says why a file moved:
-**definition**, or **test**, **vendored** or **generated**, whose path reads dimmer. The design also boosts the file
-open in the editor (**open**), which comes with `is:open`.
+both sections, files open in the editor come next, and the tests sink to the bottom. Each section title says the
+order, and a badge says why a file moved: **definition**, **open**, or **test**, **vendored** or **generated**, whose
+path reads dimmer.
 
 <a href="images/mocks/Ranking.png"><img src="images/mocks/Ranking.png" alt="Mock 24: Best match first: definitions and names first, tests last" width="900"></a>
 
