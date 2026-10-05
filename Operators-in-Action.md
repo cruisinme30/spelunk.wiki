@@ -1,0 +1,55 @@
+Each operator family on real results.
+
+## 7 AND / OR / ( ) / - / `since:` in history
+
+Screen id `boolean-history` · milestone M3
+
+<a href="images/mocks/BooleanLogic.png"><img src="images/mocks/BooleanLogic.png" alt="Mock 7: AND / OR / ( ) / - / since: in history" width="900"></a>
+
+## 8 `case:` + `/regex/` + `lang:`
+
+Screen id `case-regex-language` · milestone M1
+
+<a href="images/mocks/Matching.png"><img src="images/mocks/Matching.png" alt="Mock 8: case: + /regex/ + lang:" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/case-regex-language-results.png" alt="Built panel for case-regex-language" width="900">
+
+</details>
+
+## 9 `sym:` definitions
+
+Screen id `symbol-definitions` · milestone M4
+
+<a href="images/mocks/Symbols.png"><img src="images/mocks/Symbols.png" alt="Mock 9: sym: definitions" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/symbol-definitions.png" alt="Built panel for symbol-definitions" width="900">
+
+</details>
+
+## 10 `since:` on current files
+
+Screen id `since-on-files` · milestone M4
+
+<a href="images/mocks/SinceWorkingTree.png"><img src="images/mocks/SinceWorkingTree.png" alt="Mock 10: since: on current files" width="900"></a>
+
+## 11 `msg:"phrase"` + `repo:` + `count:`
+
+Screen id `message-repo-count` · milestone M3
+
+<a href="images/mocks/MessageCount.png"><img src="images/mocks/MessageCount.png" alt="Mock 11: msg:"phrase" + repo: + count:" width="900"></a>
+
+## 12 `type:file` + `lang:`
+
+Screen id `file-names-only` · milestone M2
+
+<a href="images/mocks/TypeFile.png"><img src="images/mocks/TypeFile.png" alt="Mock 12: type:file + lang:" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/unified-search/main/docs/dev/proof/file-names-only.png" alt="Built panel for file-names-only" width="900">
+
+</details>
