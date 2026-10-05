@@ -11,7 +11,7 @@ from the [latest release](https://github.com/cruisinme30/spelunk/releases/latest
 **Extensions: Install from VSIX…** in VS Code, or from a terminal:
 
 ```sh
-code --install-extension spelunk-1.0.1-darwin-arm64.vsix
+code --install-extension spelunk-1.1.0-darwin-arm64.vsix
 ```
 
 To build it from a clone instead, see [Contributing](Contributing).
