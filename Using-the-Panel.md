@@ -1,0 +1,66 @@
+## Opening it
+
+Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧⌘F (Ctrl+Shift+F). The command
+**Unified Search: Open** works too. The panel reopens with your last query and results.
+
+## The empty box
+
+<img src="images/mocks/EmptyState.png" alt="Empty box: recent queries on the left, the operator sheet on the right" width="900">
+
+- **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
+  and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`).
+- **The operator sheet** on the right: click an operator to insert it. Press `?` in an empty box to show it anytime.
+- **The divider** between them: drag it, or focus it and press ← →. Double-click resets it. The width is remembered.
+
+## While you type
+
+| You see | What it does |
+| --- | --- |
+| **Suggestions** | From the first letter, matching operators (a one-letter short name lists its operator first). After an operator, up to 10 of its values: authors with commit counts and when they last committed, repos with their index state, languages, time windows with how many files changed, file types and folders, symbol names, commit-message words. Tab inserts one; `?` opens Help |
+| **Chips** under the box | How the query was read, operator by operator, and whether it searches **Working tree** or **Commit history** (`ui.showParsedQuery`) |
+| **Aa** and **.\*** | Toggle `case:yes` and regex on the text. They edit the query text, so what you see is what runs |
+| **All repos · N** | The repo menu: each repo with its index state. Pick one to scope the query (adds `repo:`); All repos removes it |
+| **Errors and warnings** | What's wrong, with fixes. ⌘. applies the first one; ⌘Z undoes it |
+
+## Results
+
+<img src="images/mocks/PathScoped.png" alt="Results grouped into file names and code, with a preview on the right" width="900">
+
+- Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
+- **Results stream in** as they're found. The first page holds 500 (`defaultCount`, or `count:`); **Load more**
+  fetches the next.
+- Files with uncommitted edits carry an **Uncommitted changes** badge; a result whose file is gone shows **No longer
+  exists**.
+- **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
+  removes the filter.
+
+| To | Do |
+| --- | --- |
+| Preview a result | Click it, or ↑ ↓. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the diff, with files outside `file:` behind **Show all** |
+| Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff |
+| Open it beside the editor | ⌘↵. The panel stays open |
+| Step through results later | F4 and ⇧F4. The status bar says "Opened from search · result 2 of 5"; click it to go back |
+| Close the panel | Esc. The query and results are kept |
+
+After you open a result the panel hides (`open.closeOnOpen`), except when opened to the side.
+
+## Keys
+
+| Key | Does |
+| --- | --- |
+| ⌘P or your chosen key | Open search |
+| ↑ ↓ | Move through suggestions, recent queries or results |
+| Tab | Insert the selected suggestion |
+| ↵ / ⌘↵ | Open the result / open it to the side |
+| ⌘. | Apply the first suggested fix |
+| ? | Show the operator sheet (in an empty box) |
+| ⇧⌫ | Remove the selected recent query (in an empty box) |
+| F4 / ⇧F4 | Next / previous result, without reopening the panel |
+| Esc | Close the repo menu or suggestions, then close the panel |
+
+On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
+
+## Help
+
+**Unified Search: Open Help** opens a guide with every operator, worked examples (each with a **Try** button), keys
+and settings.
