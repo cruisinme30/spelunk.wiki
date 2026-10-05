@@ -79,4 +79,4 @@ What autocomplete offers after each operator.
 | 19 | [Values: every author for `author:`](Value-Suggestions#19-values-every-author-for-author) | `author-values` | M3 | ✓ screenshot |
 | 20 | [Values: time windows for `since:`](Value-Suggestions#20-values-time-windows-for-since) | `since-values` | M2 | ✓ screenshot |
 | 21 | [Values: file types and folders for `f:`](Value-Suggestions#21-values-file-types-and-folders-for-f) | `path-values` | M2 | ✓ screenshot |
-| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-word-count-order-is-sym-msg) | `other-values` | M2 | ✓ screenshot |
+| 22 | [Values: `repo:`, `lang:`, `type:`, `kind:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-kind-case-word-count-order-is-sym-msg) | `other-values` | M2 | ✓ screenshot |

@@ -40,7 +40,7 @@ Screen id `path-values` · milestone M2
 
 </details>
 
-## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
+## 22 Values: `repo:`, `lang:`, `type:`, `kind:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
 
 Screen id `other-values` · milestone M2
 
@@ -63,6 +63,12 @@ One board on the canvas, switched by its operator tweak. Each operator's values:
 ### `type:`
 
 <a href="images/mocks/OtherValues-type.png"><img src="images/mocks/OtherValues-type.png" alt="Mock 22: values for type:" width="900"></a>
+
+### `kind:`
+
+`kind:` offers its six kinds, each with what it covers.
+
+<a href="images/mocks/OtherValues-kind.png"><img src="images/mocks/OtherValues-kind.png" alt="Mock 22: values for kind:" width="900"></a>
 
 ### `case:`
 
@@ -91,8 +97,7 @@ says "No Git repo".
 
 <a href="images/mocks/OtherValues-sym.png"><img src="images/mocks/OtherValues-sym.png" alt="Mock 22: values for sym:" width="900"></a>
 
-`ref:` offers the same definition names. `kind:` offers its six kinds, `function`, `method`, `class`, `interface`,
-`type` and `other`, each with what it covers, like `type:`'s values.
+`ref:` offers the same definition names.
 
 ### `msg:`
 
