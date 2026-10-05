@@ -3,8 +3,8 @@ Each workspace root has two indexes, both built in-house on trigram posting list
 
 | Index | Package | Holds | Powers |
 | --- | --- | --- | --- |
-| Working tree | `daemon/internal/trigram` | Shards of file contents and paths | Text, `f:`, `lang:`, `sym:`, `type:file` |
-| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines | `author:`, `msg:`, `type:commit`, `since:` |
+| Working tree | `daemon/internal/trigram` | Shards of file contents and paths | Text, `file:`, `language:`, `symbol:`, `type:file` |
+| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines | `author:`, `message:`, `type:commit`, `since:` |
 
 ```mermaid
 flowchart TB

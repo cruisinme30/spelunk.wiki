@@ -33,8 +33,8 @@ The planner sends each query to **exactly one** engine:
 
 | Query has… | Engine | Results |
 | --- | --- | --- |
-| Text, `f:`, `lang:`, `sym:`, `type:file`, `since:` | Working tree (`trigram`) | File names, code lines, symbol definitions |
-| `author:`, `msg:`, `type:commit` | History (`history`) | Commits with their matching diff lines |
+| Text, `file:`, `language:`, `symbol:`, `type:file`, `since:` | Working tree (`trigram`) | File names, code lines, symbol definitions |
+| `author:`, `message:`, `type:commit` | History (`history`) | Commits with their matching diff lines |
 
 ## Next
 
