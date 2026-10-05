@@ -1,5 +1,12 @@
 **[[Home]]**
 
+**User Guide**
+- [[Getting Started]]
+- [[Query Language]]
+- [[Using the Panel]]
+- [[How Searches Behave]]
+- [[Settings and Commands]]
+
 **Architecture**
 - [[Overview|Architecture Overview]]
 - [[Search Flow]]

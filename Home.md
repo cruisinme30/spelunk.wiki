@@ -1,8 +1,11 @@
 **Unified Search** is a VS Code extension with one search box for file names, code, symbols and Git history across every repo in your workspace.
 
 ```text
-author:jane f:.*test\.py$ timeout
+author:jane file:.*test\.py$ timeout
 ```
+
+That finds Jane's commits that changed a Python test and added or removed `timeout`. Drop `author:` and the same
+query searches today's files instead.
 
 ```mermaid
 flowchart LR
@@ -15,6 +18,11 @@ flowchart LR
 
 | I want to… | Read |
 | --- | --- |
+| Install it and run my first search | [[Getting Started]] |
+| Learn every operator and rule | [[Query Language]] |
+| Learn the keys, suggestions and previews | [[Using the Panel]] |
+| Know what happens on errors, empty results, indexing or no Git | [[How Searches Behave]] |
+| Change a setting or find a command | [[Settings and Commands]] |
 | See how the pieces fit | [[Architecture Overview]] |
 | Follow one keystroke end to end | [[Search Flow]] |
 | Find the code for something | [[Daemon]] · [[Extension Host]] · [[Webview]] |
