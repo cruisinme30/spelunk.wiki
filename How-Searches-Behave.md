@@ -1,0 +1,104 @@
+What the panel does in each situation, and what you can do about it.
+
+## As you type
+
+- Each keystroke waits 120 ms (`typingDelayMs`), then cancels the previous search and starts a new one. Results from
+  an older keystroke are never shown over newer ones.
+- While you're still typing an operator or value, the results stay on the finished words. ↵ or Esc searches the word
+  as typed.
+
+## When the query has a mistake
+
+The panel underlines the problem, says what's wrong, and offers a fix (⌘. applies the first). **The last good results
+stay on screen**, under "Showing results for the last query that worked", until the query is fixed.
+
+<img src="images/mocks/ParseError.png" alt="A query error with suggested fixes, over the last good results" width="900">
+
+| You type | The panel says | Fix it offers |
+| --- | --- | --- |
+| `author:jane (timeout OR retry -f:vendor/` | Unclosed parenthesis | Closes it after the OR: `(timeout OR retry) -f:vendor/` |
+| `a ) b` | Unmatched `)` | Remove it |
+| `a () b` | Empty parentheses | Remove them |
+| `a OR` | OR with nothing after it | Remove the OR |
+| `x "abc` / `x /abc` | Unclosed quote / regex | Close it |
+| `sinse:6m timeout` | Unknown operator | The nearest one: `since:6m` |
+| `wibble:x y` | Unknown operator, nothing close | Quote it: `"wibble:x"` |
+| `since:6x`, `count:-1`, `lang:pyhton` | Bad value | A valid one: `since:30d`, `count:50`, `lang:python` |
+| `author:` | `author:` needs a value | |
+| `author:/j.*/` | `author:` takes a name, not a regex | |
+| `(case:yes a) OR b` | `case:` applies to the whole query | Move it out: `case:yes ((a) OR b)` |
+| `case:yes a case:no` | Given twice | Remove the second |
+| `author:jane OR f:x` | Both sides of OR must search the same thing (commits or files) | |
+| `author:jane sym:Foo` | `sym:` searches current files, but this query searches commits | Remove `sym:Foo` |
+| `/Retry(/`, `f:a[b` | Invalid regular expression | |
+| `-timeout` | Nothing to search for: every term is excluded | |
+| A query over 1,000 characters | Too long | |
+
+## Warnings
+
+Warnings don't stop the search; they flag something you probably didn't mean.
+
+| You type | Warning | Fix it offers |
+| --- | --- | --- |
+| `daemon\|search` | The pipe is matched literally | `daemon OR search`, or `/daemon\|search/` |
+| `since:30m` | `m` means months (warned above 12m) | `since:30min` |
+| `type:commit /\d+/` | The regex has no 3-character literal, so every commit is scanned | None; add `author:`, `since:` or `file:` to narrow it |
+
+## When nothing is found
+
+The panel says "No results" (or "No symbol is named …" for `symbol:`) and why:
+
+- `case:yes` is on, so capital letters have to match;
+- or filters hid results, listed below with their counts ("3 commits hidden by `-file:vendor/` · Show them");
+- otherwise, try fewer terms.
+
+`symbol:` with no match also offers to search the name as text, with how many matches that finds.
+
+## While a repo is indexing
+
+You can search at once. A repo still indexing returns what's indexed so far, and a banner says which repos are still
+indexing. Recent history is searchable first: Git is read newest commit first.
+
+<img src="images/mocks/NoResults.png" alt="No results yet, with an indexing banner" width="900">
+
+## Keeping up with your edits
+
+| You | Searchable within |
+| --- | --- |
+| Save, create or delete a file | About a second, without a rebuild |
+| Commit, pull or merge | About 5 seconds (HEAD is checked every 5 s) |
+
+## Folders, Git and files
+
+| Situation | What happens |
+| --- | --- |
+| A folder isn't a Git repository | Files are searched; commit searches find nothing there, and `since:` uses each file's modification time. The welcome page says "not a Git repository, so no history" |
+| Git isn't installed | Same: files only |
+| Several repos in the workspace | All are searched together; each result shows its repo. Scope with `repo:` or the repo menu |
+| Nested repos, submodules | Indexed |
+| Symlinks | A symlinked root is indexed where it points; symlinks inside a root are skipped |
+| Files in `.gitignore` | Skipped, unless `index.includeIgnored` is on |
+| `vendor/`, `node_modules/`, `*.min.js` | Skipped by default (`index.exclude`). History keeps their line counts, not their lines |
+| Files over 1 MB, or binary | Skipped (`index.maxFileSizeKB`) |
+| UTF-16 files, byte order marks, CR line endings | Searched as the editor shows them |
+| History older than 2 years | Not indexed unless `index.historyDepth` is `all` |
+| Merge commits | History follows first parents only, so a merge shows as one commit with its first-parent diff |
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Query length | 1,000 characters; a longer query is flagged as an error and not run |
+| Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
+| Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
+
+## If something goes wrong
+
+| Problem | What happens | What you can do |
+| --- | --- | --- |
+| The search process crashes | Restarted automatically, after a pause that starts at 200 ms and doubles each time up to 30 s, at most 3 times a minute. The panel shows "Search restarting…", then "Search stopped" if it keeps failing | Click **Restart** in the panel, or run **Unified Search: Restart Search** |
+| A saved index is damaged | That repo is rebuilt; others keep working | Nothing |
+| The disk is full | The new index is used for this session but not saved ("Index not saved") | Free space, then **Rebuild Index** |
+| Anything else | Details are in the **Unified Search** output channel (View → Output) | **Unified Search: Rebuild Index** starts the index from scratch |
+
+Indexes stay on your machine under `index.location`. Nothing is sent anywhere.
