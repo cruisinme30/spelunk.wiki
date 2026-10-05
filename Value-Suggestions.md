@@ -36,7 +36,7 @@ Screen id `path-values` · milestone M2
 
 </details>
 
-## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `order:`, `sym:`, `msg:`
+## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
 
 Screen id `other-values` · milestone M2
 
@@ -71,6 +71,13 @@ One board on the canvas, switched by its operator tweak. Each operator's values:
 ### `order:`
 
 <a href="images/mocks/OtherValues-order.png"><img src="images/mocks/OtherValues-order.png" alt="Mock 22: values for order:" width="900"></a>
+
+### `is:`
+
+Each file state says how many files are in it now, and names the open and uncommitted ones. Outside Git, `changed`
+says "No Git repo".
+
+<a href="images/mocks/OtherValues-is.png"><img src="images/mocks/OtherValues-is.png" alt="Mock 22: values for is:" width="900"></a>
 
 ### `sym:`
 

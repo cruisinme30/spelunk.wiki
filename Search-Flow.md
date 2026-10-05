@@ -10,12 +10,12 @@ sequenceDiagram
 
   W->>W: debounce (typingDelayMs)
   W->>H: query.changed {text, cursor, seq}
-  H->>D: query/parse
+  H->>D: query/parse {text, cursor, openFiles}
   D-->>H: ParsedQuery + completions
   H-->>W: parse.result {seq}
   Note over W: chips, errors, autocomplete
   H->>D: $/cancelRequest (previous search)
-  H->>D: search/start {searchId, text}
+  H->>D: search/start {searchId, text, openFiles}
   D->>D: re-parse text, plan
   D->>E: run Plan on published snapshot
   loop up to 200 items per batch

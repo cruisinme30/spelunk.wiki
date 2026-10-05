@@ -2,7 +2,7 @@ The VS Code side: commands, settings, editors, and supervising the daemon. Lives
 
 | File | Owns |
 | --- | --- |
-| [`extension.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/extension.ts) | Commands, context keys, settings, the status bar, opening editors |
+| [`extension.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/extension.ts) | Commands, context keys, settings, the status bar, opening editors, and the open editor tabs `is:open` matches |
 | [`daemon.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/daemon.ts) | Spawns the daemon: handshake, crash restarts (up to 3 a minute), graceful stop |
 | [`jsonRpc.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/jsonRpc.ts) | The JSON-RPC client |
 | [`controller.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/controller.ts) | Turns panel messages into daemon calls. No `vscode` import, so it's tested against the real daemon in plain Node |

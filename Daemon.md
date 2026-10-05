@@ -21,12 +21,12 @@ flowchart LR
 | [`internal/rpc`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/rpc) | JSON-RPC framing, concurrency, cancellation | Search |
 | [`internal/server`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/server) | Maps each method to the parts below; search IDs, batching | Index contents |
 | [`internal/query`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/query) | **The only parser.** Diagnostics, fix-its, completions, and the planner that turns a query into a `Plan` | Files and Git |
-| [`internal/trigram`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/trigram) | Working-tree index and engine: list files, build shards, run a `Plan` (best match first, `rank.go`), preview | Commits |
+| [`internal/trigram`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/trigram) | Working-tree index and engine: list files, build shards, run a `Plan` (best match first, `rank.go`; open, changed and test files, `filestate.go`), preview | Commits |
 | [`internal/history`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/history) | Commit index and engine behind `author:`, `msg:`, `type:commit`; last commit per file for `since:`. Uses `trigram`'s `TextIndex` and line matcher, so a term matches the same way in both, and its `SaveGob` to save the store | The working tree's shards |
 | [`internal/engine`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/engine) | What both engines share: `Stats`, the search time budget, counting what `case:yes` hid, narrowing a `Plan` to candidate ids | Either engine |
 | [`internal/glob`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/glob) | Turning a glob's `*`, `**` and `?` into regex, for `file:`/`repo:` and `index.exclude` | How each caller anchors it |
 | [`internal/indexer`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/indexer) | Keeps both indexes current and publishes snapshots. **Only writer** to the index directory | Answering searches |
-| [`internal/lang`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/lang) | A file's language from its name and shebang; `lang:` values | |
+| [`internal/lang`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/lang) | A file's language from its name and shebang; `lang:` values; whether a file is a test (`is:test`, ranking) | |
 | [`internal/symbols`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/symbols) | Definitions in a file, by a few regexes per language, for `sym:` and the preview outline | |
 | [`internal/testutil`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/testutil) | Helpers the tests share across packages, such as writing a tree of files; only tests import it | |
 | [`internal/protocol`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/protocol) | Generated types (see [[Protocol]]) | |

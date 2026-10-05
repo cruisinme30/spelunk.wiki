@@ -114,3 +114,33 @@ Screen id `path-order` · milestone 1.1
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/path-order.png" alt="Built panel for path-order" width="900">
 
 </details>
+
+## 26 `is:test` keeps test files
+
+Screen id `test-files` · milestone 1.1
+
+`is:test` keeps the test files, here the two that mention `retry`; `-is:test` leaves them out instead. `is:open`
+keeps the files open in editor tabs and `is:changed` the ones with uncommitted changes.
+
+<a href="images/mocks/TestFiles.png"><img src="images/mocks/TestFiles.png" alt="Mock 26: is:test keeps test files" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/test-files.png" alt="Built panel for test-files" width="900">
+
+</details>
+
+## 27 `author:` + `is:test` → the test changes in commits
+
+Screen id `test-history` · milestone 1.1
+
+In a commit search `is:test` works like `file:`: Jane's commits that touched a test file, with the other files
+hidden until **Show all**.
+
+<a href="images/mocks/TestHistory.png"><img src="images/mocks/TestHistory.png" alt="Mock 27: author: + is:test → the test changes in commits" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/test-history.png" alt="Built panel for test-history" width="900">
+
+</details>

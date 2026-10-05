@@ -36,6 +36,7 @@ still work.
 | `since:` | `d:` | `today`, `yesterday`, or a number + `min`, `h`, `d`, `w`, `m` (months), `y` | `since:2w timeout` | Both |
 | `type:` | `t:` | `file` (names only), `code` (lines only), or `commit` (switches to history) | `type:file retry` | Both |
 | `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
+| `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | `case:` | `c:` | `yes` or `no` | `case:yes RetryPolicy` | Both |
@@ -59,10 +60,15 @@ that mention it today. Each commit says where it matched ("in message · 3 hits 
 `message:timeout` searches the message alone. Operators
 marked "Both" adapt: `file:` keeps commits that changed a matching path, and `since:` keeps commits made in the
 window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
-changed now.
+changed now. `is:test` keeps commits' changes to test files too.
 
-`symbol:` only works on current files, and `author:` and `message:` only on history, so the panel flags
-`author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
+A test file is one in a `test/`, `tests/`, `__tests__/`, `spec/`, `e2e/` or `testdata/` folder, or one named the
+way its language names tests: `client_test.go`, `test_client.py`, `client_test.py`, `conftest.py`,
+`client.test.ts`, `client.spec.js`, `client_spec.rb`, `ClientTest.java`, `ClientTests.swift`. Outside Git nothing
+is uncommitted, so `is:changed` matches no files.
+
+`symbol:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only on history, so
+the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.
 
 ## Worked examples
@@ -71,6 +77,8 @@ same thing: `author:jane OR file:x` is an error.
 | --- | --- |
 | Tests Jane changed this month that mention a timeout | `author:jane since:30d file:_test\.py$ timeout` |
 | Where `RetryPolicy` is defined | `symbol:RetryPolicy` |
+| Retries outside the tests | `retry -is:test` |
+| TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |
 | Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |
 | Timeouts outside vendored code, either spelling | `(timeout OR time_out) -file:vendor/` |

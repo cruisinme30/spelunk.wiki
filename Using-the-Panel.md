@@ -33,8 +33,8 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - **Best match first.** Files that define what you searched for, are open in the editor, or are named after it come
   first, then recently changed ones; tests, vendored and generated files come last. A badge says why. `order:path` (or the `spelunk.order` setting) sorts by path
   instead. Commits are always newest first.
-- Files with uncommitted edits carry an **Uncommitted changes** badge; a result whose file is gone shows **No longer
-  exists**.
+- Files with uncommitted edits carry an **Uncommitted changes** badge, and `is:changed` keeps only them; a result
+  whose file is gone shows **No longer exists**.
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
   removes the filter.
 
