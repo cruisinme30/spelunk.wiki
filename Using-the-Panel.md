@@ -36,7 +36,7 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 
 | To | Do |
 | --- | --- |
-| Preview a result | Click it, or ↑ ↓. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the diff, with files outside `file:` behind **Show all** |
+| Preview a result | Click it, or ↑ ↓. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
 | Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff |
 | Open it beside the editor | ⌘↵. The panel stays open |
 | Step through results later | F4 and ⇧F4. The status bar says "Opened from search · result 2 of 5"; click it to go back |

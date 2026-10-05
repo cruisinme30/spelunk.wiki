@@ -35,7 +35,7 @@ The welcome page opens once, after installing (**Unified Search: Show Welcome** 
 | `retry_policy` | Files whose name or contents contain it |
 | `file:*.py retry` | Only Python files |
 | `symbol:RetryPolicy` | Where `RetryPolicy` is defined |
-| `author:jane timeout` | Jane's commits that added or removed `timeout` |
+| `author:jane timeout` | Jane's commits that mention `timeout` in a changed line or the message |
 | `message:"fix flaky"` | Commits whose message says "fix flaky" |
 | `since:2w timeout` | Files changed in the last two weeks that contain `timeout` |
 

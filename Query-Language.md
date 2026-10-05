@@ -50,9 +50,11 @@ Every query searches **one** of two things:
 | The query has… | It searches | Each result is | Text matches |
 | --- | --- | --- | --- |
 | No history operator | Current files | A file name, a code line, or a definition | File names and contents |
-| `author:`, `message:` or `type:commit` | Git history, newest first | A commit, opened as a diff | The lines each commit added or removed |
+| `author:`, `message:` or `type:commit` | Git history, newest first | A commit, opened as a diff | The lines each commit added or removed, **or** its message |
 
-So `author:jane timeout` finds Jane's commits whose diff touches `timeout`, not files that mention it today. Operators
+So `author:jane timeout` finds Jane's commits that mention `timeout` in a changed line or in the message, not files
+that mention it today. Each commit says where it matched ("in message · 3 hits in diff", "in message only"), and
+`message:timeout` searches the message alone. Operators
 marked "Both" adapt: `file:` keeps commits that changed a matching path, and `since:` keeps commits made in the
 window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
 changed now.
