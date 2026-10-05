@@ -28,6 +28,7 @@ flowchart LR
 | [`internal/indexer`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/indexer) | Keeps both indexes current and publishes snapshots. **Only writer** to the index directory | Answering searches |
 | [`internal/lang`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/lang) | A file's language from its name and shebang; `lang:` values | |
 | [`internal/symbols`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/symbols) | Definitions in a file, by a few regexes per language, for `sym:` and the preview outline | |
+| [`internal/testutil`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/testutil) | Helpers the tests share across packages, such as writing a tree of files; only tests import it | |
 | [`internal/protocol`](https://github.com/cruisinme30/spelunk/blob/main/daemon/internal/protocol) | Generated types (see [[Protocol]]) | |
 
 Run its tests alone with `cd daemon && go test ./...`. Trace a session with `SPELUNK_TRACE=<file>`.
