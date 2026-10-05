@@ -177,3 +177,21 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/smart-case.png" alt="Built panel for smart-case" width="900">
 
 </details>
+
+## 34 `type:added` finds the commits that added a line
+
+Screen id `added-removed-lines` · milestone 1.1
+
+`type:added retry_policy` lists the commits whose added lines mention `retry_policy`: who introduced it, and where.
+Each commit counts its hits "in added lines", and the preview marks the term only on `+` lines, so the `-` line
+that `Name max_attempts…` replaced stays unmarked. Messages aren't searched. A note counts the commit that only
+removed `retry_policy` lines, with **Search every changed line**, which writes `type:commit`. `type:removed` is the
+same for `-` lines: when something went away.
+
+<a href="images/mocks/AddedLines.png"><img src="images/mocks/AddedLines.png" alt="Mock 34: type:added finds the commits that added a line" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/added-removed-lines.png" alt="Built panel for added-removed-lines" width="900">
+
+</details>

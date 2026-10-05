@@ -55,7 +55,7 @@ still work.
 | `repo:` | `r:` | A regex (`^web`) or a glob (`web-*`) on the repo name | `repo:payments retry` | Both |
 | `language:` | `l:` | A language or alias: `python`, `py`, `ts`, `golang` | `language:python retry` | Both |
 | `since:` | `d:` | `today`, `yesterday`, or a number + `min`, `h`, `d`, `w`, `m` (months), `y` | `since:2w timeout` | Both |
-| `type:` | `t:` | `file` (names only), `code` (lines only), or `commit` (switches to history) | `type:file retry` | Both |
+| `type:` | `t:` | `file` (names only), `code` (lines only), `commit` (switches to history), or `added` or `removed` (history, only the lines commits added or removed) | `type:file retry` | Both |
 | `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
@@ -76,10 +76,14 @@ Every query searches **one** of two things:
 | --- | --- | --- | --- |
 | No history operator | Current files | A file name, a code line, or a definition | File names and contents |
 | `author:`, `message:` or `type:commit` | Git history, newest first | A commit, opened as a diff | The lines each commit added or removed, **or** its message |
+| `type:added` or `type:removed` | Git history, newest first | A commit, opened as a diff | Only the lines each commit added (or removed), never its message |
 
 So `author:jane timeout` finds Jane's commits that mention `timeout` in a changed line or in the message, not files
 that mention it today. Each commit says where it matched ("in message · 3 hits in diff", "in message only"), and
-`message:timeout` searches the message alone. Operators
+`message:timeout` searches the message alone. `type:added retry_policy` answers "who introduced this?": only `+`
+lines count, each commit says "3 hits in added lines", and its preview marks only those lines. `type:removed` asks
+when something went away. A note counts the commits that matched only elsewhere ("1 commit for retry_policy hidden
+by `type:added` · Search every changed line", which switches to `type:commit`). Operators
 marked "Both" adapt: `file:` keeps commits that changed a matching path, and `since:` keeps commits made in the
 window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
 changed now. `is:test` keeps commits' changes to test files too.

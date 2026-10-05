@@ -4,7 +4,7 @@ Each workspace root has two indexes, both built in-house on trigram posting list
 | Index | Package | Holds | Powers |
 | --- | --- | --- | --- |
 | Working tree | `daemon/internal/trigram` | Shards of file contents and paths | Text, `file:`, `language:`, `symbol:`, `type:file` |
-| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines | `author:`, `message:`, `type:commit`, `since:` |
+| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines with their `+` or `-` | `author:`, `message:`, `type:commit`, `type:added`, `type:removed`, `since:` |
 
 ```mermaid
 flowchart TB
@@ -27,7 +27,7 @@ flowchart TB
 | A file is saved | Re-read into a small overlay shard that masks its old copy, until the next build folds it in |
 | New commits | HEAD is polled; new commits become searchable within seconds |
 | First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
-| Next window opens | Indexes saved under `index.location` give results at once |
+| Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format is read again from scratch, once |
 
 ## Matching
 
