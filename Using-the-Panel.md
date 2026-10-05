@@ -9,7 +9,8 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 
 - **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
   and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`).
-- **The operator sheet** on the right: click an operator to insert it. Press `?` in an empty box to show it anytime.
+- **The operator sheet** on the right, or below the recent queries in a narrow panel: click an operator to insert it.
+  Press `?` in an empty box to scroll it into view.
 - **The divider** between them: drag it, or focus it and press ← →. Double-click resets it. The width is remembered.
 
 ## While you type
