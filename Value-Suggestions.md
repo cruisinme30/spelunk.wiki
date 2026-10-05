@@ -87,6 +87,9 @@ says "No Git repo".
 
 <a href="images/mocks/OtherValues-sym.png"><img src="images/mocks/OtherValues-sym.png" alt="Mock 22: values for sym:" width="900"></a>
 
+`ref:` offers the same definition names. `kind:` offers its six kinds, `function`, `method`, `class`, `interface`,
+`type` and `other`, each with what it covers, like `type:`'s values.
+
 ### `msg:`
 
 <a href="images/mocks/OtherValues-msg.png"><img src="images/mocks/OtherValues-msg.png" alt="Mock 22: values for msg:" width="900"></a>

@@ -17,7 +17,7 @@ Word setting.
 
 With `case:smart`, or the Case Sensitive setting on `smart`, case matches only when what you search for has a capital
 letter: `retry` finds `retry`, `Retry` and `RETRY`, but `RetryPolicy` finds only `RetryPolicy`. As in ripgrep's
-`--smart-case`, only the text terms and the values of `symbol:` and `message:` count, not filters such as `file:` or
+`--smart-case`, only the text terms and the values of `symbol:`, `ref:` and `message:` count, not filters such as `file:` or
 `repo:`. In a regex only literal letters count, so `/\W+retry/`, `/\p{Lu}/`, `/[A-Z]/` and letters after `(?i)` don't
 make it match case. When smart case matches case, the panel says what that hid ("18 matches hidden by `case:smart` ·
 Ignore case").
@@ -30,6 +30,21 @@ language. As in VS Code, an end of the term that is itself punctuation needs no 
 `foo.bar` and `word:yes ->` finds `a->b`. It applies to the words of the query wherever they match: code lines, file
 names, and a commit's changed lines and message. Operator values such as `file:`, `symbol:` and `message:` are not
 affected.
+
+### Definitions and uses
+
+`symbol:` finds where things are defined; `kind:` keeps one kind of definition. The kinds are what Spelunk's
+per-language rules tell apart: `function` (top-level functions, and functions assigned to a name), `method` (functions
+inside a class, struct or interface), `class` (classes, and structs, enums and objects in languages that call them
+classes), `interface` (interfaces, traits and protocols), `type` (type aliases, and structs, enums and unions in Go,
+Rust and C) and `other` (Ruby modules). `kind:` returns definitions on its own too, so `kind:class file:models/` lists
+the classes under `models/`, and `-kind:method` leaves methods out. When `kind:` hides definitions the panel says how
+many, with **Show every kind**.
+
+`ref:RetryPolicy` finds the lines that use a name: it matches `RetryPolicy` as a whole word, whatever `word:` says,
+and leaves out the lines that define it, so `class RetryPolicy:` is not a result but `RetryPolicy(max_attempts=3)` is.
+It matches by name, not by meaning, unlike VS Code's Find All References: a different `RetryPolicy` in another repo
+counts too, and so does the name in a comment or a string.
 
 ## Logic
 
@@ -57,6 +72,8 @@ still work.
 | `since:` | `d:` | `today`, `yesterday`, or a number + `min`, `h`, `d`, `w`, `m` (months), `y` | `since:2w timeout` | Both |
 | `type:` | `t:` | `file` (names only), `code` (lines only), `commit` (switches to history), or `added` or `removed` (history, only the lines commits added or removed) | `type:file retry` | Both |
 | `symbol:` | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | `symbol:RetryPolicy` | Files only |
+| `kind:` | `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | `kind:class symbol:Retry` | Files only |
+| `ref:` | `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
@@ -93,8 +110,8 @@ way its language names tests: `client_test.go`, `test_client.py`, `client_test.p
 `client.test.ts`, `client.spec.js`, `client_spec.rb`, `ClientTest.java`, `ClientTests.swift`. Outside Git nothing
 is uncommitted, so `is:changed` matches no files.
 
-`symbol:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only on history, so
-the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
+`symbol:`, `kind:`, `ref:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
+on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.
 
 ## Worked examples
@@ -103,6 +120,8 @@ same thing: `author:jane OR file:x` is an error.
 | --- | --- |
 | Tests Jane changed this month that mention a timeout | `author:jane since:30d file:_test\.py$ timeout` |
 | Where `RetryPolicy` is defined | `symbol:RetryPolicy` |
+| Every interface whose name has "Retry" | `kind:interface symbol:Retry` |
+| Where `RetryPolicy` is used, not defined | `ref:RetryPolicy` |
 | Retries outside the tests | `retry -is:test` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |

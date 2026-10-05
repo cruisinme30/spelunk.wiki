@@ -27,7 +27,7 @@ Search for "Spelunk" in Settings.
 | `spelunk.open.preview` | `true` | Open results in a preview editor that the next result replaces |
 | `spelunk.open.closeOnOpen` | `true` | Hide the panel after opening a result, except to the side |
 | `spelunk.index.historyDepth` | `2y` | How much Git history to index: `6m`, `2y` or `all` |
-| `spelunk.index.symbols` | `true` | Find definitions for `symbol:` while indexing |
+| `spelunk.index.symbols` | `true` | Find definitions for `symbol:` and `kind:` while indexing |
 | `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history |
 | `spelunk.index.includeIgnored` | `false` | Also index files matched by `.gitignore` |
 | `spelunk.index.maxFileSizeKB` | `1024` | Skip larger files |

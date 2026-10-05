@@ -195,3 +195,22 @@ same for `-` lines: when something went away.
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/added-removed-lines.png" alt="Built panel for added-removed-lines" width="900">
 
 </details>
+
+## 35 `kind:` keeps one kind of definition; `ref:` finds a name's uses
+
+Screen id `symbol-kinds` · milestone 1.1
+
+`sym:retry kind:class` keeps the classes whose names contain `retry`, `RetryPolicy` and `RetryConfig`, and a note
+counts the definitions of other kinds it hid (the `retry` functions), with **Show every kind**, which removes
+`kind:class`. `ref:RetryPolicy` finds the lines that use `RetryPolicy` as a whole word: the import, the calls and the
+return annotation, but not `class RetryPolicy:`, which defines it, nor `RetryPolicyError` or `retry_policy`.
+
+<a href="images/mocks/SymbolKinds.png"><img src="images/mocks/SymbolKinds.png" alt="Mock 35: kind: keeps one kind of definition; ref: finds a name's uses" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/symbol-kinds.png" alt="Built panel for symbol-kinds: sym:retry kind:class" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/references.png" alt="Built panel for symbol-kinds: ref:RetryPolicy" width="900">
+
+</details>

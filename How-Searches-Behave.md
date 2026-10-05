@@ -30,6 +30,8 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `case:yes a case:no` | Given twice | Remove the second |
 | `author:jane OR f:x` | Both sides of OR must search the same thing (commits or files) | |
 | `author:jane sym:Foo` | `sym:` searches current files, but this query searches commits | Remove `sym:Foo` |
+| `sym:Retry kind:func` | Bad value for `kind:` | The nearest kind: `kind:function` |
+| `ref:/Retry.*/` | `ref:` takes a name, not a regex | |
 | `/Retry(/`, `f:a[b` | Invalid regular expression | |
 | `-timeout` | Nothing to search for: every term is excluded | |
 | A query over 1,000 characters | Too long | |
