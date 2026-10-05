@@ -30,6 +30,8 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
 - **Results stream in** as they're found. The first page holds 500 (`defaultCount`, or `count:`); **Load more**
   fetches the next.
+- **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
+  with the matched letters highlighted: `usrsvc` finds `UserService.ts`. Code lines still match exactly.
 - **Best match first.** Files that define what you searched for, are open in the editor, or are named after it come
   first, then recently changed ones; tests, vendored and generated files come last. A badge says why. `order:path` (or the `spelunk.order` setting) sorts by path
   instead. Commits are always newest first.

@@ -178,6 +178,22 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 
 </details>
 
+## 33 Bare words find file names by their letters in order
+
+Screen id `fuzzy-file-names` · milestone 1.1
+
+`cfg` finds `http/config.py` and `http/config.yaml`, whose names have c, f and g in order from the start of a word,
+the way Quick Open finds files; each matched letter is highlighted. Code still needs the exact text, so the code
+section lists only the lines that say `cfg`. A name that contains the word itself, like `cfg.py`, would come first.
+
+<a href="images/mocks/FuzzyNames.png"><img src="images/mocks/FuzzyNames.png" alt="Mock 33: Bare words find file names by their letters in order" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names.png" alt="Built panel for fuzzy-file-names" width="900">
+
+</details>
+
 ## 34 `type:added` finds the commits that added a line
 
 Screen id `added-removed-lines` · milestone 1.1

@@ -5,6 +5,7 @@ A query is words and operators. Results update as you type.
 | Write | Matches |
 | --- | --- |
 | `retry policy` | Files that contain **both** words, anywhere in the file or its name |
+| `usrsvc` | Also file names that have its letters in order, like `UserService.ts` (see [Fuzzy file names](#fuzzy-file-names)) |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
 
@@ -30,6 +31,18 @@ language. As in VS Code, an end of the term that is itself punctuation needs no 
 `foo.bar` and `word:yes ->` finds `a->b`. It applies to the words of the query wherever they match: code lines, file
 names, and a commit's changed lines and message. Operator values such as `file:`, `symbol:` and `message:` are not
 affected.
+
+### Fuzzy file names
+
+A word also finds file names that have its letters in order, as VS Code's Quick Open does: `usrsvc` finds
+`UserService.ts`, `rtrypol` finds `retry_policy.py`, and `cfg` finds `config.py`. The first letter must start a word
+of the name (the name's start, after `_`, `-` or `.`, a capital after a lower-case letter, or a digit after a letter),
+so letters scattered through unrelated names don't match. A word without a `/` matches the file's name; one with a
+`/` matches the whole path, so `pay/rtry` finds `payments/retry_policy.py`. The matched letters are highlighted, and
+in best-match order such a name comes after the names that contain the word, best fuzzy match first.
+
+Only file names match this way: code lines still need the exact text. A `"phrase"`, a `/regex/`, a `-word` and any
+word under `word:yes` match exactly, and `case:yes` (or smart case) makes the letters match case.
 
 ### Definitions and uses
 
