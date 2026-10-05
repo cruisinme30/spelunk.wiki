@@ -6,6 +6,12 @@ Screen id `boolean-history` · milestone M3
 
 <a href="images/mocks/BooleanLogic.png"><img src="images/mocks/BooleanLogic.png" alt="Mock 7: AND / OR / ( ) / - / since: in history" width="900"></a>
 
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/boolean-history.png" alt="Built panel for boolean-history" width="900">
+
+</details>
+
 ## 8 `case:` + `/regex/` + `lang:`
 
 Screen id `case-regex-language` · milestone M1
@@ -36,11 +42,23 @@ Screen id `since-on-files` · milestone M4
 
 <a href="images/mocks/SinceWorkingTree.png"><img src="images/mocks/SinceWorkingTree.png" alt="Mock 10: since: on current files" width="900"></a>
 
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/since-on-files.png" alt="Built panel for since-on-files" width="900">
+
+</details>
+
 ## 11 `msg:"phrase"` + `repo:` + `count:`
 
 Screen id `message-repo-count` · milestone M3
 
 <a href="images/mocks/MessageCount.png"><img src="images/mocks/MessageCount.png" alt="Mock 11: msg:"phrase" + repo: + count:" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/message-repo-count.png" alt="Built panel for message-repo-count" width="900">
+
+</details>
 
 ## 12 `type:file` + `lang:`
 
@@ -59,3 +77,9 @@ Screen id `file-names-only` · milestone M2
 Screen id `words-in-messages` · milestone M3
 
 <a href="images/mocks/MessageWords.png"><img src="images/mocks/MessageWords.png" alt="Mock 23: Bare words match commit messages too" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/words-in-messages.png" alt="Built panel for words-in-messages" width="900">
+
+</details>

@@ -1,6 +1,9 @@
 The 23 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
+Each group page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
+VS Code's own editor and Settings, which the screenshot tool can't draw, so they have no screenshot.
+
 ## [[Core Query Modes|Core Query Modes]]
 
 The three things you search: names and contents, a path, and history.
@@ -19,7 +22,7 @@ How you learn the language without leaving the box.
 | --- | --- | --- | --- | --- |
 | 4 | [Empty box: recent queries + operator sheet](Discovering-Operators#4-empty-box-recent-queries--operator-sheet) | `empty-box` | M2 | ✓ screenshot |
 | 5 | [Autocomplete: operators](Discovering-Operators#5-autocomplete-operators) | `operator-suggestions` | M2 | ✓ screenshot |
-| 6 | [Autocomplete: author values](Discovering-Operators#6-autocomplete-author-values) | `value-suggestions` | M3 |  |
+| 6 | [Autocomplete: author values](Discovering-Operators#6-autocomplete-author-values) | `value-suggestions` | M3 | ✓ screenshot |
 
 ## [[Operators in Action|Operators in Action]]
 
@@ -27,13 +30,13 @@ Each operator family on real results.
 
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
-| 7 | [AND / OR / ( ) / - / `since:` in history](Operators-in-Action#7-and--or--------since-in-history) | `boolean-history` | M3 |  |
+| 7 | [AND / OR / ( ) / - / `since:` in history](Operators-in-Action#7-and--or--------since-in-history) | `boolean-history` | M3 | ✓ screenshot |
 | 8 | [`case:` + `/regex/` + `lang:`](Operators-in-Action#8-case--regex--lang) | `case-regex-language` | M1 | ✓ screenshot |
 | 9 | [`sym:` definitions](Operators-in-Action#9-sym-definitions) | `symbol-definitions` | M4 | ✓ screenshot |
-| 10 | [`since:` on current files](Operators-in-Action#10-since-on-current-files) | `since-on-files` | M4 |  |
-| 11 | [`msg:"phrase"` + `repo:` + `count:`](Operators-in-Action#11-msgphrase--repo--count) | `message-repo-count` | M3 |  |
+| 10 | [`since:` on current files](Operators-in-Action#10-since-on-current-files) | `since-on-files` | M4 | ✓ screenshot |
+| 11 | [`msg:"phrase"` + `repo:` + `count:`](Operators-in-Action#11-msgphrase--repo--count) | `message-repo-count` | M3 | ✓ screenshot |
 | 12 | [`type:file` + `lang:`](Operators-in-Action#12-typefile--lang) | `file-names-only` | M2 | ✓ screenshot |
-| 23 | [Bare words match commit messages too](Operators-in-Action#23-bare-words-match-commit-messages-too) | `words-in-messages` | M3 |  |
+| 23 | [Bare words match commit messages too](Operators-in-Action#23-bare-words-match-commit-messages-too) | `words-in-messages` | M3 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 
@@ -51,9 +54,9 @@ First run, opening results, the guide and settings.
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
 | 15 | [First run: pick a shortcut, index repos](Setup-Help-and-Settings#15-first-run-pick-a-shortcut-index-repos) | `first-run` | M5 | ✓ screenshot |
-| 16 | [Double-click opens the file at the match](Setup-Help-and-Settings#16-double-click-opens-the-file-at-the-match) | `opened-file` | M5 |  |
+| 16 | [Double-click opens the file at the match](Setup-Help-and-Settings#16-double-click-opens-the-file-at-the-match) | `opened-file` | M5 | VS Code's own UI |
 | 17 | [Help guide](Setup-Help-and-Settings#17-help-guide) | `help-page` | M2 | ✓ screenshot |
-| 18 | [Settings in VS Code](Setup-Help-and-Settings#18-settings-in-vs-code) | `settings` | M5 |  |
+| 18 | [Settings in VS Code](Setup-Help-and-Settings#18-settings-in-vs-code) | `settings` | M5 | VS Code's own UI |
 
 ## [[Value Suggestions|Value Suggestions]]
 
@@ -62,6 +65,6 @@ What autocomplete offers after each operator.
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
 | 19 | [Values: every author for `author:`](Value-Suggestions#19-values-every-author-for-author) | `author-values` | M3 | ✓ screenshot |
-| 20 | [Values: time windows for `since:`](Value-Suggestions#20-values-time-windows-for-since) | `since-values` | M2 |  |
-| 21 | [Values: file types and folders for `f:`](Value-Suggestions#21-values-file-types-and-folders-for-f) | `path-values` | M2 |  |
-| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-count-sym-msg) | `other-values` | M2 |  |
+| 20 | [Values: time windows for `since:`](Value-Suggestions#20-values-time-windows-for-since) | `since-values` | M2 | ✓ screenshot |
+| 21 | [Values: file types and folders for `f:`](Value-Suggestions#21-values-file-types-and-folders-for-f) | `path-values` | M2 | ✓ screenshot |
+| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-count-sym-msg) | `other-values` | M2 | ✓ screenshot |

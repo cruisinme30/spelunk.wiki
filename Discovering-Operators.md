@@ -29,3 +29,9 @@ Screen id `operator-suggestions` · milestone M2
 Screen id `value-suggestions` · milestone M3
 
 <a href="images/mocks/ValueSuggest.png"><img src="images/mocks/ValueSuggest.png" alt="Mock 6: Autocomplete: author values" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/value-suggestions.png" alt="Built panel for value-suggestions" width="900">
+
+</details>

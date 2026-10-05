@@ -18,11 +18,23 @@ Screen id `since-values` · milestone M2
 
 <a href="images/mocks/SinceValues.png"><img src="images/mocks/SinceValues.png" alt="Mock 20: Values: time windows for since:" width="900"></a>
 
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/since-values.png" alt="Built panel for since-values" width="900">
+
+</details>
+
 ## 21 Values: file types and folders for `f:`
 
 Screen id `path-values` · milestone M2
 
 <a href="images/mocks/PathValues.png"><img src="images/mocks/PathValues.png" alt="Mock 21: Values: file types and folders for f:" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/path-values.png" alt="Built panel for path-values" width="900">
+
+</details>
 
 ## 22 Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `sym:`, `msg:`
 
@@ -37,6 +49,12 @@ One board on the canvas, switched by its operator tweak. Each operator's values:
 ### `lang:`
 
 <a href="images/mocks/OtherValues-lang.png"><img src="images/mocks/OtherValues-lang.png" alt="Mock 22: values for lang:" width="900"></a>
+
+<details><summary>The built panel for <code>lang:</code></summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/other-values.png" alt="Built panel for other-values" width="900">
+
+</details>
 
 ### `type:`
 
