@@ -1,0 +1,35 @@
+Each workspace root has two indexes, both built in-house on trigram posting lists
+([ADR 0003](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0003-in-house-trigram-index.md), [ADR 0004](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0004-in-house-history-index.md)).
+
+| Index | Package | Holds | Powers |
+| --- | --- | --- | --- |
+| Working tree | `daemon/internal/trigram` | Shards of file contents and paths | Text, `f:`, `lang:`, `sym:`, `type:file` |
+| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines | `author:`, `msg:`, `type:commit`, `since:` |
+
+```mermaid
+flowchart TB
+  subgraph Indexer["indexer (only writer)"]
+    TW["Tree worker"] --> TS["New shard"]
+    HW["History worker<br/>git log -p -U0, newest first"] --> HS["New segment"]
+    SAVE["Saved file"] --> OV["Overlay shard<br/>masks old copies"]
+    HEAD["HEAD poll"] --> HW
+  end
+  TS -- "publish in one step" --> SNAP["Published snapshot"]
+  HS -- "publish in one step" --> SNAP
+  OV --> SNAP
+  SNAP --> ENG["Engines read"]
+```
+
+## Keeping it fresh
+
+| Event | What happens |
+| --- | --- |
+| A file is saved | Re-read into a small overlay shard that masks its old copy, until the next build folds it in |
+| New commits | HEAD is polled; new commits become searchable within seconds |
+| First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
+| Next window opens | Indexes saved under `index.location` give results at once |
+
+## Matching
+
+The history engine reuses the working tree's line matcher (`trigram.LineFinder`), so a term, a regex and case
+rules mean the same thing on current files and on commits. Regexes are RE2: linear time, no query can hang the daemon.

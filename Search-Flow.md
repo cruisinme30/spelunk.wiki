@@ -1,0 +1,56 @@
+A keystroke travels webview → host → daemon, and results stream back the same way in batches.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant W as Webview
+  participant H as Extension host
+  participant D as Daemon
+  participant E as Engine
+
+  W->>W: debounce (typingDelayMs)
+  W->>H: query.changed {text, cursor, seq}
+  H->>D: query/parse
+  D-->>H: ParsedQuery + completions
+  H-->>W: parse.result {seq}
+  Note over W: chips, errors, autocomplete
+  H->>D: $/cancelRequest (previous search)
+  H->>D: search/start {searchId, text}
+  D->>D: re-parse text, plan
+  D->>E: run Plan on published snapshot
+  loop up to 200 items per batch
+    E-->>D: ResultItems
+    D-->>H: search/batch
+    H-->>W: search.batch {seq}
+  end
+  D-->>H: search/start result {total, truncated, ms}
+  H-->>W: search.done {seq}
+```
+
+## What keeps it correct
+
+- **Stale responses are dropped.** Every message carries the keystroke's `seq`; the webview ignores anything older
+  than the newest it sent.
+- **Every keystroke cancels the last search.** Daemon loops check `ctx.Done()`.
+- **The daemon re-parses.** `search/start` takes text, not an AST, so the daemon never trusts a parse it didn't make.
+- **Searches read snapshots.** The indexer publishes complete indexes in one step, so a search never sees a
+  half-written one.
+
+## Selecting and opening
+
+```mermaid
+sequenceDiagram
+  participant W as Webview
+  participant H as Extension host
+  participant D as Daemon
+  W->>H: result.select {ref}
+  H->>D: preview/get {ref}
+  D-->>H: Preview
+  H-->>W: preview.result
+  W->>H: result.open {ref, where}
+  H->>D: open/resolve {ref}
+  D-->>H: path + line, or repo + sha
+  H->>H: open editor or commit diff
+```
+
+`ref` is opaque outside the daemon: hosts and webviews pass it back unchanged.

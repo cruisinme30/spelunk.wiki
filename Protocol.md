@@ -1,0 +1,53 @@
+Every message that crosses a process boundary is defined once, in
+[`protocol/protocol.schema.json`](https://github.com/cruisinme30/unified-search/blob/main/protocol/protocol.schema.json). `npm run gen` writes the TypeScript and Go
+types from it; nothing else defines a cross-boundary type. See [ADR 0002](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0002-json-schema-as-protocol-source.md).
+
+```mermaid
+flowchart LR
+  S["protocol.schema.json"] -- "gen.mjs" --> A["extension/src/protocol.gen.ts"]
+  S -- "gen.mjs" --> B["webview/src/protocol.gen.ts"]
+  S -- "gen.mjs" --> C["daemon/internal/protocol/protocol_gen.go"]
+```
+
+## Webview ↔ extension host
+
+Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
+
+| Webview → host | Host does |
+| --- | --- |
+| `query.changed` | Parses; if valid, cancels the running search and starts a new one |
+| `result.select` | Fetches a preview |
+| `result.open` | Opens the file at the line, or the commit diff |
+| `results.more` | Loads the next page |
+| `panel.close` | Hides the panel, keeps the query |
+
+| Host → webview | Drives |
+| --- | --- |
+| `parse.result` | Chips, errors, autocomplete, Aa and .* toggles |
+| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes |
+| `preview.result` | The right-hand preview |
+| `index.status` | Header dot and indexing banner |
+| `state.restore` | Reopening where you left off |
+
+## Extension host ↔ daemon
+
+JSON-RPC 2.0 on the daemon's stdin/stdout with LSP-style `Content-Length` framing. No network port.
+See [ADR 0001](https://github.com/cruisinme30/unified-search/blob/main/docs/adr/0001-go-daemon-over-stdio.md).
+
+| Method | Kind |
+| --- | --- |
+| `initialize`, `shutdown` / `exit` | Lifecycle |
+| `workspace/setRoots`, `settings/update` | Notifications from the host |
+| `query/parse` | Request |
+| `search/start` → `search/batch` × n | Request, results streamed as notifications |
+| `$/cancelRequest` | Cancel a running search |
+| `preview/get`, `open/resolve` | Requests on a result's `ref` |
+| `index/status`, `index/progress`, `index/rebuild` | Index state |
+
+## Changing the protocol
+
+1. Edit the schema, run `npm run gen`, commit both together.
+2. Additive changes (a new optional field or message) keep the protocol version.
+3. Anything an older peer would misread bumps it.
+
+Full field-level detail: [implementation plan, contracts 2 and 3](https://github.com/cruisinme30/unified-search/blob/main/docs/dev/implementation-plan.md#contract-2-webview--extension-host).
