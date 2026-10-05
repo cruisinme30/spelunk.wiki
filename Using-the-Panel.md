@@ -30,6 +30,9 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
 - **Results stream in** as they're found. The first page holds 500 (`defaultCount`, or `count:`); **Load more**
   fetches the next.
+- **Best match first.** Files that define what you searched for, or are named after it, come first; tests, vendored
+  and generated files come last, with a badge saying so. `order:path` (or the `spelunk.order` setting) sorts by path
+  instead. Commits are always newest first.
 - Files with uncommitted edits carry an **Uncommitted changes** badge; a result whose file is gone shows **No longer
   exists**.
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link

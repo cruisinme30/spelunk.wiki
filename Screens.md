@@ -1,4 +1,4 @@
-The 23 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
+The 25 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped as on the canvas. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each group page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -37,6 +37,8 @@ Each operator family on real results.
 | 11 | [`msg:"phrase"` + `repo:` + `count:`](Operators-in-Action#11-msgphrase--repo--count) | `message-repo-count` | M3 | ✓ screenshot |
 | 12 | [`type:file` + `lang:`](Operators-in-Action#12-typefile--lang) | `file-names-only` | M2 | ✓ screenshot |
 | 23 | [Bare words match commit messages too](Operators-in-Action#23-bare-words-match-commit-messages-too) | `words-in-messages` | M3 | ✓ screenshot |
+| 24 | [Best match first: definitions and names first, tests last](Operators-in-Action#24-best-match-first-definitions-and-names-first-tests-last) | `ranked-results` | 1.1 | ✓ screenshot |
+| 25 | [`order:path` keeps path order](Operators-in-Action#25-orderpath-keeps-path-order) | `path-order` | 1.1 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 
@@ -67,4 +69,4 @@ What autocomplete offers after each operator.
 | 19 | [Values: every author for `author:`](Value-Suggestions#19-values-every-author-for-author) | `author-values` | M3 | ✓ screenshot |
 | 20 | [Values: time windows for `since:`](Value-Suggestions#20-values-time-windows-for-since) | `since-values` | M2 | ✓ screenshot |
 | 21 | [Values: file types and folders for `f:`](Value-Suggestions#21-values-file-types-and-folders-for-f) | `path-values` | M2 | ✓ screenshot |
-| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-count-sym-msg) | `other-values` | M2 | ✓ screenshot |
+| 22 | [Values: `repo:`, `lang:`, `type:`, `case:`, `count:`, `order:`, `sym:`, `msg:`](Value-Suggestions#22-values-repo-lang-type-case-count-order-sym-msg) | `other-values` | M2 | ✓ screenshot |

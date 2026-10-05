@@ -83,3 +83,34 @@ Screen id `words-in-messages` · milestone M3
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/words-in-messages.png" alt="Built panel for words-in-messages" width="900">
 
 </details>
+
+## 24 Best match first: definitions and names first, tests last
+
+Screen id `ranked-results` · milestone 1.1
+
+Results from current files come best match first: `http/retry.py` defines `retry` and is named after it, so it leads
+both sections, and the tests sink to the bottom. Each section title says the order, and a badge says why a file moved:
+**definition**, or **test**, **vendored** or **generated**, whose path reads dimmer. The design also boosts the file
+open in the editor (**open**), which comes with `is:open`.
+
+<a href="images/mocks/Ranking.png"><img src="images/mocks/Ranking.png" alt="Mock 24: Best match first: definitions and names first, tests last" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/ranked-results.png" alt="Built panel for ranked-results" width="900">
+
+</details>
+
+## 25 `order:path` keeps path order
+
+Screen id `path-order` · milestone 1.1
+
+`order:path`, or the `spelunk.order` setting, sorts by repo, then path, then line, as before ranking.
+
+<a href="images/mocks/PathOrder.png"><img src="images/mocks/PathOrder.png" alt="Mock 25: order:path keeps path order" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/path-order.png" alt="Built panel for path-order" width="900">
+
+</details>

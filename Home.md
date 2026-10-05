@@ -24,7 +24,7 @@ flowchart LR
 
 ## See it
 
-- [[Screens]]: all 23 design mocks, with the built panel beside them
+- [[Screens]]: all 25 design mocks, with the built panel beside them
 
 ## Understand it
 

@@ -40,8 +40,10 @@ still work.
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | `case:` | `c:` | `yes` or `no` | `case:yes RetryPolicy` | Both |
 | `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
+| `order:` | `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |
 
-`type:`, `case:` and `count:` apply to the whole query, so each may appear once, outside parentheses, `OR` and `-`.
+`type:`, `case:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`
+and `-`.
 
 ## Files or commits
 

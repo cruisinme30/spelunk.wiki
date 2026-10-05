@@ -20,6 +20,7 @@ Search for "Spelunk" in Settings.
 | `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F), or `none` |
 | `spelunk.caseSensitive` | `false` | Match case by default. A `case:` in the query always wins |
 | `spelunk.defaultCount` | `500` | Results per page without `count:` |
+| `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
 | `spelunk.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
 | `spelunk.open.trigger` | `doubleClick` | Whether a single or double click opens a result. A single click always previews |
 | `spelunk.open.preview` | `true` | Open results in a preview editor that the next result replaces |
