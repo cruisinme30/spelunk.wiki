@@ -67,4 +67,5 @@ On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
 ## Help
 
 **Spelunk: Open Help** opens a guide with every operator, worked examples (each with a **Try** button), keys
-and settings.
+and settings. In a narrow editor the operator table turns into one card per operator, its **Try** button beside the
+name.
