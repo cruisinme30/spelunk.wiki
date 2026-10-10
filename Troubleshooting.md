@@ -74,7 +74,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
 | Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
 | A match across lines | Shows its first line and up to 10 more, then where it ends; the preview shows up to 200 more |
-| `at:` | A revision's files are read from Git the first time it is searched, which takes longer the bigger the repo, and kept for the next search: the two newest revisions at a time, in memory only |
+| `at:` | A revision's files are read from Git the first time it is searched, every repo at once, which takes as long as the biggest repo needs, and kept for the next search: the two newest revisions at a time, in memory only |
 | A `struct:` template | A result lists up to 80 characters of what each hole took. A template whose holes could split a line in very many ways stops trying in that file after a bounded amount of work (two million steps, and more for a bigger file), so no template can hold the search; the search goes on in other files, and its results are marked truncated |
 
 ## Something went wrong. What now?
