@@ -30,7 +30,8 @@ changed a matching path, and the preview hides the other files until **Show all*
 | --- | --- | --- | --- |
 | `r:` | A regex (`^web`) or a glob (`web-*`) on the repo name | Current files and commits | `repo:payments retry` |
 
-The repo menu (**All repos · N**) writes the same filter. See [Using the Panel](Using-the-Panel#while-you-type).
+The repo menu (**All repos · N**) and the repo facet write it anchored to the whole name, `repo:^api$`, so picking
+`api` doesn't also search `payments-api`. See [Using the Panel](Using-the-Panel#while-you-type).
 
 ## `language:`
 

@@ -63,9 +63,9 @@ The first page holds 500 results (`spelunk.results.count`); **Load more** fetche
 A row between the query chips and the results counts every result the search found, not just the page shown: by
 repo, language and top folder for file names and code, and by repo, author and month (newest first) for commits.
 Each facet shows its five biggest buckets, then **+N** for the rest. Click a bucket to keep only its results: it adds
-that bucket's filter to the query, such as `repo:payments-api`, `lang:python`, `f:^src/`, `author:"Jane Doe"` or, for a
+that bucket's filter to the query, such as `repo:^payments-api$`, `lang:python`, `f:^src/`, `author:"Jane Doe"` or, for a
 month, `since:2026-09 until:2026-09`. Alt-click (or Alt+Enter) adds the filter that leaves it out instead
-(`-repo:shared-libs`, or `-(since:2026-09 until:2026-09)`). A bucket the query keeps shows pressed; one it leaves out
+(`-repo:^shared-libs$`, or `-(since:2026-09 until:2026-09)`). A bucket the query keeps shows pressed; one it leaves out
 stays in the row, struck through, though it no longer finds anything. Clicking either takes its filter back out. The
 row hides when there's nothing to choose between, such as one repo and one language.
 
