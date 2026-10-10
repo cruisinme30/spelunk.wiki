@@ -70,6 +70,9 @@ names, commit-message words.
 ago · Before Sat, Sep 19", with how many files haven't changed since, under the headings Calendar days, Hours ago and
 Longer ago. Neither suggests dates; type one (`2026-09-30` or `2026-09`) and it's checked as you go.
 
+Each window counts the files the search would keep, as [`since:`](Commits-and-Time#since) decides: in Git a file
+changed when it was last committed, or now when it has uncommitted changes, and elsewhere when it was last saved.
+
 <!-- /screen -->
 
 ### File types and folders
