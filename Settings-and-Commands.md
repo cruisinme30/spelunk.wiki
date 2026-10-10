@@ -72,7 +72,7 @@ group's name. One value serves the whole window, so they're set in user or works
 | `spelunk.ui.showParsedQuery` | `true` | Show the chips under the box |
 | `spelunk.ui.recentQueries` | `20` | How many recent queries to remember, 0 to 100. Lowering it forgets the oldest; 0 keeps none |
 | `spelunk.ui.previewContextLines` | `7` | Lines the file preview shows above and below the selected match, 0 to 100 |
-| `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). Set it in a workspace to share pins; pinning then saves there |
+| `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). A query listed twice is one pin, in its first place, watched if either entry is. Set it in a workspace to share pins; pinning then saves there |
 
 ### Watches
 
