@@ -102,11 +102,13 @@ worked", until the query is fixed. A warning doesn't stop the search; it flags s
 
 ### `no_positive_term`
 
-**Add something to search for: every term is excluded with -.**
+**Add something to search for: every term is excluded with - or NOT**, or, for a query of only operators that
+shape the search, **Add something to search for: case:yes only shapes the search**.
 
 | You type | Fix it offers |
 | --- | --- |
 | `-timeout`, `NOT timeout` | None |
+| `case:yes`, `case:yes count:5` | None |
 
 ### `query_too_long`
 
