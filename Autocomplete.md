@@ -1,5 +1,6 @@
 The query box suggests as you type: operators from the first letter, then each operator's values. ↑ ↓ move through
-the suggestions, Tab inserts one, `?` opens Help, and Esc closes them.
+the suggestions, Tab inserts one, and Esc closes them. While operators are suggested, `?` opens Help; among an
+operator's values it is typed like any other character, since globs (`f:*.ts?`) and regexes use it.
 
 ## Operators
 
