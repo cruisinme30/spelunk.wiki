@@ -22,6 +22,7 @@ Search for "Spelunk" in Settings.
 | `spelunk.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
 | `spelunk.defaultCount` | `500` | Results per page without `count:` |
 | `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
+| `spelunk.results.contextLines` | `0` | Lines shown above and below each code match, 0 to 3. The **Context** buttons in the Code heading set it, where its value comes from (workspace or user) |
 | `spelunk.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
 | `spelunk.open.trigger` | `doubleClick` | Whether a single or double click opens a result. A single click always previews |
 | `spelunk.open.preview` | `true` | Open results in a preview editor that the next result replaces |

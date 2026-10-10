@@ -24,6 +24,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `replace.save` | Saves the files the last replace changed |
 | `panel.close` | Hides the panel, keeps the query |
 | `pinned.save` / `pinned.remove` | Pins, renames or unpins a query in `spelunk.ui.pinnedQueries` |
+| `context.set` | Saves `spelunk.results.contextLines` from the Context buttons; the settings change runs the query again, and each code result then carries `contextBefore` and `contextAfter` |
 
 | Host → webview | Drives |
 | --- | --- |

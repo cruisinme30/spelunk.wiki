@@ -270,3 +270,21 @@ return annotation, but not `class RetryPolicy:`, which defines it, nor `RetryPol
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/references.png" alt="Built panel for symbol-kinds: ref:RetryPolicy" width="900">
 
 </details>
+
+## 36 Context lines: a few lines around each code match, merged when they touch
+
+Screen id `context-lines` · milestone 1.2
+
+With **±2** pressed in the Code heading, each match of `_retry` shows two dimmed lines above and below it. The
+matches on lines 14 and 17 of `client.py` share one run from 12 to 19 instead of repeating lines 15 and 16, and
+**⋯** marks the jump to the run around line 31. A run drops only the indentation all its lines share, so the code
+keeps its shape. ↑ ↓ step from match to match, skipping the dimmed lines, and **0** (the default) shows only the
+matching lines. The buttons save `spelunk.results.contextLines`.
+
+<a href="images/mocks/ContextLines.png"><img src="images/mocks/ContextLines.png" alt="Mock 36: Context lines: a few lines around each code match, merged when they touch" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/context-lines.png" alt="Built panel for context-lines: f:http/ retry with ±2" width="900">
+
+</details>

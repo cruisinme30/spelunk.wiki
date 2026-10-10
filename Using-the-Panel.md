@@ -38,6 +38,10 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - **Best match first.** Files that define what you searched for, are open in the editor, or are named after it come
   first, then recently changed ones; tests, vendored and generated files come last. A badge says why. `order:path` (or the `spelunk.order` setting) sorts by path
   instead. Commits are always newest first.
+- **Context lines.** **Context 0 · ±1 · ±2 · ±3** in the Code heading shows up to three dimmed lines above and
+  below each code match (`results.contextLines`, 0 by default). Matches close together share one run of lines, so
+  none shows twice, and **⋯** marks the lines skipped between runs. ↑ ↓ still step from match to match. See
+  [mock 36](Operators-in-Action#36-context-lines-a-few-lines-around-each-code-match-merged-when-they-touch).
 - Files with uncommitted edits carry an **Uncommitted changes** badge, and `is:changed` keeps only them; a result
   whose file is gone shows **No longer exists**.
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
