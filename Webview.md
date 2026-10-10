@@ -5,6 +5,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | --- | --- |
 | [`panel.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/panel.ts) | `SearchPanel`: input, keyboard, host messages; calls the renderers |
 | [`state.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/state.ts) | `ViewState` |
+| [`resultSelection.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/resultSelection.ts) | Which result is selected: ↑↓ and clicks move it, and the host is asked for its preview |
 | [`host.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/host.ts) | The only code that talks to VS Code |
 | [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, facets, results, preview |
 | [`operators.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
