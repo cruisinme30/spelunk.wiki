@@ -91,7 +91,7 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | `kind:` | `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | `kind:class symbol:Retry` | Files only |
 | `ref:` | `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
 | `content:` | | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | `content:retry` | Both |
-| `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged) or `test` (a test file) | `retry -is:test` | Both (`test`); files only (`open`, `changed`) |
+| `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | `RetryPolicy -is:generated -is:vendored` | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | `case:` | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
@@ -135,12 +135,21 @@ its value ends. A day or a month counts in full, so `until:2026-09-30` and `unti
 before October 1, `until:yesterday` everything before today and `until:today` everything up to now. A length of
 time ends where `since:` would start: `until:2w` keeps what is older than two weeks. Together they make a range:
 `since:2026-09 until:2026-09` is September 2026. Dates and `today` are in your time zone, and a date that doesn't
-exist (`2026-02-30`) is an error that offers the nearest real one. `is:test` keeps commits' changes to test files too.
+exist (`2026-02-30`) is an error that offers the nearest real one. `is:test`, `is:generated` and `is:vendored` keep
+commits' changes to those files too.
 
 A test file is one in a `test/`, `tests/`, `__tests__/`, `spec/`, `e2e/` or `testdata/` folder, or one named the
 way its language names tests: `client_test.go`, `test_client.py`, `client_test.py`, `conftest.py`,
 `client.test.ts`, `client.spec.js`, `client_spec.rb`, `ClientTest.java`, `ClientTests.swift`. Outside Git nothing
 is uncommitted, so `is:changed` matches no files.
+
+A generated file is one a tool wrote: named like generated code (`*.pb.go`, `*_gen.go`, `*.gen.go`, `*.gen.ts`,
+`*_pb2.py`, `*_pb2_grpc.py`, `*_pb2.pyi`, `*.min.js`, `*.min.css`), or with `@generated`, or `DO NOT EDIT` beside the
+word "generated", in its first kilobyte, as Go's `Code generated … DO NOT EDIT.` and protoc's header put it. A
+commit's files have no header to read, so in a commit search `is:generated` goes by the name alone. A vendored file
+is one in a `vendor/`, `node_modules/`, `third_party/` or `dist/` folder; `index.exclude` leaves the first two out of
+the index by default. These are the files best-match ranking puts last, so `-is:generated -is:vendored` keeps a search
+or a replace to code people wrote, and a note under the results says how many matches each one left out.
 
 `symbol:`, `kind:`, `ref:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
 on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
@@ -155,6 +164,7 @@ same thing: `author:jane OR file:x` is an error.
 | Every interface whose name has "Retry" | `kind:interface symbol:Retry` |
 | Where `RetryPolicy` is used, not defined | `ref:RetryPolicy` |
 | Retries outside the tests | `retry -is:test` |
+| Rename `RetryPolicy` without touching generated or copied-in code | `RetryPolicy -is:generated -is:vendored` |
 | Lines that mention retry, without the files named after it | `content:retry` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |

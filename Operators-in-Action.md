@@ -288,3 +288,24 @@ matching lines. The buttons save `spelunk.results.contextLines`.
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/context-lines.png" alt="Built panel for context-lines: f:http/ retry with ±2" width="900">
 
 </details>
+
+## 37 `-is:generated` / `-is:vendored` leave tool-written and third-party files out
+
+Screen id `generated-vendored` · milestone 1.2
+
+Renaming `RetryPolicy` to `BackoffPolicy` would also edit protoc's `retry_pb2.py`, a copy of someone else's code in
+`third_party/` and a bundle in `dist/`. `-is:generated -is:vendored` leaves those files out, so **Replace all** only
+touches the code people wrote, and a note under the code says how many matches each filter left out, with **Show
+them**. `is:generated` and `is:vendored` keep only those files instead, and in a commit search they keep the commits'
+changes to them. Typing `is:` lists both, with how many files are in each and what counts. The mock's first panel
+shows 1.1, before the two filters, when `retry_pb2.py` wasn't even recognised as generated.
+
+<a href="images/mocks/GeneratedVendored.png"><img src="images/mocks/GeneratedVendored.png" alt="Mock 37: -is:generated / -is:vendored leave tool-written and third-party files out" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/generated-vendored.png" alt="Built panel for generated-vendored: RetryPolicy -is:generated -is:vendored, replaced with BackoffPolicy" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/generated-vendored-values.png" alt="Built panel for generated-vendored: RetryPolicy -is:" width="900">
+
+</details>

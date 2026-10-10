@@ -36,7 +36,8 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
   with the matched letters highlighted: `usrsvc` finds `UserService.ts`. Code lines still match exactly.
 - **Best match first.** Files that define what you searched for, are open in the editor, or are named after it come
-  first, then recently changed ones; tests, vendored and generated files come last. A badge says why. `order:path` (or the `spelunk.order` setting) sorts by path
+  first, then recently changed ones; tests, vendored and generated files come last. A badge says why, and
+  `-is:generated -is:vendored` leaves the last two out altogether. `order:path` (or the `spelunk.order` setting) sorts by path
   instead. Commits are always newest first.
 - **Context lines.** **Context 0 · ±1 · ±2 · ±3** in the Code heading shows up to three dimmed lines above and
   below each code match (`results.contextLines`, 0 by default). Matches close together share one run of lines, so
