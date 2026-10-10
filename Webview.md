@@ -17,3 +17,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 
 Fix-its, completions and toggles are text edits followed by an ordinary `query.changed`. See [[Screens]] for what
 each state looks like.
+
+---
+
+**Next:** [[Testing]]: the test layers and oracles.

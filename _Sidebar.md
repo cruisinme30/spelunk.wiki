@@ -1,37 +1,37 @@
 **[[Home]]**
 
-**User Guide**
+**Start here**
+- [[Why Spelunk]]
 - [[Getting Started]]
-- [[Query Language]]
-- [[Using the Panel]]
-- [[How Searches Behave]]
-- [[Settings and Commands]]
+- [[Recipes]]
 
-**Architecture**
+**Query reference**
+- [[All operators|Query Language]]
+- [[Words, regex and logic|Words Regex and Logic]]
+- [[Files and repos|Files and Repos]]
+- [[Definitions and code shape|Definitions and Code Shape]]
+- [[Commits and time|Commits and Time]]
+- [[Results and ranking|Results and Ranking]]
+- [[Error index|Error Index]]
+
+**The panel**
+- [[Using the Panel]]
+- [[Autocomplete]]
+- [[Settings and Commands]]
+- [[Troubleshooting]]
+
+**How it works**
 - [[Overview|Architecture Overview]]
 - [[Search Flow]]
-- [[Protocol]]
 - [[Indexing]]
-
-**Components**
-- [[Daemon]]
-- [[Extension Host]]
-- [[Webview]]
-
-**Rules**
+- [[Protocol]]
 - [[Invariants]]
 - [[Cross-Cutting Concerns]]
-
-**Screens**
-- [[All screens|Screens]]
-- [[Core query modes|Core Query Modes]]
-- [[Discovering operators|Discovering Operators]]
-- [[Operators in action|Operators in Action]]
-- [[Errors and edge states|Errors and Edge States]]
-- [[Setup, help, settings|Setup Help and Settings]]
-- [[Value suggestions|Value Suggestions]]
-
-**Project**
 - [[Decisions]]
+- [[Glossary]]
+
+**Contributing**
+- [[Your first change|Contributing]]
+- Code map: [[Daemon]] · [[Extension Host]] · [[Webview]]
 - [[Testing]]
-- [[Contributing]]
+- [[Screens]]

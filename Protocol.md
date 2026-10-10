@@ -62,3 +62,7 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 3. Anything an older peer would misread bumps it.
 
 Full field-level detail: [implementation plan, contracts 2 and 3](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/implementation-plan.md#contract-2-webview--extension-host).
+
+---
+
+**Next:** [[Invariants]]: the rules a change must not break.

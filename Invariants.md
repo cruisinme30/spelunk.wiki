@@ -9,3 +9,7 @@ These rules always hold. Each keeps a whole class of bugs out, so a change that 
 | **One write path** | Only Replace all changes the user's files: the host applies the daemon's `replace/plan` as one `WorkspaceEdit`, after checking each planned line still reads as the daemon read it. The daemon never writes them | An edit landing on a line that moved, or half a replace |
 | **Engines own results** | The RPC layer forwards `ResultItem`s unchanged | Results changed in transit |
 | **Protocol changes start in the schema** | Additive changes keep the version; breaking ones bump it | Type drift between Go and TypeScript |
+
+---
+
+**Next:** [[Cross-Cutting Concerns]]: cancellation, offsets, limits and budgets.

@@ -26,3 +26,7 @@ node scripts/screenshotPanel.mjs --query 'retry_policy' --out panel.png
 ```
 
 Renders the real daemon, controller and webview in Chromium, to compare against the mocks.
+
+---
+
+**Next:** [[Screens]]: every mock, with the built panel beside it.

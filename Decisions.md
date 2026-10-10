@@ -10,3 +10,7 @@ contributor might question; never edit an accepted one, supersede it.
 
 > The [implementation plan](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/implementation-plan.md) still describes Zoekt and SQLite; ADRs 0003 and 0004
 > replaced those parts.
+
+---
+
+**Next:** [[Glossary]]: the words the wiki and the code use.

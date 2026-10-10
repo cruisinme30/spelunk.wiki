@@ -33,3 +33,7 @@ flowchart TB
 
 The history engine reuses the working tree's line matcher (`trigram.LineFinder`), so a term, a regex and case
 rules mean the same thing on current files and on commits. Regexes are RE2: linear time, no query can hang the daemon.
+
+---
+
+**Next:** [[Protocol]]: the messages between the processes.

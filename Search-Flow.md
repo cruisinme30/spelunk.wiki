@@ -58,3 +58,7 @@ sequenceDiagram
 ```
 
 `ref` is opaque outside the daemon: hosts and webviews pass it back unchanged.
+
+---
+
+**Next:** [[Indexing]]: how the indexes are built and kept fresh.
