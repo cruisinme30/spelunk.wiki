@@ -133,7 +133,7 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 | Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff, and a result at a revision (`at:`) as the file was then, read-only |
 | See what changed since a revision | **Compare with now** in the preview of an `at:` result opens a diff of the file then against the file now. It's off when the file was deleted since, or is the same now |
 | Open it beside the editor | ⌘↵. The panel stays open |
-| Step through results later | F4 and ⇧F4. The status bar says "Opened from search · result 2 of 5"; click it to go back |
+| Step through results later | F4 and ⇧F4, except where VS Code's Search or References lists have the focus. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
 
 ### Opening a result
@@ -200,7 +200,7 @@ Esc closes the row, and the results show the search again.
 | ? | Show the operator sheet (in an empty box) |
 | ⇧⌫ | Remove the selected recent query, or unpin the selected pin (in an empty box) |
 | ⌥W | Watch the selected pin for new commits, or stop (in an empty box) |
-| F4 / ⇧F4 | Next / previous result, without reopening the panel |
+| F4 / ⇧F4 | Next / previous result, without reopening the panel. The Search view, a search editor, a references peek and the References view keep F4 for their own lists |
 | ↑ ↓, Home, End (in the repo menu) | Move through the repos; ↵ picks one, and Tab leaves the menu |
 | Esc | Close the repo menu (back to its button) or suggestions, then close the panel |
 

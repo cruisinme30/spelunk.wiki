@@ -8,7 +8,7 @@ Run from the Command Palette.
 | --- | --- |
 | **Spelunk: Open** | Open the search panel |
 | **Spelunk: Open Help** | The guide: operators, examples, keys |
-| **Spelunk: Next Result** / **Previous Result** | Step through results (F4 / ⇧F4) |
+| **Spelunk: Next Result** / **Previous Result** | Step through results (F4 / ⇧F4); listed while there are results |
 | **Spelunk: Rebuild Index** | Pick a repo, or All repos, and build its index again from scratch |
 | **Spelunk: Restart Search** | Restart the search process |
 | **Spelunk: Show Welcome** | Reopen the welcome page |
