@@ -55,6 +55,10 @@ path reads dimmer.
 The first page holds 500 results (`spelunk.results.count`); **Load more** fetches the next. Any count over
 50,000 stops there, and the results say they were truncated.
 
+A note that counts what a filter hid ("18 matches hidden by `case:yes`") shows only when every one could be counted:
+a search that runs out of time, or whose count without the filter passes 50,000, leaves the note out rather than
+show a number too small.
+
 ## Facets
 
 <!-- screen:result-facets -->
