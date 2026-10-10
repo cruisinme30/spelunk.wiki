@@ -16,8 +16,10 @@ Run from the Command Palette.
 ## Settings
 
 Search for "Spelunk" in Settings. They're grouped the way the Settings page lists them, and each key starts with its
-group's name. One value serves the whole window, so they're set in user or workspace settings, never per folder; a few
-(the shortcut, typing delay, opening and display choices) only in user settings.
+group's name. One value serves the whole window, so they're set in user or workspace settings (a folder's
+`.vscode/settings.json` when you open just that folder), never per folder of a multi-root workspace. Some only in
+user settings: the shortcut, the typing delay, the three opening choices, `ui.showParsedQuery` and `ui.recentQueries`;
+and `index.location` only in this machine's user settings.
 
 ### Shortcut
 
@@ -84,8 +86,9 @@ group's name. One value serves the whole window, so they're set in user or works
 
 Five settings moved into their groups. A value saved under an old key, in user or workspace settings, moves to the new
 key when Spelunk starts or when the value appears, unless the new key already has one; a `true` or `false` saved for
-`caseSensitive` moves as `on` or `off`. An old key's value in folder settings, or in workspace settings for the typing
-delay, which only user settings hold, is removed.
+`caseSensitive` moves as `on` or `off`. An old typing delay in workspace settings is removed, since only user settings
+hold the new one. In a multi-root workspace, an old key in one folder's settings is left alone: VS Code never applied
+it there, and it moves when that folder is opened on its own.
 
 | Old key | New key |
 | --- | --- |
