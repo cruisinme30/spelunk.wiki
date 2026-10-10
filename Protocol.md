@@ -17,7 +17,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | --- | --- |
 | `query.changed` | Parses; if valid, cancels the running search and starts a new one |
 | `result.select` | Fetches a preview |
-| `result.open` | Opens the file at the line, or the commit diff; a file at a revision (`at:`) read-only, or, with `where: "compare"`, as a diff against the file now |
+| `result.open` | Opens the file at the line, or the commit diff; a file at a revision (`at:`) read-only, or, with `where: "compare"`, as a diff against the file now (read-only when the file was deleted since) |
 | `results.more` | Loads the next page |
 | `replace.preview` | Asks the daemon what replacing the query's matches would change (`replace/plan`) |
 | `replace.apply` | Plans again and, if the matches are still the previewed count, applies the edits as one `WorkspaceEdit` |
