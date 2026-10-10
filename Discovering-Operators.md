@@ -62,7 +62,7 @@ Screen id `query-watches` · milestone 1.2
 
 <a href="images/mocks/QueryWatches.png"><img src="images/mocks/QueryWatches.png" alt="Mock 38: a watched pin with 2 new commits, and the notification" width="900"></a>
 
-<a href="images/mocks/WatchResults.png"><img src="images/mocks/WatchResults.png" alt="Mock 38a: the watched query's results with its new commits tagged New" width="900"></a>
+<a href="images/mocks/QueryWatches-results.png"><img src="images/mocks/QueryWatches-results.png" alt="Mock 38a: the watched query's results with its new commits tagged New" width="900"></a>
 
 A pinned query that searches commits (it has `author:`, `msg:` or `type:commit`) gets a bell. Click it, or press ⌥W
 on the selected pin, to watch the query: the bell stays lit, and whenever the history index takes in new commits (a
