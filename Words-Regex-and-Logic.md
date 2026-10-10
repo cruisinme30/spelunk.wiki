@@ -196,6 +196,9 @@ that text instead of reading it as an operator.
 plain word is just a character, and lowercase `and`, `or` and `not` are words to search for: `daemon|search` matches the text `daemon|search`, and the panel warns and offers
 `daemon OR search` or `/daemon|search/` instead.
 
+A `-` excludes only what starts like a word, a `"phrase"`, a `/regex/`, an operator or a group. Before punctuation it
+is part of the text: `->`, `-=` and `--verbose` search for themselves.
+
 <!-- screen:boolean-history -->
 **Screen 7: AND / OR / ( ) / - / `since:` in history** · Screen id `boolean-history` · milestone M3
 
