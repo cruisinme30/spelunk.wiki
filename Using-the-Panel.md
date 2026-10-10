@@ -201,7 +201,10 @@ Esc closes the row, and the results show the search again.
 | ⇧⌫ | Remove the selected recent query, or unpin the selected pin (in an empty box) |
 | ⌥W | Watch the selected pin for new commits, or stop (in an empty box) |
 | F4 / ⇧F4 | Next / previous result, without reopening the panel |
-| Esc | Close the repo menu or suggestions, then close the panel |
+| ↑ ↓, Home, End (in the repo menu) | Move through the repos; ↵ picks one, and Tab leaves the menu |
+| Esc | Close the repo menu (back to its button) or suggestions, then close the panel |
+
+Screen readers hear the suggestion or result ↑↓ is on, and, in an empty box, the query ↵ would run.
 
 On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
 
