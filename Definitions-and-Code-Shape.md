@@ -85,14 +85,15 @@ strings.
 - Inside the template's brackets a hole may run over lines; outside them it stays on the line where it starts, so
   `return :[x];` can't take the rest of a file without semicolons.
 - Spaces and line breaks don't matter, except between two words: `foo(a,b)` finds `foo( a ,\n b )`, and `return x`
-  doesn't find `returnx`. Punctuation written together stays together: `a == :[b]` doesn't find `a = = 1`.
+  doesn't find `returnx`. Punctuation written together stays together: `a == :[b];` doesn't find `a = = 1;`.
 - Code in comments and strings never matches, by each language's rules (Python's `#` and triple quotes, Go's raw
   strings, Rust's lifetimes, SQL's `--`, and so on); a hole may take a string or a comment whole. A file in no known
   language reads `"…"` as a string and has no comments.
-- A name used twice must take the same code, spaces aside: `if :[x] == :[x]` finds a value compared with itself.
+- A name used twice must take the same code, spaces aside: `if :[x] == :[x] {` finds a value compared with itself.
   `:[_]` takes anything and is never compared.
 - A template's brackets needn't pair up (`if err != nil {` is a template), but it must start and end with code, and
-  two holes need code between them, or the query says what's wrong.
+  two holes need code between them, or the query says what's wrong. A hole takes as little as it can, so one at
+  the end would always take nothing: end `a == :[b]` with what comes after `b`, as in `a == :[b];`.
 
 Each match is one result on the line it starts, showing every line it spans like a [regex across
 lines](Words-Regex-and-Logic#regexes-across-lines): the template's code is marked in the term's color and each hole's code in its own
