@@ -45,7 +45,7 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | Method | Kind |
 | --- | --- |
 | `initialize`, `shutdown` / `exit` | Lifecycle |
-| `workspace/setRoots`, `settings/update`, `watch/set` | Notifications from the host (`watch/set` lists the watched pins) |
+| `workspace/setRoots`, `workspace/didChangeFiles`, `settings/update`, `watch/set` | Notifications from the host (`watch/set` lists the watched pins). The daemon applies new roots and changed files in the background, in the order they came, so no request waits for the indexer |
 | `query/parse` | Request |
 | `search/start` → `search/batch` × n | Request, results streamed as notifications |
 | `$/cancelRequest` | Cancel a running search |
