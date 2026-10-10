@@ -225,7 +225,7 @@ or a replace to code people wrote, and a note under the results says how many ma
 ### Owners
 
 `owner:` asks each repo's CODEOWNERS file who owns a file, the way GitHub does: the first of `.github/CODEOWNERS`,
-`CODEOWNERS` and `docs/CODEOWNERS` (or the places `spelunk.index.codeownersFiles` names) that exists counts, and the last line whose pattern matches the file decides.
+`CODEOWNERS` and `docs/CODEOWNERS` (or the places `spelunk.index.codeownersFiles` names) that exists counts, and the last line whose pattern matches the file decides. A file reached through a symlink doesn't count, since it could point outside the repo.
 Patterns match like `.gitignore`'s: one with a slash at its start or in its middle matches from the repo root, one
 without matches at any depth, one ending in `/` takes a folder's files at every depth, `docs/*` only the folder's own
 files, and `**` spans folders. A line with a pattern and no owners leaves its files unowned, which `owner:none` finds.
