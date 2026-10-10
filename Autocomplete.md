@@ -66,6 +66,9 @@ names, commit-message words.
 
 </details>
 
+A number lists each unit it can take (`3` offers `3min`, `3h` … `3y`). A whole window comes first, read as it
+parses: `m` is months, so `since:6m` lists `6m` "Last 6 months" ahead of `6min` "Last 6 minutes".
+
 `until:` offers the same windows, each saying when it ends instead of when it starts: `2w` reads "More than 2 weeks
 ago · Before Sat, Sep 19", with how many files haven't changed since, under the headings Calendar days, Hours ago and
 Longer ago. Neither suggests dates; type one (`2026-09-30` or `2026-09`) and it's checked as you go.
