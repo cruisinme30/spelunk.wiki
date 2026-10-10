@@ -24,15 +24,17 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `replace.save` | Saves the files the last replace changed |
 | `panel.close` | Hides the panel, keeps the query |
 | `pinned.save` / `pinned.remove` | Pins, renames or unpins a query in `spelunk.ui.pinnedQueries` |
+| `pinned.watch` | Starts or stops watching a pinned query (the bell), for a query that searches history only |
 | `context.set` | Saves `spelunk.results.contextLines` from the Context buttons; the settings change runs the query again, and each code result then carries `contextBefore` and `contextAfter` |
 
 | Host → webview | Drives |
 | --- | --- |
 | `parse.result` | Chips, errors, autocomplete, Aa, ab and .* toggles |
-| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it) |
+| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), and the commits a watch found since the query last ran (`newCommits`, tagged New) |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |
+| `watch.state` | Which pins search history (and get a bell), and each watched pin's count of new commits |
 | `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
 
 ## Extension host ↔ daemon
@@ -43,13 +45,14 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | Method | Kind |
 | --- | --- |
 | `initialize`, `shutdown` / `exit` | Lifecycle |
-| `workspace/setRoots`, `settings/update` | Notifications from the host |
+| `workspace/setRoots`, `settings/update`, `watch/set` | Notifications from the host (`watch/set` lists the watched pins) |
 | `query/parse` | Request |
 | `search/start` → `search/batch` × n | Request, results streamed as notifications |
 | `$/cancelRequest` | Cancel a running search |
 | `preview/get`, `open/resolve` | Requests on a result's `ref` |
 | `replace/plan` | Request: every edit replacing a query's matches would make, as UTF-16 ranges into whole lines |
 | `index/status`, `index/progress`, `index/rebuild` | Index state |
+| `watch/matched` | Notification from the daemon: a watched query matched commits a history update brought in |
 
 ## Changing the protocol
 

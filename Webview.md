@@ -11,7 +11,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | [`emptyBox.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/emptyBox.ts) | What the empty box's recent and pinned queries do: run, pin, name, remove, and ↑↓ through them |
 | [`replace.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/replace.ts) | The Replace row: asks for a replace's preview, shows it on the rows, and asks the host to apply it |
 | [`queryEdit.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/queryEdit.ts) | Pure text edits behind fix-its, the Aa / ab / .* toggles and the repo menu |
-| [`pinnedQueries.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/pinnedQueries.ts) | What starring, naming, unpinning and removing an empty-box query change, and the message for the host |
+| [`pinnedQueries.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/pinnedQueries.ts) | What starring, naming, watching, unpinning and removing an empty-box query change, and the message for the host |
 | [`helpPage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpPage.ts), [`helpContent.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpContent.ts) | The help page; its examples are data, and a test runs each one against the real daemon |
 | [`welcomePage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/welcomePage.ts) | First run: shortcut choice, what to index, per-repo progress |
 

@@ -12,6 +12,9 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - **Pinned queries** above them: the **☆** on a recent query pins it and asks for an optional name (↵ saves it, Esc
   skips it). The pencil renames a pin, and the filled **★** or ⇧⌫ unpins it. Pins live in `ui.pinnedQueries`
   ([mock 31](Discovering-Operators#31-pinned-queries-star-a-recent-query-name-it-keep-it-on-top)).
+- **The bell** on a pin that searches commits watches it: new commits by others that match count on the pin
+  (**2 new**) and pop up, and are tagged **New** when the query runs; ⌥W toggles it on the selected pin
+  ([mock 38](Discovering-Operators#38-query-watches-a-bell-on-a-pinned-history-query-new-matching-commits-get-a-count-a-notification-and-a-new-tag)).
 - **The operator sheet** on the right, or below the recent queries in a narrow panel: click an operator to insert it.
   Press `?` in an empty box to scroll it into view.
 - **The divider** between them: drag it, or focus it and press ← →. Double-click resets it. The width is remembered.
@@ -94,6 +97,7 @@ Esc closes the row, and the results show the search again.
 | ⌘↵ (in the Replace row) | Replace all |
 | ? | Show the operator sheet (in an empty box) |
 | ⇧⌫ | Remove the selected recent query, or unpin the selected pin (in an empty box) |
+| ⌥W | Watch the selected pin for new commits, or stop (in an empty box) |
 | F4 / ⇧F4 | Next / previous result, without reopening the panel |
 | Esc | Close the repo menu or suggestions, then close the panel |
 

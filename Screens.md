@@ -24,6 +24,7 @@ How you learn the language without leaving the box.
 | 5 | [Autocomplete: operators](Discovering-Operators#5-autocomplete-operators) | `operator-suggestions` | M2 | ✓ screenshot |
 | 6 | [Autocomplete: author values](Discovering-Operators#6-autocomplete-author-values) | `value-suggestions` | M3 | ✓ screenshot |
 | 31 | [Pinned queries: star a recent query, name it, keep it on top](Discovering-Operators#31-pinned-queries-star-a-recent-query-name-it-keep-it-on-top) | `pinned-queries` | 1.1 | ✓ screenshot |
+| 38 | [Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag](Discovering-Operators#38-query-watches-a-bell-on-a-pinned-history-query-new-matching-commits-get-a-count-a-notification-and-a-new-tag) | `query-watches` | 1.2 | ✓ screenshot |
 
 ## [[Operators in Action|Operators in Action]]
 

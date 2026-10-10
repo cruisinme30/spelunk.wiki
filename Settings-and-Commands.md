@@ -35,6 +35,7 @@ Search for "Spelunk" in Settings.
 | `spelunk.index.location` | `~/.spelunk/index` | Where indexes are stored. Never synced |
 | `spelunk.ui.showParsedQuery` | `true` | Show the chips under the box |
 | `spelunk.ui.recentQueries` | `20` | How many recent queries to remember |
-| `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name. Set it in a workspace to share pins; pinning then saves there |
+| `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). Set it in a workspace to share pins; pinning then saves there |
+| `spelunk.watch.notify` | `true` | Pop up a notification when new commits by others match a watched pin. Off, the pin still counts them |
 
 <img src="images/mocks/Settings.png" alt="The extension's settings in VS Code" width="900">
