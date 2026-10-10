@@ -9,6 +9,7 @@ A query is words and operators. Results update as you type.
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
 | `/except TransientError:\n\s*delay/` | A regex with `\n` in it: matches across lines (see [Regexes across lines](#regexes-across-lines)) |
+| `struct:"backoff(:[call], tries=:[n])"` | Code shaped like the template, however it is laid out (see [Code by its shape](#code-by-its-shape)) |
 
 Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting; `case:smart`
 matches case only when the query has a capital letter. A word also
@@ -91,7 +92,7 @@ plain word is just a character, and lowercase `and`, `or` and `not` are words to
 
 Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
 still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it. `content:` has no short name, since
-`c:` is `case:`, and neither has `owner:`.
+`c:` is `case:`, and neither has `owner:` or `struct:`.
 
 | Full | Short | Takes | Example | Searches |
 | --- | --- | --- | --- | --- |
@@ -105,6 +106,7 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | `kind:` | `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | `kind:class symbol:Retry` | Files only |
 | `ref:` | `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
 | `content:` | | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | `content:retry` | Both |
+| `struct:` | | A `"quoted template"`: code with `:[holes]`, matched by its shape in file text (see [Code by its shape](#code-by-its-shape)) | `struct:"backoff(:[call], tries=:[n])"` | Files only |
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | `RetryPolicy -is:generated -is:vendored` | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) |
 | `owner:` | | An owner in the repo's CODEOWNERS file: a team (`@acme/payments-core`, or `payments-core` alone), a person (`@jane` or `jane`) or an email, matched whole and ignoring case; or `none`, for files no line gives an owner | `owner:payments-core retry` | Files only |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
@@ -124,6 +126,35 @@ that mention `retry` but not `retry.ts` as a file name, and in a commit search i
 the message. It is a word in every other way: it takes a `"phrase"` or a `/regex/`, counts for smart case, gets its
 own highlight color, and `word:yes` applies to it. Its value is searched as written, so `content:"type:file"` finds
 that text instead of reading it as an operator.
+
+### Code by its shape
+
+`struct:` takes a template: code with holes. `struct:"backoff(:[call], tries=:[n])"` finds every call of `backoff`
+whose last argument is `tries=`, however it is laid out, so a call over three lines is found as well as one on a single
+line. The template and each file are read as tokens by the file's language: words, punctuation, brackets and whole
+strings.
+
+- A hole, `:[name]`, takes any code whose brackets pair up, so `:[call]` takes `lambda: send(event.url, event.body)`
+  whole, brackets and commas and all. It takes as little as it can: in `f(:[a], :[b])`, `:[a]` ends at the first
+  comma outside brackets. It may take nothing, so `f(:[args])` finds `f()`.
+- Inside the template's brackets a hole may run over lines; outside them it stays on the line where it starts, so
+  `return :[x];` can't take the rest of a file without semicolons.
+- Spaces and line breaks don't matter, except between two words: `foo(a,b)` finds `foo( a ,\n b )`, and `return x`
+  doesn't find `returnx`. Punctuation written together stays together: `a == :[b]` doesn't find `a = = 1`.
+- Code in comments and strings never matches, by each language's rules (Python's `#` and triple quotes, Go's raw
+  strings, Rust's lifetimes, SQL's `--`, and so on); a hole may take a string or a comment whole. A file in no known
+  language reads `"…"` as a string and has no comments.
+- A name used twice must take the same code, spaces aside: `if :[x] == :[x]` finds a value compared with itself.
+  `:[_]` takes anything and is never compared.
+- A template's brackets needn't pair up (`if err != nil {` is a template), but it must start and end with code, and
+  two holes need code between them, or the query says what's wrong.
+
+Each match is one result on the line it starts, showing every line it spans like a [regex across
+lines](#regexes-across-lines): the template's code is marked in the term's color and each hole's code in its own
+paler, underlined color, and a chip under the result says what each hole took (`:[call] lambda: send(event.url,
+event.body)`), its spaces squeezed and cut after 80 characters. Matches don't overlap, and a call inside another's hole
+is part of it. `case:` applies to the template's words and strings; `word:yes` changes nothing, since words already
+match whole. It never matches file names, works in current files only, and Replace can't change it.
 
 ## Files or commits
 
@@ -195,6 +226,7 @@ same thing: `author:jane OR file:x` is an error.
 | Retries in the files the payments team owns | `retry owner:payments-core` |
 | Files nobody owns yet | `type:file owner:none` |
 | Lines that mention retry, without the files named after it | `content:retry` |
+| Every call of `backoff`, however its arguments are laid out | `struct:"backoff(:[call], tries=:[n])"` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |
 | Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |

@@ -329,6 +329,32 @@ more lines, to line 25"; with context lines, they sit above its first line and b
 
 </details>
 
+## 40 `struct:` finds code by its shape: a template's holes take any code, over lines
+
+Screen id `structural-search` · milestone 1.2
+
+`struct:"backoff(:[call], tries=:[n])"` finds the three calls of `backoff` in `http/webhooks.py`: one over three
+lines, one over two and one on a single line. In 1.1 the nearest search was `/backoff\(.*tries=/`, which found only
+the one-line call, and the comment and the string that look like one (below). Now each match is one result showing
+every line it spans: `backoff(`, the `,`, `tries=` and `)` are marked in the term's color, what `:[call]` took in blue
+and what `:[n]` took in green, each underlined, and a chip under the result lists what each hole took. The comment on
+line 6 and the string on line 18 aren't code, so they don't match. The preview's header says **lines 7–9** and marks
+the same, and opening the result selects the whole call.
+
+<a href="images/mocks/Structural.png"><img src="images/mocks/Structural.png" alt="Mock 40: struct: finds code by its shape: a template's holes take any code, over lines" width="900"></a>
+
+<details><summary>In 1.1: a regex finds the one-line call, the comment and the string</summary>
+
+<img src="images/mocks/Structural-today.png" alt="Mock 40a: in 1.1, /backoff\(.*tries=/ finds a comment, a string and the one call on one line" width="900">
+
+</details>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/structural-search.png" alt="Built panel for structural-search: struct:&quot;backoff(:[call], tries=:[n])&quot;" width="900">
+
+</details>
+
 ## 42 `owner:` keeps the files a team owns in CODEOWNERS
 
 Screen id `owner-filter` · milestone 1.2

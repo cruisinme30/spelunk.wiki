@@ -34,6 +34,9 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `author:jane sym:Foo` | `sym:` searches current files, but this query searches commits | Remove `sym:Foo` |
 | `sym:Retry kind:func` | Bad value for `kind:` | The nearest kind: `kind:function` |
 | `ref:/Retry.*/` | `ref:` takes a name, not a regex | |
+| `struct:retry` | `struct:` takes a template in quotes, as in `struct:"retry(:[args])"` | |
+| `struct:":[fn](:[args])"`, `struct:"f(:[a]:[b])"` | A template can't start or end with a hole, and two holes need code between them | |
+| `author:jane struct:"retry(:[a])"` | `struct:` searches current files, but this query searches commits | Remove it |
 | `/Retry(/`, `f:a[b` | Invalid regular expression | |
 | `-timeout`, `NOT timeout` | Nothing to search for: every term is excluded | |
 | A query over 1,000 characters | Too long | |
@@ -100,6 +103,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
 | Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
 | A match across lines | Shows its first line and up to 10 more, then where it ends; the preview shows up to 200 more |
+| A `struct:` template | A result lists up to 80 characters of what each hole took. A template whose holes could split a line in very many ways stops trying in that file after a bounded amount of work (two million steps, and more for a bigger file), so no template can hold the search |
 
 ## If something goes wrong
 
