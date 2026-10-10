@@ -309,3 +309,26 @@ shows 1.1, before the two filters, when `retry_pb2.py` wasn't even recognised as
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/generated-vendored-values.png" alt="Built panel for generated-vendored: RetryPolicy -is:" width="900">
 
 </details>
+
+## 42 `owner:` keeps the files a team owns in CODEOWNERS
+
+Screen id `owner-filter` · milestone 1.2
+
+payments-api's `.github/CODEOWNERS` gives `src/payments/` and `tests/` to `@acme/payments-core`, so
+`retry owner:payments-core` keeps the matches in that team's files and a note under the code says how many it left
+out, with **Show them**. Each result's badge names its file's owner (a team by its name alone, `payments-core +1`
+when there are more; the tooltip names them all), the facet row counts the results by owner, and the preview says
+which line of CODEOWNERS decided. Typing `owner:` lists the owners the CODEOWNERS files name, with how many files each
+has, and `none`; an owner no file names gets a warning that offers the nearest one.
+
+<a href="images/mocks/OwnerFilter.png"><img src="images/mocks/OwnerFilter.png" alt="Mock 42: owner: keeps the files a team owns in CODEOWNERS" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-filter.png" alt="Built panel for owner-filter: retry owner:payments-core" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-values.png" alt="Built panel for owner-filter: retry owner: lists the owners" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-warning.png" alt="Built panel for owner-filter: retry owner:payment-core warns and offers owner:@acme/payments-core" width="900">
+
+</details>

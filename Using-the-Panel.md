@@ -48,9 +48,13 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
   [mock 36](Operators-in-Action#36-context-lines-a-few-lines-around-each-code-match-merged-when-they-touch).
 - Files with uncommitted edits carry an **Uncommitted changes** badge, and `is:changed` keeps only them; a result
   whose file is gone shows **No longer exists**.
+- **Owners.** In a repo with a CODEOWNERS file, each result's badge names its file's owner (`payments-core +1`), the
+  preview says who owns the file and which CODEOWNERS line says so, and `owner:payments-core` keeps one team's files.
+  See [mock 42](Operators-in-Action#42-owner-keeps-the-files-a-team-owns-in-codeowners).
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
   removes the filter.
-- **Facets** above the results count them by repo, language and top folder (repo, author and month for commits).
+- **Facets** above the results count them by repo, language, CODEOWNERS owner and top folder (repo, author and month
+  for commits).
   Click a bucket to keep only it, Alt-click to leave it out; click a pressed or struck-through bucket to take its
   filter back out. See [mock 30](Operators-in-Action#30-facets--counts-by-repo-language-and-folder-author-and-month-for-commits-narrow-the-results).
 

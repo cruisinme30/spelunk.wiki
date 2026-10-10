@@ -52,6 +52,7 @@ Each operator family on real results.
 | 35 | [`kind:` keeps one kind of definition; `ref:` finds a name's uses](Operators-in-Action#35-kind-keeps-one-kind-of-definition-ref-finds-a-names-uses) | `symbol-kinds` | 1.1 | ✓ screenshot |
 | 36 | [Context lines: a few lines around each code match, merged when they touch](Operators-in-Action#36-context-lines-a-few-lines-around-each-code-match-merged-when-they-touch) | `context-lines` | 1.2 | ✓ screenshot |
 | 37 | [`-is:generated` / `-is:vendored` leave tool-written and third-party files out](Operators-in-Action#37--isgenerated---isvendored-leave-tool-written-and-third-party-files-out) | `generated-vendored` | 1.2 | ✓ screenshot |
+| 42 | [`owner:` keeps the files a team owns in CODEOWNERS](Operators-in-Action#42-owner-keeps-the-files-a-team-owns-in-codeowners) | `owner-filter` | 1.2 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]
 

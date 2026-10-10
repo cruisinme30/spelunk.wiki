@@ -93,6 +93,14 @@ Each file state says how many files are in it now, and names the open and uncomm
 
 <a href="images/mocks/OtherValues-is.png"><img src="images/mocks/OtherValues-is.png" alt="Mock 22: values for is:" width="900"></a>
 
+### `owner:`
+
+Each owner the open repos' CODEOWNERS files name, most files first, says whether it is a team, a person or an email,
+how many files it owns and in which repos; `none` comes last, with how many files have no owner. What you type
+narrows them, with or without the `@`. With no CODEOWNERS file open there is nothing to offer.
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-values.png" alt="Built panel: values for owner:" width="900">
+
 ### `sym:`
 
 <a href="images/mocks/OtherValues-sym.png"><img src="images/mocks/OtherValues-sym.png" alt="Mock 22: values for sym:" width="900"></a>

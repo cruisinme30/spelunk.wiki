@@ -77,7 +77,7 @@ plain word is just a character, and lowercase `and`, `or` and `not` are words to
 
 Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
 still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it. `content:` has no short name, since
-`c:` is `case:`.
+`c:` is `case:`, and neither has `owner:`.
 
 | Full | Short | Takes | Example | Searches |
 | --- | --- | --- | --- | --- |
@@ -92,6 +92,7 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | `ref:` | `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
 | `content:` | | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | `content:retry` | Both |
 | `is:` | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | `RetryPolicy -is:generated -is:vendored` | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) |
+| `owner:` | | An owner in the repo's CODEOWNERS file: a team (`@acme/payments-core`, or `payments-core` alone), a person (`@jane` or `jane`) or an email, matched whole and ignoring case; or `none`, for files no line gives an owner | `owner:payments-core retry` | Files only |
 | `author:` | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | `message:` | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | `case:` | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
@@ -151,7 +152,19 @@ is one in a `vendor/`, `node_modules/`, `third_party/` or `dist/` folder; `index
 the index by default. These are the files best-match ranking puts last, so `-is:generated -is:vendored` keeps a search
 or a replace to code people wrote, and a note under the results says how many matches each one left out.
 
-`symbol:`, `kind:`, `ref:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
+### Owners
+
+`owner:` asks each repo's CODEOWNERS file who owns a file, the way GitHub does: the first of `.github/CODEOWNERS`,
+`CODEOWNERS` and `docs/CODEOWNERS` that exists counts, and the last line whose pattern matches the file decides.
+Patterns match like `.gitignore`'s: one with a slash at its start or in its middle matches from the repo root, one
+without matches at any depth, one ending in `/` takes a folder's files at every depth, `docs/*` only the folder's own
+files, and `**` spans folders. A line with a pattern and no owners leaves its files unowned, which `owner:none` finds.
+Lines GitHub skips are skipped: `!` patterns, `[ ]` ranges, and owners that aren't a `@user`, an `@org/team` or an
+email. A repo without a CODEOWNERS file matches no owner (so `-owner:@acme/platform` keeps all its files), and when no
+open repo has one, or none names the owner you typed, the panel warns and offers the nearest owners. The file is read
+again whenever you save it.
+
+`symbol:`, `kind:`, `ref:`, `owner:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
 on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.
 
@@ -165,6 +178,8 @@ same thing: `author:jane OR file:x` is an error.
 | Where `RetryPolicy` is used, not defined | `ref:RetryPolicy` |
 | Retries outside the tests | `retry -is:test` |
 | Rename `RetryPolicy` without touching generated or copied-in code | `RetryPolicy -is:generated -is:vendored` |
+| Retries in the files the payments team owns | `retry owner:payments-core` |
+| Files nobody owns yet | `type:file owner:none` |
 | Lines that mention retry, without the files named after it | `content:retry` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |
