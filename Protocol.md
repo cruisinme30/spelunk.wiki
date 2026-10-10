@@ -33,7 +33,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), each result's CODEOWNERS owners, the commits a watch found since the query last ran (`newCommits`, tagged New), and for `at:` the commit each repo read or why it has none (`revisions`) and how each result's file differs now (`sinceRevision`) |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
-| `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |
+| `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings; after a settings change, all but the box, which keeps what is being typed |
 | `watch.state` | Which pins search history (and get a bell), and each watched pin's count of new commits |
 | `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
 
