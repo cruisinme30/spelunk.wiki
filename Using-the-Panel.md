@@ -207,6 +207,9 @@ replace; opened again, the row waits for it to finish, then previews afresh.
 | ↑ ↓, Home, End (in the repo menu) | Move through the repos; ↵ picks one, and Tab leaves the menu |
 | Esc | Close the repo menu (back to its button) or suggestions, then close the panel |
 
+The hints along the bottom of the panel show only the keys that do something now: in an empty box, ⌥W shows on a
+pin that can be watched, and ⇧⌫ says **unpin** on a pin and **remove** on a recent query.
+
 Screen readers hear the suggestion or result ↑↓ is on (a code result with its file's path first), and, in an empty
 box, the query ↵ would run.
 
