@@ -3,8 +3,8 @@ The VS Code side: commands, settings, editors, and supervising the daemon. Lives
 | File | Owns |
 | --- | --- |
 | [`extension.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/extension.ts) | Commands, context keys, settings, the status bar, opening editors, and the open editor tabs `is:open` matches |
-| [`daemon.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/daemon.ts) | Spawns the daemon: handshake, crash restarts (up to 3 a minute), graceful stop |
-| [`jsonRpc.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/jsonRpc.ts) | The JSON-RPC client |
+| [`daemon.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/daemon.ts) | Spawns the daemon: handshake, crash restarts (up to 3 a minute), restarting one that stops answering while requests wait, graceful stop |
+| [`jsonRpc.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/jsonRpc.ts) | The JSON-RPC client: Content-Length framing that finds the next frame again after stray output or a miscounted body, and writes that wait while the daemon isn't reading, a newer settings, watches or roots notification replacing an older one still waiting |
 | [`controller.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/controller.ts) | Turns panel messages into daemon calls. No `vscode` import, so it's tested against the real daemon in plain Node |
 | [`watches.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/watches.ts) | What query watches found since each query last ran, saved in the workspace's state, and the pop-up's text |
 | [`replaceEdits.ts`](https://github.com/cruisinme30/spelunk/blob/main/extension/src/replaceEdits.ts) | The one write path: reads a replace's files 16 at a time and keeps those whose lines still read as indexed; `extension.ts` applies the edits as one `WorkspaceEdit` |
