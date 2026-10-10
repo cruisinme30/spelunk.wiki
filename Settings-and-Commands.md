@@ -1,3 +1,5 @@
+Every Spelunk command and setting.
+
 ## Commands
 
 Run from the Command Palette.
@@ -91,4 +93,15 @@ saved for `caseSensitive` moves as `on` or `off`.
 | `spelunk.defaultCount` | `spelunk.results.count` |
 | `spelunk.order` | `spelunk.results.order` |
 
-<img src="images/mocks/Settings.png" alt="The extension's settings in VS Code" width="900">
+## How it looks in Settings
+
+<!-- screen:settings -->
+**Screen 18: Settings in VS Code** · Screen id `settings` · milestone M5
+
+<a href="images/mocks/Settings.png"><img src="images/mocks/Settings.png" alt="Mock 18: Settings in VS Code" width="900"></a>
+
+<!-- /screen -->
+
+---
+
+**Next:** [[Troubleshooting]]: what the panel does in each situation.

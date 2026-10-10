@@ -29,7 +29,18 @@ The welcome page opens once, after installing (**Spelunk: Show Welcome** opens i
 3. **Watch each repo index.** You can search straight away; a repo that is still indexing returns partial results
    until it finishes. A folder that isn't a Git repository gets files but no history.
 
-<img src="images/mocks/FirstRun.png" alt="The welcome page: shortcut choice and per-repo indexing" width="900">
+<!-- screen:first-run -->
+**Screen 15: First run: pick a shortcut, index repos** · Screen id `first-run` · milestone M5
+
+<a href="images/mocks/FirstRun.png"><img src="images/mocks/FirstRun.png" alt="Mock 15: First run: pick a shortcut, index repos" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/first-run.png" alt="Built panel for first-run" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ## Your first searches
 
@@ -47,7 +58,7 @@ Click a result to preview it, press ↵ to open it at the match, and F4 to jump 
 
 ## Next
 
-- [[Query Language]]: every operator, value and rule
+- [[Recipes]]: ready-made queries for everyday jobs
+- [[Query Language]]: every operator on one screen
 - [[Using the Panel]]: keys, suggestions, recent queries, previews
-- [[How Searches Behave]]: errors, empty results, indexing, Git and limits
-- [[Settings and Commands]]
+- [[Troubleshooting]]: empty results, indexing, Git and limits

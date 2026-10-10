@@ -1,3 +1,5 @@
+How to drive the search panel: opening it, the empty box, what you see as you type, results, Replace and keys.
+
 ## Opening it
 
 Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧⌘F (Ctrl+Shift+F). The command
@@ -5,25 +7,90 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 
 ## The empty box
 
-<img src="images/mocks/EmptyState.png" alt="Empty box: recent queries on the left, the operator sheet on the right" width="900">
+<!-- screen:empty-box -->
+**Screen 4: Empty box: recent queries + operator sheet** · Screen id `empty-box` · milestone M2
+
+<a href="images/mocks/EmptyState.png"><img src="images/mocks/EmptyState.png" alt="Mock 4: Empty box: recent queries + operator sheet" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/empty-box-recent-and-operators.png" alt="Built panel for empty-box" width="900">
+
+</details>
+
+<!-- /screen -->
 
 - **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
   and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`).
 - **Pinned queries** above them: the **☆** on a recent query pins it and asks for an optional name (↵ saves it, Esc
   skips it). The pencil renames a pin, and the filled **★** or ⇧⌫ unpins it. Pins live in `ui.pinnedQueries`
-  ([mock 31](Discovering-Operators#31-pinned-queries-star-a-recent-query-name-it-keep-it-on-top)).
+  ([below](#pinned-queries)).
 - **The bell** on a pin that searches commits watches it: new commits by others that match count on the pin
   (**2 new**) and pop up, and are tagged **New** when the query runs; ⌥W toggles it on the selected pin
-  ([mock 38](Discovering-Operators#38-query-watches-a-bell-on-a-pinned-history-query-new-matching-commits-get-a-count-a-notification-and-a-new-tag)).
+  ([below](#query-watches)).
 - **The operator sheet** on the right, or below the recent queries in a narrow panel: click an operator to insert it.
   Press `?` in an empty box to scroll it into view.
 - **The divider** between them: drag it, or focus it and press ← →. Double-click resets it. The width is remembered.
+
+### Pinned queries
+
+<!-- screen:pinned-queries -->
+**Screen 31: Pinned queries: star a recent query, name it, keep it on top** · Screen id `pinned-queries` · milestone 1.1
+
+<a href="images/mocks/PinnedQueries.png"><img src="images/mocks/PinnedQueries.png" alt="Mock 31: Pinned queries: star a recent query, name it, keep it on top" width="900"></a>
+
+The star on a recent query pins it under **Pinned**, above the recent queries, and opens a name field: type a name
+and press ↵, or press Esc to leave it unnamed. A named pin shows its name, then the query. The pencil renames a pin;
+the filled star, or ⇧⌫ on the selected row, unpins it. ↑ ↓ and ↵ go through the pins first, and a pinned query isn't
+listed again under **Recent**.
+
+Pins are kept in `spelunk.ui.pinnedQueries`, so they sync with your settings. A workspace that sets it in its own
+settings shares those pins with everyone who opens it, and pinning there saves to the workspace.
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/pinned-queries.png" alt="Built panel for pinned-queries" width="900">
+
+</details>
+
+<!-- /screen -->
+
+### Query watches
+
+<!-- screen:query-watches -->
+**Screen 38: Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag** · Screen id `query-watches` · milestone 1.2
+
+<a href="images/mocks/QueryWatches.png"><img src="images/mocks/QueryWatches.png" alt="Mock 38: a watched pin with 2 new commits, and the notification" width="900"></a>
+
+<a href="images/mocks/QueryWatches-results.png"><img src="images/mocks/QueryWatches-results.png" alt="Mock 38a: the watched query's results with its new commits tagged New" width="900"></a>
+
+A pinned query that searches commits (it has `author:`, `msg:` or `type:commit`) gets a bell. Click it, or press ⌥W
+on the selected pin, to watch the query: the bell stays lit, and whenever the history index takes in new commits (a
+commit, pull or merge, checked every few seconds) the daemon runs the query over just those commits. If any match,
+the pin counts them (**2 new**) and VS Code says so, naming the newest: **Show** runs the query, **Stop watching**
+turns the bell off. When the query runs, by Show or from the empty box, the commits it found are tagged **New**,
+and the count clears.
+
+Only commits you haven't seen count: not your own (by the repo's `user.email`), not a repo's first read, and not the
+older commits a branch switch brings back. A pin over current files gets a crossed-out bell that says why it can't be
+watched. `spelunk.watch.notify` turns the notification off and keeps the count; the bell is saved as `watch: true` in
+`spelunk.ui.pinnedQueries`, and the counts live in the workspace's state.
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/query-watches.png" alt="Built panel for query-watches: the empty box with a watched pin's count" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/query-watches-results.png" alt="Built panel for query-watches: the watched query's new commits tagged New" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ## While you type
 
 | You see | What it does |
 | --- | --- |
-| **Suggestions** | From the first letter, matching operators (a one-letter short name lists its operator first). After an operator, up to 10 of its values: authors with commit counts and when they last committed, repos with their index state, languages, time windows with how many files changed, file types and folders, symbol names, commit-message words. Tab inserts one; `?` opens Help |
+| **Suggestions** | From the first letter, matching operators (a one-letter short name lists its operator first). After an operator, up to 10 of its values: authors with commit counts and when they last committed, repos with their index state, languages, time windows with how many files changed, file types and folders, symbol names, commit-message words. Tab inserts one; `?` opens Help. See [[Autocomplete]] |
 | **Chips** under the box | How the query was read, operator by operator, and whether it searches **Working tree**, **Commit history**, or the files at a revision (**At v1.0.0 · 3f9c2e1 · 14 Mar 2026**, once the search has read it) (`ui.showParsedQuery`) |
 | **Aa**, **ab** and **.\*** | Toggle `case:yes`, `word:yes` (whole words only) and regex on the text. They edit the query text, so what you see is what runs. Under smart case (`case:smart`, or the setting) **Aa** carries a dot and is pressed when the query's capital letters made case match; clicking it writes `case:no` or `case:yes` |
 | **All repos · N** | The repo menu: each repo with its index state. Pick one to scope the query (adds `repo:`); All repos removes it |
@@ -34,7 +101,7 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 <img src="images/mocks/PathScoped.png" alt="Results grouped into file names and code, with a preview on the right" width="900">
 
 - Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
-- **Results stream in** as they're found. The first page holds 500 (`defaultCount`, or `count:`); **Load more**
+- **Results stream in** as they're found. The first page holds 500 (`results.count`, or `count:`); **Load more**
   fetches the next.
 - **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
   with the matched letters highlighted: `usrsvc` finds `UserService.ts`. Code lines still match exactly.
@@ -44,22 +111,21 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
   instead. Commits are always newest first.
 - **Context lines.** **Context 0 · ±1 · ±2 · ±3** in the Code heading shows up to three dimmed lines above and
   below each code match (`results.contextLines`, 0 by default). Matches close together share one run of lines, so
-  none shows twice, and **⋯** marks the lines skipped between runs. ↑ ↓ still step from match to match. See
-  [mock 36](Operators-in-Action#36-context-lines-a-few-lines-around-each-code-match-merged-when-they-touch).
+  none shows twice, and **⋯** marks the lines skipped between runs. ↑ ↓ still step from match to match. See [Context lines](Results-and-Ranking#context-lines).
 - Files with uncommitted edits carry an **Uncommitted changes** badge, and `is:changed` keeps only them; a result
   whose file is gone shows **No longer exists**.
 - **Owners.** In a repo with a CODEOWNERS file, each result's badge names its file's owner (`payments-core +1`), the
   preview says who owns the file and which CODEOWNERS line says so, and `owner:payments-core` keeps one team's files.
-  See [mock 42](Operators-in-Action#42-owner-keeps-the-files-a-team-owns-in-codeowners).
+  See [`owner:`](Files-and-Repos#owner).
 - **Past revisions.** With `at:`, each result whose file was deleted or changed since carries a **deleted since** or
   **changed since** badge, a repo without the revision says why under the results, and the preview reads
-  **v1.0.0 · read-only**. See [mock 41](Operators-in-Action#41-at-searches-the-files-as-they-were-at-a-tag-branch-commit-or-time).
+  **v1.0.0 · read-only**. See [`at:`](Commits-and-Time#at).
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
   removes the filter.
 - **Facets** above the results count them by repo, language, CODEOWNERS owner and top folder (repo, author and month
   for commits).
   Click a bucket to keep only it, Alt-click to leave it out; click a pressed or struck-through bucket to take its
-  filter back out. See [mock 30](Operators-in-Action#30-facets--counts-by-repo-language-and-folder-author-and-month-for-commits-narrow-the-results).
+  filter back out. See [Facets](Results-and-Ranking#facets).
 
 | To | Do |
 | --- | --- |
@@ -70,11 +136,36 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 | Step through results later | F4 and ⇧F4. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
 
+### Opening a result
+
+<!-- screen:opened-file -->
+**Screen 16: Double-click opens the file at the match** · Screen id `opened-file` · milestone M5
+
+<a href="images/mocks/OpenedFile.png"><img src="images/mocks/OpenedFile.png" alt="Mock 16: Double-click opens the file at the match" width="900"></a>
+
+<!-- /screen -->
+
 After you open a result the panel hides (`open.closeOnOpen`), except when opened to the side.
 
 ## Replace
 
-<img src="images/mocks/Replace.png" alt="The Replace row, with each match shown struck out and replaced" width="900">
+<!-- screen:replace-in-files -->
+**Screen 32: Replace in current files: preview every edit, then one undoable change** · Screen id `replace-in-files` · milestone 1.1
+
+**⇄** (or ⌥⌘F) opens the Replace row under the box. As you type `BackoffPolicy`, every code match of
+`RetryPolicy` shows struck out with its replacement after it, in the results and the preview, and the row counts
+**5 matches in 3 files**. The file names that match are listed but never renamed. **Replace all** (⌘↵) changes the
+code matches in one undoable edit; the files stay unsaved.
+
+<a href="images/mocks/Replace.png"><img src="images/mocks/Replace.png" alt="Mock 32: Replace in current files: preview every edit, then one undoable change" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/replace-in-files.png" alt="Built panel for replace-in-files" width="900">
+
+</details>
+
+<!-- /screen -->
 
 **⇄** beside **.\*** (or ⌥⌘F, or Ctrl+H) opens the Replace row. Type the replacement, and each code match shows
 struck out with its replacement after it, in the results and the preview; the row counts the matches and files.
@@ -119,3 +210,20 @@ On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
 **Spelunk: Open Help** opens a guide with every operator, worked examples (each with a **Try** button), keys
 and settings. In a narrow editor the operator table turns into one card per operator, its **Try** button beside the
 name.
+
+<!-- screen:help-page -->
+**Screen 17: Help guide** · Screen id `help-page` · milestone M2
+
+<a href="images/mocks/Help.png"><img src="images/mocks/Help.png" alt="Mock 17: Help guide" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/help-page.png" alt="Built panel for help-page" width="900">
+
+</details>
+
+<!-- /screen -->
+
+---
+
+**Next:** [[Autocomplete]]: what the box suggests after each operator.
