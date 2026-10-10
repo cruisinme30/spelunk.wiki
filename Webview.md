@@ -7,7 +7,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | [`state.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/state.ts) | `ViewState` |
 | [`resultSelection.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/resultSelection.ts) | Which result is selected: ↑↓ and clicks move it, and the host is asked for its preview |
 | [`host.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/host.ts) | The only code that talks to VS Code |
-| [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, facets, results, preview |
+| [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, facets, results, preview. The results go in chunks of 100 rows that the browser lays out only near the view (`chunkedList.ts`), and an index finds a row, the next one for ↑↓ and the lines a replace changes without scanning them all (`resultIndex.ts`) |
 | [`operators.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
 | [`emptyBox.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/emptyBox.ts) | What the empty box's recent and pinned queries do: run, pin, name, remove, and ↑↓ through them |
 | [`replace.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/replace.ts) | The Replace row: asks for a replace's preview, shows it on the rows, and asks the host to apply it |
