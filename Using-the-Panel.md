@@ -21,7 +21,7 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 <!-- /screen -->
 
 - **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
-  and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`).
+  and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`); lowering it forgets the oldest.
 - **Pinned queries** above them: the **☆** on a recent query pins it and asks for an optional name (↵ saves it, Esc
   skips it). The pencil renames a pin, and the filled **★** or ⇧⌫ unpins it. Pins live in `ui.pinnedQueries`
   ([below](#pinned-queries)).
