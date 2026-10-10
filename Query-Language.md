@@ -163,7 +163,8 @@ match whole. It never matches file names, works in current files only, and Repla
 in the code you released as v1.0.0, including in files deleted since. It takes a tag, a branch or a commit, in full or
 in part (`3f9c2e1`), or one of those with `~` or `^` after it (`HEAD~10`), or a time as `until:` takes it: `at:6m` is
 the newest commit made six months ago, `at:2026-01-31` the newest by the end of that day, on the first-parent line of
-the branch you have checked out. A value that reads as a time is one. Each repo reads its own commit of that name; one
+the branch you have checked out. A value that reads as a time is one, unless it's quoted: `at:"6m"` is a branch or tag
+called `6m`. Each repo reads its own commit of that name; one
 without it, or outside Git, is left out, and a note under the results says why ("v1.0.0 isn't a tag, branch or commit
 in web-checkout").
 
