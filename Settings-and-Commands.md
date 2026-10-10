@@ -16,7 +16,8 @@ Run from the Command Palette.
 ## Settings
 
 Search for "Spelunk" in Settings. They're grouped the way the Settings page lists them, and each key starts with its
-group's name.
+group's name. One value serves the whole window, so they're set in user or workspace settings, never per folder; a few
+(the shortcut, typing delay, opening and display choices) only in user settings.
 
 ### Shortcut
 
@@ -81,9 +82,10 @@ group's name.
 
 ### Moved settings
 
-Five settings moved into their groups. A value saved under an old key, in user, workspace or folder settings, moves to
-the new key when Spelunk starts or when the value appears, unless the new key already has one; a `true` or `false`
-saved for `caseSensitive` moves as `on` or `off`.
+Five settings moved into their groups. A value saved under an old key, in user or workspace settings, moves to the new
+key when Spelunk starts or when the value appears, unless the new key already has one; a `true` or `false` saved for
+`caseSensitive` moves as `on` or `off`. An old key's value in folder settings, or in workspace settings for the typing
+delay, which only user settings hold, is removed.
 
 | Old key | New key |
 | --- | --- |
