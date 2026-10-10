@@ -78,7 +78,8 @@ struck out with its replacement after it, in the results and the preview; the ro
 
 - It changes **code matches in current files** only, never commits, file names or definitions.
 - The query needs **exactly one search term**; filters such as `file:`, `lang:` or `-word` are fine. `a OR b`
-  can't be replaced, since each term would need its own replacement.
+  can't be replaced, since each term would need its own replacement, and nor can a regex with `\n`, whose matches
+  span lines: Replace edits one line at a time.
 - With a `/regex/` term, `$1` or `${name}` in the replacement inserts what a group matched. Otherwise the
   replacement goes in as typed.
 - Over 10,000 matches, narrow the search first: a replace is all or nothing.

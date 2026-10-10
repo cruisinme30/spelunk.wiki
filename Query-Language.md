@@ -8,11 +8,25 @@ A query is words and operators. Results update as you type.
 | `usrsvc` | Also file names that have its letters in order, like `UserService.ts` (see [Fuzzy file names](#fuzzy-file-names)) |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
+| `/except TransientError:\n\s*delay/` | A regex with `\n` in it: matches across lines (see [Regexes across lines](#regexes-across-lines)) |
 
 Matching ignores case unless you add `case:yes`, press **Aa**, or turn on the Case Sensitive setting; `case:smart`
 matches case only when the query has a capital letter. A word also
 matches inside longer words (`retry` finds `retryCount`) unless you add `word:yes`, press **ab**, or turn on the Whole
 Word setting.
+
+### Regexes across lines
+
+A regex matches one line at a time, as in ripgrep, so `\s` and `[^x]` never run onto the next line. A regex with
+`\n` in it (or `\x0a`) is the exception, as in VS Code's search: it is matched against the whole file, so
+`/except TransientError:\n\s*delay/` finds an `except` whose next line sets a delay. `^` and `$` still mean the start
+and end of a line, and lines that end in `\r\n` match the same as ones that end in `\n`. Each match is one result on
+the line it starts, showing every line it spans (up to ten, then "14 more lines, to line 25"); matches that share a
+line, or another term's match on one of its lines, join it. The preview marks the whole match and opening it selects
+all of it.
+
+It works in current files only: a commit search matches each changed line on its own, so such a regex warns there,
+and Replace can't change a match across lines.
 
 ### Smart case
 

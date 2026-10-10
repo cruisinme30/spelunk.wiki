@@ -48,6 +48,7 @@ Warnings don't stop the search; they flag something you probably didn't mean.
 | `since:30m` | `m` means months (warned above 12m) | `since:30min` |
 | `since:2026-09 until:2026-08` | `until:` ends before `since:` starts, so nothing can match both | None |
 | `type:commit /\d+/` | The regex has no 3-character literal, so every commit is scanned | None; add `author:`, `since:`, `until:` or `file:` to narrow it |
+| `author:jane /except\n\s*raise/` | A regex with `\n` matches across lines only in current files; commits are searched one changed line at a time | None |
 
 ## When nothing is found
 
@@ -98,6 +99,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Query length | 1,000 characters; a longer query is flagged as an error and not run |
 | Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
 | Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
+| A match across lines | Shows its first line and up to 10 more, then where it ends; the preview shows up to 200 more |
 
 ## If something goes wrong
 

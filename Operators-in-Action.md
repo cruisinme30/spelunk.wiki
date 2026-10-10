@@ -310,6 +310,25 @@ shows 1.1, before the two filters, when `retry_pb2.py` wasn't even recognised as
 
 </details>
 
+## 39 Multiline regex: a regex with `\n` matches across lines, one result per match
+
+Screen id `multiline-regex` · milestone 1.2
+
+`/@retry\(.*\)\n\s*async def/` finds the async functions decorated with `@retry`: the decorator on one line, `async
+def` on the next. In 1.1 every regex matched one line at a time, so the panel said "No results". Now each match is
+one result that shows both lines under their numbers, with a bar beside them, the matched part of each marked but not
+its indentation, and **3 in 2 files** counts matches, not lines. The preview's header says **lines 29–30** and marks
+both, and opening the result selects the whole match. A longer match shows ten lines after its first and then "⋯ 14
+more lines, to line 25"; with context lines, they sit above its first line and below its last.
+
+<a href="images/mocks/MultilineRegex.png"><img src="images/mocks/MultilineRegex.png" alt="Mock 39: Multiline regex: a regex with \n matches across lines, one result per match" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/multiline-regex.png" alt="Built panel for multiline-regex: /for attempt in .*:\n\s*try:/ with ±1" width="900">
+
+</details>
+
 ## 42 `owner:` keeps the files a team owns in CODEOWNERS
 
 Screen id `owner-filter` · milestone 1.2
