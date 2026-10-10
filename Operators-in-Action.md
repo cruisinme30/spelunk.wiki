@@ -105,7 +105,7 @@ path reads dimmer.
 
 Screen id `path-order` · milestone 1.1
 
-`order:path`, or the `spelunk.order` setting, sorts by repo, then path, then line, as before ranking.
+`order:path`, or the `spelunk.results.order` setting, sorts by repo, then path, then line, as before ranking.
 
 <a href="images/mocks/PathOrder.png"><img src="images/mocks/PathOrder.png" alt="Mock 25: order:path keeps path order" width="900"></a>
 

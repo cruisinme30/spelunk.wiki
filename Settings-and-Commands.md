@@ -13,22 +13,44 @@ Run from the Command Palette.
 
 ## Settings
 
-Search for "Spelunk" in Settings.
+Search for "Spelunk" in Settings. They're grouped the way the Settings page lists them, and each key starts with its
+group's name.
+
+### Shortcut
 
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F), or `none` |
-| `spelunk.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. A `true` or `false` saved by an older version reads as `on` or `off`, and is rewritten that way |
-| `spelunk.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
-| `spelunk.defaultCount` | `500` | Results per page without `count:` |
-| `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
-| `spelunk.results.contextLines` | `0` | Lines shown above and below each code match, 0 to 3. The **Context** buttons in the Code heading set it, where its value comes from (workspace or user) |
-| `spelunk.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
+
+### Search
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.search.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. |
+| `spelunk.search.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
+| `spelunk.search.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
 | `spelunk.search.timeLimitMs` | `2000` | Milliseconds one search may run, 100 to 60000, before it shows what it found so far, marked truncated. Raise it for very large workspaces |
+
+### Results
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.results.count` | `500` | Results per page without `count:` |
+| `spelunk.results.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
+| `spelunk.results.contextLines` | `0` | Lines shown above and below each code match, 0 to 3. The **Context** buttons in the Code heading set it, where its value comes from (workspace or user) |
+
+### Opening results
+
+| Setting | Default | Does |
+| --- | --- | --- |
 | `spelunk.open.trigger` | `doubleClick` | Whether a single or double click opens a result. A single click always previews |
 | `spelunk.open.preview` | `true` | Open results in a preview editor that the next result replaces |
 | `spelunk.open.closeOnOpen` | `true` | Hide the panel after opening a result, except to the side |
-| `spelunk.ui.previewContextLines` | `7` | Lines the file preview shows above and below the selected match, 0 to 100 |
+
+### Indexing
+
+| Setting | Default | Does |
+| --- | --- | --- |
 | `spelunk.index.historyDepth` | `2y` | How much Git history to index: `6m`, `2y` or `all` |
 | `spelunk.index.symbols` | `true` | Find definitions for `symbol:` and `kind:` while indexing |
 | `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history |
@@ -39,9 +61,34 @@ Search for "Spelunk" in Settings.
 | `spelunk.index.generatedSuffixes` | `.pb.go`, `_gen.go`, `.gen.go`, `.gen.ts`, `_pb2.py`, `_pb2_grpc.py`, `_pb2.pyi`, `.min.js`, `.min.css` | File name endings that mark files a tool wrote, for `is:generated` and ranking. A `@generated` or `DO NOT EDIT … generated` note near the top of a file counts whatever this says |
 | `spelunk.index.codeownersFiles` | `.github/CODEOWNERS`, `CODEOWNERS`, `docs/CODEOWNERS` | Where to look for each repo's CODEOWNERS file, relative to its root, for `owner:`. The first one found is used |
 | `spelunk.index.commitCheckSeconds` | `5` | How often, 1 to 3600 seconds, to check Git for new commits, so history search and watches see them |
+
+### Display
+
+| Setting | Default | Does |
+| --- | --- | --- |
 | `spelunk.ui.showParsedQuery` | `true` | Show the chips under the box |
 | `spelunk.ui.recentQueries` | `20` | How many recent queries to remember |
+| `spelunk.ui.previewContextLines` | `7` | Lines the file preview shows above and below the selected match, 0 to 100 |
 | `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). Set it in a workspace to share pins; pinning then saves there |
+
+### Watches
+
+| Setting | Default | Does |
+| --- | --- | --- |
 | `spelunk.watch.notify` | `true` | Pop up a notification when new commits by others match a watched pin. Off, the pin still counts them |
+
+### Moved settings
+
+Five settings moved into their groups. A value saved under an old key, in user, workspace or folder settings, moves to
+the new key when Spelunk starts or when the value appears, unless the new key already has one; a `true` or `false`
+saved for `caseSensitive` moves as `on` or `off`.
+
+| Old key | New key |
+| --- | --- |
+| `spelunk.caseSensitive` | `spelunk.search.caseSensitive` |
+| `spelunk.wholeWord` | `spelunk.search.wholeWord` |
+| `spelunk.typingDelayMs` | `spelunk.search.typingDelayMs` |
+| `spelunk.defaultCount` | `spelunk.results.count` |
+| `spelunk.order` | `spelunk.results.order` |
 
 <img src="images/mocks/Settings.png" alt="The extension's settings in VS Code" width="900">
