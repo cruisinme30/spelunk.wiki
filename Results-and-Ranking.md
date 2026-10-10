@@ -62,14 +62,14 @@ The first page holds 500 results (`spelunk.results.count`); **Load more** fetche
 
 A row between the query chips and the results counts every result the search found, not just the page shown: by repo,
 language and top folder for file names and code, and by repo, author and month (newest first) for commits. Each facet
-shows its five biggest buckets, then **+N** for the rest. Click a bucket to keep only its results: it adds that bucket's
-filter to the query, such as `repo:^payments-api$`, `lang:python`, `f:^src/`, `author:"Jane Doe"` or, for a month,
-`since:2026-09 until:2026-09`. Alt-click (or Alt+Enter) adds the filter that leaves it out instead
-(`-repo:^shared-libs$`, or `-(since:2026-09 until:2026-09)`). A query with OR at its top level goes in parentheses
-first, as `(retry OR timeout) lang:python`, since AND binds tighter than OR and the filter would otherwise narrow only
-the last branch. A bucket the query keeps shows pressed; one it leaves out stays in the row, struck through, though it
-no longer finds anything. Clicking either takes its filter back out. The row hides when there's nothing to choose
-between, such as one repo and one language.
+shows its five biggest buckets, then **+N**, which shows the rest until the next search. Click a bucket to keep only its
+results: it adds that bucket's filter to the query, such as `repo:^payments-api$`, `lang:python`, `f:^src/`,
+`author:"Jane Doe"` or, for a month, `since:2026-09 until:2026-09`. Alt-click (or Alt+Enter) adds the filter that leaves
+it out instead (`-repo:^shared-libs$`, or `-(since:2026-09 until:2026-09)`). A query with OR at its top level goes in
+parentheses first, as `(retry OR timeout) lang:python`, since AND binds tighter than OR and the filter would otherwise
+narrow only the last branch. A bucket the query keeps shows pressed; one it leaves out stays in the row, struck through,
+though it no longer finds anything. Clicking either takes its filter back out. The row hides when there's nothing to
+choose between, such as one repo and one language.
 
 <a href="images/mocks/Facets.png"><img src="images/mocks/Facets.png" alt="Mock 30: Facets — counts by repo, language and folder (author and month for commits) narrow the results" width="900"></a>
 
