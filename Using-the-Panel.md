@@ -184,7 +184,8 @@ struck out with its replacement after it, in the results and the preview; the ro
   moved. If the matches changed since the preview, nothing is replaced and the new preview shows.
 - The files are left **unsaved**: ⌘Z in any of them undoes the whole replace, and **Save them** saves them.
 
-Esc closes the row, and the results show the search again.
+Esc closes the row, and the results show the search again. Closing it while Replace all runs doesn't stop the
+replace; opened again, the row waits for it to finish, then previews afresh.
 
 ## Keys
 
