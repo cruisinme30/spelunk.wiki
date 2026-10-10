@@ -59,7 +59,7 @@ group's name. One value serves the whole window, so they're set in user or works
 | `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history. Without a slash a pattern matches at any depth; as in `.gitignore`, a trailing slash names a folder (`node_modules/`) and a leading one anchors it at the repo root (`/build`) |
 | `spelunk.index.includeIgnored` | `false` | Also index files matched by `.gitignore` |
 | `spelunk.index.maxFileSizeKB` | `1024` | Skip larger files |
-| `spelunk.index.location` | `~/.spelunk/index` | Where indexes are stored. Never synced |
+| `spelunk.index.location` | `~/.spelunk/index` | Where indexes are stored: an absolute path, or one starting with `~`. Anything else (`relative/idx`, `${workspaceFolder}/idx`) stores them in the default place, and the **Spelunk** output channel says why. Never synced |
 | `spelunk.index.vendoredFolders` | `vendor`, `node_modules`, `third_party`, `dist` | Folder names, at any depth, whose files `is:vendored` matches and best-match order ranks last |
 | `spelunk.index.generatedSuffixes` | `.pb.go`, `_gen.go`, `.gen.go`, `.gen.ts`, `_pb2.py`, `_pb2_grpc.py`, `_pb2.pyi`, `.min.js`, `.min.css` | File name endings that mark files a tool wrote, for `is:generated` and ranking. A `@generated` or `DO NOT EDIT … generated` note near the top of a file counts whatever this says |
 | `spelunk.index.codeownersFiles` | `.github/CODEOWNERS`, `CODEOWNERS`, `docs/CODEOWNERS` | Where to look for each repo's CODEOWNERS file, relative to its root, for `owner:`. The first one found is used |
