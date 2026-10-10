@@ -207,7 +207,8 @@ replace; opened again, the row waits for it to finish, then previews afresh.
 | ↑ ↓, Home, End (in the repo menu) | Move through the repos; ↵ picks one, and Tab leaves the menu |
 | Esc | Close the repo menu (back to its button) or suggestions, then close the panel |
 
-Screen readers hear the suggestion or result ↑↓ is on, and, in an empty box, the query ↵ would run.
+Screen readers hear the suggestion or result ↑↓ is on (a code result with its file's path first), and, in an empty
+box, the query ↵ would run.
 
 On Windows and Linux, ⌘ is Ctrl and ⌥ is Alt.
 
