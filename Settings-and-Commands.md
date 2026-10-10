@@ -25,7 +25,7 @@ and `index.location` only in this machine's user settings.
 
 | Setting | Default | Does |
 | --- | --- | --- |
-| `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F), or `none` |
+| `spelunk.shortcut.preset` | `quickOpen` | Which key opens search: `quickOpen` (⌘P; Quick Open moves to ⌥⌘P), `findInFiles` (⇧⌘F; VS Code's Search view then has no key, so open it from the Activity Bar or bind `workbench.view.search`), or `none` |
 
 ### Search
 

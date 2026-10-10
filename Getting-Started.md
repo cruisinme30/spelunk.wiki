@@ -23,7 +23,7 @@ It works the same in desktop VS Code and code-server.
 The welcome page opens once, after installing (**Spelunk: Show Welcome** opens it again):
 
 1. **Pick the key that opens search.** ⌘P (Ctrl+P) is recommended; VS Code's Quick Open moves to ⌥⌘P (Ctrl+Alt+P).
-   Or take over ⇧⌘F (Ctrl+Shift+F), or record your own key.
+   Or take over ⇧⌘F (Ctrl+Shift+F), which leaves VS Code's Search view without a key, or record your own key.
 2. **Choose what to index:** how much history (2 years, 6 months or all) and whether to find definitions for
    `symbol:`.
 3. **Watch each repo index.** You can search straight away; a repo that is still indexing returns partial results
