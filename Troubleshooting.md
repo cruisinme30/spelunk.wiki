@@ -71,7 +71,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 
 | Limit | Value |
 | --- | --- |
-| Query length | 1,000 characters; a longer query is flagged as an error and not run |
+| Query length | 1,000 characters; a longer query is flagged as an error and not run, nor kept as the box's text for next time |
 | Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
 | Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
 | A match across lines | Shows its first line and up to 10 more, then where it ends; the preview shows up to 200 more |
