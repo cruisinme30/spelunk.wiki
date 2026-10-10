@@ -54,7 +54,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 
 | Situation | What happens |
 | --- | --- |
-| A folder isn't a Git repository | Files are searched; commit searches find nothing there, `since:` uses each file's modification time, and `at:` leaves it out with a note. The welcome page says "not a Git repository, so no history" |
+| A folder isn't a Git repository | Files are searched; commit searches find nothing there, `since:` uses each file's modification time, and `at:` leaves it out with a note. The welcome page says "not a Git repository, so no history". Run `git init` (or clone) there and history turns on within `index.commitCheckSeconds`, no reload needed |
 | Git isn't installed | Same: files only |
 | Several repos in the workspace | All are searched together; each result shows its repo. Scope with `repo:` or the repo menu |
 | Nested repos, submodules | Indexed |

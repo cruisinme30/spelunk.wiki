@@ -26,6 +26,7 @@ flowchart TB
 | --- | --- |
 | A file is saved | Re-read into a small overlay shard that masks its old copy, until the next build folds it in |
 | New commits | HEAD is polled; new commits become searchable within seconds, as a small segment that merges with the ones before it (at most 2,000 commits each), so a day of commits leaves a few segments, not one apiece |
+| A folder becomes a Git repo, or stops being one | Noticed at the next HEAD poll: history is read or turned off, and the files are rebuilt with or without `.gitignore` |
 | Time passes | Each update drops commits made before the `index.historyDepth` window, which moves on with the clock |
 | First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
 | Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format, or under another `index.historyDepth` or `index.exclude`, is read again from scratch, once |
