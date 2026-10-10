@@ -58,7 +58,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Git isn't installed | Same: files only |
 | Several repos in the workspace | All are searched together; each result shows its repo. Scope with `repo:` or the repo menu |
 | Nested repos, submodules | Indexed |
-| Symlinks | A symlinked root is indexed where it points; symlinks inside a root are skipped |
+| Symlinks | A symlinked root is indexed where it points; symlinks inside a root are skipped, and a preview never follows one out of its folder, even a folder replaced by a link after the search |
 | Files in `.gitignore` | Skipped, unless `index.includeIgnored` is on |
 | `vendor/`, `node_modules/`, `*.min.js` | Skipped by default (`index.exclude`). History keeps their line counts, not their lines |
 | Files over 1 MB, or binary | Skipped (`index.maxFileSizeKB`) |
