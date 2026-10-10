@@ -53,7 +53,7 @@ group's name.
 | --- | --- | --- |
 | `spelunk.index.historyDepth` | `2y` | How much Git history to index: `6m`, `2y` or `all` |
 | `spelunk.index.symbols` | `true` | Find definitions for `symbol:` and `kind:` while indexing |
-| `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history |
+| `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history. Without a slash a pattern matches at any depth; as in `.gitignore`, a trailing slash names a folder (`node_modules/`) and a leading one anchors it at the repo root (`/build`) |
 | `spelunk.index.includeIgnored` | `false` | Also index files matched by `.gitignore` |
 | `spelunk.index.maxFileSizeKB` | `1024` | Skip larger files |
 | `spelunk.index.location` | `~/.spelunk/index` | Where indexes are stored. Never synced |
