@@ -212,18 +212,19 @@ way its language names tests: `client_test.go`, `test_client.py`, `client_test.p
 `client.test.ts`, `client.spec.js`, `client_spec.rb`, `ClientTest.java`, `ClientTests.swift`. Outside Git nothing
 is uncommitted, so `is:changed` matches no files.
 
-A generated file is one a tool wrote: named like generated code (`*.pb.go`, `*_gen.go`, `*.gen.go`, `*.gen.ts`,
-`*_pb2.py`, `*_pb2_grpc.py`, `*_pb2.pyi`, `*.min.js`, `*.min.css`), or with `@generated`, or `DO NOT EDIT` beside the
+A generated file is one a tool wrote: named like generated code (by default `*.pb.go`, `*_gen.go`, `*.gen.go`,
+`*.gen.ts`, `*_pb2.py`, `*_pb2_grpc.py`, `*_pb2.pyi`, `*.min.js`, `*.min.css`; `spelunk.index.generatedSuffixes` sets
+the endings), or with `@generated`, or `DO NOT EDIT` beside the
 word "generated", in its first kilobyte, as Go's `Code generated … DO NOT EDIT.` and protoc's header put it. A
 commit's files have no header to read, so in a commit search `is:generated` goes by the name alone. A vendored file
-is one in a `vendor/`, `node_modules/`, `third_party/` or `dist/` folder; `index.exclude` leaves the first two out of
-the index by default. These are the files best-match ranking puts last, so `-is:generated -is:vendored` keeps a search
+is one in a `vendor/`, `node_modules/`, `third_party/` or `dist/` folder, or the folders `spelunk.index.vendoredFolders`
+names instead; `index.exclude` leaves the first two out of the index by default. These are the files best-match ranking puts last, so `-is:generated -is:vendored` keeps a search
 or a replace to code people wrote, and a note under the results says how many matches each one left out.
 
 ### Owners
 
 `owner:` asks each repo's CODEOWNERS file who owns a file, the way GitHub does: the first of `.github/CODEOWNERS`,
-`CODEOWNERS` and `docs/CODEOWNERS` that exists counts, and the last line whose pattern matches the file decides.
+`CODEOWNERS` and `docs/CODEOWNERS` (or the places `spelunk.index.codeownersFiles` names) that exists counts, and the last line whose pattern matches the file decides.
 Patterns match like `.gitignore`'s: one with a slash at its start or in its middle matches from the repo root, one
 without matches at any depth, one ending in `/` takes a folder's files at every depth, `docs/*` only the folder's own
 files, and `**` spans folders. A line with a pattern and no owners leaves its files unowned, which `owner:none` finds.

@@ -24,15 +24,21 @@ Search for "Spelunk" in Settings.
 | `spelunk.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
 | `spelunk.results.contextLines` | `0` | Lines shown above and below each code match, 0 to 3. The **Context** buttons in the Code heading set it, where its value comes from (workspace or user) |
 | `spelunk.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
+| `spelunk.search.timeLimitMs` | `2000` | Milliseconds one search may run, 100 to 60000, before it shows what it found so far, marked truncated. Raise it for very large workspaces |
 | `spelunk.open.trigger` | `doubleClick` | Whether a single or double click opens a result. A single click always previews |
 | `spelunk.open.preview` | `true` | Open results in a preview editor that the next result replaces |
 | `spelunk.open.closeOnOpen` | `true` | Hide the panel after opening a result, except to the side |
+| `spelunk.ui.previewContextLines` | `7` | Lines the file preview shows above and below the selected match, 0 to 100 |
 | `spelunk.index.historyDepth` | `2y` | How much Git history to index: `6m`, `2y` or `all` |
 | `spelunk.index.symbols` | `true` | Find definitions for `symbol:` and `kind:` while indexing |
 | `spelunk.index.exclude` | `**/vendor/**`, `**/node_modules/**`, `**/*.min.js` | Globs never indexed, in files or history |
 | `spelunk.index.includeIgnored` | `false` | Also index files matched by `.gitignore` |
 | `spelunk.index.maxFileSizeKB` | `1024` | Skip larger files |
 | `spelunk.index.location` | `~/.spelunk/index` | Where indexes are stored. Never synced |
+| `spelunk.index.vendoredFolders` | `vendor`, `node_modules`, `third_party`, `dist` | Folder names, at any depth, whose files `is:vendored` matches and best-match order ranks last |
+| `spelunk.index.generatedSuffixes` | `.pb.go`, `_gen.go`, `.gen.go`, `.gen.ts`, `_pb2.py`, `_pb2_grpc.py`, `_pb2.pyi`, `.min.js`, `.min.css` | File name endings that mark files a tool wrote, for `is:generated` and ranking. A `@generated` or `DO NOT EDIT … generated` note near the top of a file counts whatever this says |
+| `spelunk.index.codeownersFiles` | `.github/CODEOWNERS`, `CODEOWNERS`, `docs/CODEOWNERS` | Where to look for each repo's CODEOWNERS file, relative to its root, for `owner:`. The first one found is used |
+| `spelunk.index.commitCheckSeconds` | `5` | How often, 1 to 3600 seconds, to check Git for new commits, so history search and watches see them |
 | `spelunk.ui.showParsedQuery` | `true` | Show the chips under the box |
 | `spelunk.ui.recentQueries` | `20` | How many recent queries to remember |
 | `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). Set it in a workspace to share pins; pinning then saves there |

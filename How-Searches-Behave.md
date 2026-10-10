@@ -80,7 +80,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | You | Searchable within |
 | --- | --- |
 | Save, create or delete a file | About a second, without a rebuild |
-| Commit, pull or merge | About 5 seconds (HEAD is checked every 5 s) |
+| Commit, pull or merge | About 5 seconds (HEAD is checked every 5 s, or as often as `spelunk.index.commitCheckSeconds` says) |
 
 ## Folders, Git and files
 
