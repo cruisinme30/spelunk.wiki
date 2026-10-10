@@ -14,6 +14,12 @@ Put each test in the cheapest layer that can prove the behaviour. Full detail: [
 - **ripgrep** checks working-tree results; **`git log -G`** checks history results.
 - Fixture repos in [`testdata/workspace/`](https://github.com/cruisinme30/spelunk/blob/main/testdata/workspace) match the [[Screens]], and daemon tests run the mocks' queries.
 
+## The webview in Chromium
+
+`webview/test` drives the real bundles in Chromium, in the page `webviewPage.ts` writes for VS Code and under its
+content security policy, with a stand-in for VS Code's API bundled ahead of each page's code. Anything the policy
+would block in the editor (an inline style or script, a resource from elsewhere) fails the test that caused it.
+
 ## Spec coverage
 
 Tag each test with what it proves: `// @covers op:since diag:unclosed_paren`, `rpc:search/start`,
