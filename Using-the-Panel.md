@@ -101,6 +101,8 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 <img src="images/mocks/PathScoped.png" alt="Results grouped into file names and code, with a preview on the right" width="900">
 
 - Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
+- **The preview** sits to the right of the results in a panel wider than 640 px. In a narrower one it hides, and
+  isn't read until the panel is wide enough to show it.
 - **Results stream in** as they're found. The first page holds 500 (`results.count`, or `count:`); **Load more**
   fetches the next.
 - **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
