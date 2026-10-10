@@ -131,7 +131,7 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 
 | To | Do |
 | --- | --- |
-| Preview a result | Click it, or ↑ ↓; after a click the keys still work from the box. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
+| Preview a result | Click it, or ↑ ↓; after a click the keys still work from the box. When the search runs again (Esc, or a changed setting) the result you were on stays selected if it is still found, keys pressed meanwhile included. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
 | Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff, and a result at a revision (`at:`) as the file was then, read-only |
 | See what changed since a revision | **Compare with now** in the preview of an `at:` result opens a diff of the file then against the file now. It's off when the file was deleted since, or is the same now |
 | Open it beside the editor | ⌘↵. The panel stays open |
