@@ -54,6 +54,7 @@ Each operator family on real results.
 | 37 | [`-is:generated` / `-is:vendored` leave tool-written and third-party files out](Operators-in-Action#37--isgenerated---isvendored-leave-tool-written-and-third-party-files-out) | `generated-vendored` | 1.2 | ✓ screenshot |
 | 39 | [Multiline regex: a regex with `\n` matches across lines, one result per match](Operators-in-Action#39-multiline-regex-a-regex-with-n-matches-across-lines-one-result-per-match) | `multiline-regex` | 1.2 | ✓ screenshot |
 | 40 | [`struct:` finds code by its shape: a template's holes take any code, over lines](Operators-in-Action#40-struct-finds-code-by-its-shape-a-templates-holes-take-any-code-over-lines) | `structural-search` | 1.2 | ✓ screenshot |
+| 41 | [`at:` searches the files as they were at a tag, branch, commit or time](Operators-in-Action#41-at-searches-the-files-as-they-were-at-a-tag-branch-commit-or-time) | `past-revision` | 1.2 | ✓ screenshot |
 | 42 | [`owner:` keeps the files a team owns in CODEOWNERS](Operators-in-Action#42-owner-keeps-the-files-a-team-owns-in-codeowners) | `owner-filter` | 1.2 | ✓ screenshot |
 
 ## [[Errors and Edge States|Errors and Edge States]]

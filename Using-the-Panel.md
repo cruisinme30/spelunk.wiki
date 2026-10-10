@@ -24,7 +24,7 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 | You see | What it does |
 | --- | --- |
 | **Suggestions** | From the first letter, matching operators (a one-letter short name lists its operator first). After an operator, up to 10 of its values: authors with commit counts and when they last committed, repos with their index state, languages, time windows with how many files changed, file types and folders, symbol names, commit-message words. Tab inserts one; `?` opens Help |
-| **Chips** under the box | How the query was read, operator by operator, and whether it searches **Working tree** or **Commit history** (`ui.showParsedQuery`) |
+| **Chips** under the box | How the query was read, operator by operator, and whether it searches **Working tree**, **Commit history**, or the files at a revision (**At v1.0.0 · 3f9c2e1 · 14 Mar 2026**, once the search has read it) (`ui.showParsedQuery`) |
 | **Aa**, **ab** and **.\*** | Toggle `case:yes`, `word:yes` (whole words only) and regex on the text. They edit the query text, so what you see is what runs. Under smart case (`case:smart`, or the setting) **Aa** carries a dot and is pressed when the query's capital letters made case match; clicking it writes `case:no` or `case:yes` |
 | **All repos · N** | The repo menu: each repo with its index state. Pick one to scope the query (adds `repo:`); All repos removes it |
 | **Errors and warnings** | What's wrong, with fixes. ⌘. applies the first one; ⌘Z undoes it |
@@ -51,6 +51,9 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 - **Owners.** In a repo with a CODEOWNERS file, each result's badge names its file's owner (`payments-core +1`), the
   preview says who owns the file and which CODEOWNERS line says so, and `owner:payments-core` keeps one team's files.
   See [mock 42](Operators-in-Action#42-owner-keeps-the-files-a-team-owns-in-codeowners).
+- **Past revisions.** With `at:`, each result whose file was deleted or changed since carries a **deleted since** or
+  **changed since** badge, a repo without the revision says why under the results, and the preview reads
+  **v1.0.0 · read-only**. See [mock 41](Operators-in-Action#41-at-searches-the-files-as-they-were-at-a-tag-branch-commit-or-time).
 - **Hidden notes** such as "3 commits hidden by `-file:vendor/` · Show them" say what each filter removed; the link
   removes the filter.
 - **Facets** above the results count them by repo, language, CODEOWNERS owner and top folder (repo, author and month
@@ -61,7 +64,8 @@ Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧�
 | To | Do |
 | --- | --- |
 | Preview a result | Click it, or ↑ ↓. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
-| Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff |
+| Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff, and a result at a revision (`at:`) as the file was then, read-only |
+| See what changed since a revision | **Compare with now** in the preview of an `at:` result opens a diff of the file then against the file now. It's off when the file was deleted since, or is the same now |
 | Open it beside the editor | ⌘↵. The panel stays open |
 | Step through results later | F4 and ⇧F4. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
@@ -76,7 +80,8 @@ After you open a result the panel hides (`open.closeOnOpen`), except when opened
 struck out with its replacement after it, in the results and the preview; the row counts the matches and files.
 **Replace all** (⌘↵) then changes every one of them, not just the loaded page, as one edit:
 
-- It changes **code matches in current files** only, never commits, file names or definitions.
+- It changes **code matches in current files** only, never commits, file names, definitions, or files at a revision
+  (`at:`).
 - The query needs **exactly one search term**; filters such as `file:`, `lang:` or `-word` are fine. `a OR b`
   can't be replaced, since each term would need its own replacement, and nor can a regex with `\n`, whose matches
   span lines: Replace edits one line at a time. A `struct:` template can't be replaced either: nothing yet says what

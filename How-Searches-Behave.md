@@ -37,6 +37,9 @@ stay on screen**, under "Showing results for the last query that worked", until 
 | `struct:retry` | `struct:` takes a template in quotes, as in `struct:"retry(:[args])"` | |
 | `struct:":[fn](:[args])"`, `struct:"f(:[a]:[b])"` | A template can't start or end with a hole, and two holes need code between them | |
 | `author:jane struct:"retry(:[a])"` | `struct:` searches current files, but this query searches commits | Remove it |
+| `at:v1..v2 retry`, `at:HEAD:README.md retry` | `at:` takes a tag, branch or commit, or a time | |
+| `at:v1.0.0 author:jane retry` | `at:` searches the files of one revision, but this query searches commits | Remove `at:v1.0.0` |
+| `at:v1.0.0 since:30d retry`, `at:v1.0.0 is:open retry` | `since:` picks files by when they last changed (`is:` describes files as they are now), but `at:v1.0.0` searches the files as they were then | Remove it |
 | `/Retry(/`, `f:a[b` | Invalid regular expression | |
 | `-timeout`, `NOT timeout` | Nothing to search for: every term is excluded | |
 | A query over 1,000 characters | Too long | |
@@ -83,7 +86,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 
 | Situation | What happens |
 | --- | --- |
-| A folder isn't a Git repository | Files are searched; commit searches find nothing there, and `since:` uses each file's modification time. The welcome page says "not a Git repository, so no history" |
+| A folder isn't a Git repository | Files are searched; commit searches find nothing there, `since:` uses each file's modification time, and `at:` leaves it out with a note. The welcome page says "not a Git repository, so no history" |
 | Git isn't installed | Same: files only |
 | Several repos in the workspace | All are searched together; each result shows its repo. Scope with `repo:` or the repo menu |
 | Nested repos, submodules | Indexed |
@@ -103,6 +106,7 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Results per page | 500 by default; `count:all`, or any larger number, is capped at 50,000 |
 | Regular expressions | RE2: linear time, no backreferences or lookaround, so no query can hang the search |
 | A match across lines | Shows its first line and up to 10 more, then where it ends; the preview shows up to 200 more |
+| `at:` | A revision's files are read from Git the first time it is searched, which takes longer the bigger the repo, and kept for the next search: the two newest revisions at a time, in memory only |
 | A `struct:` template | A result lists up to 80 characters of what each hole took. A template whose holes could split a line in very many ways stops trying in that file after a bounded amount of work (two million steps, and more for a bigger file), so no template can hold the search |
 
 ## If something goes wrong

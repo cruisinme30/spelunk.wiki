@@ -355,6 +355,29 @@ the same, and opening the result selects the whole call.
 
 </details>
 
+## 41 `at:` searches the files as they were at a tag, branch, commit or time
+
+Screen id `past-revision` · milestone 1.2
+
+`at:v1.0.0 retry_after` searches each repo's files as they were at its v1.0.0 tag. In payments-api, `backoff.py`
+defined `parse_retry_after` then and was deleted since, so its result says **deleted since** in red; `client.py`
+called it then and reads differently now, so it says **changed since**. The mode chip after the query's chips names
+the commit read and its date, **At v1.0.0 · 3f9c2e1 · 14 Mar 2026**, and the notes under the results say why the other
+repos weren't searched: web-checkout has no v1.0.0, and shared-libs isn't a Git repository. The preview reads the file
+from the commit and says **v1.0.0 · read-only**; **Open** shows it as it was, read-only, and **Compare with now**
+opens a diff of `client.py` then against `client.py` now. For a file deleted since, or the same now, Compare is off.
+Nothing was indexed for this: the first search of v1.0.0 read its files from Git and kept them for the next one.
+
+<a href="images/mocks/PastRevision.png"><img src="images/mocks/PastRevision.png" alt="Mock 41: at: searches the files as they were at a tag, branch, commit or time" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/past-revision.png" alt="Built panel for past-revision: at:v1.0.0 retry_after" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/past-revision-values.png" alt="Built panel for past-revision: retry_after at: lists the tags, then times" width="900">
+
+</details>
+
 ## 42 `owner:` keeps the files a team owns in CODEOWNERS
 
 Screen id `owner-filter` · milestone 1.2

@@ -17,7 +17,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | --- | --- |
 | `query.changed` | Parses; if valid, cancels the running search and starts a new one |
 | `result.select` | Fetches a preview |
-| `result.open` | Opens the file at the line, or the commit diff |
+| `result.open` | Opens the file at the line, or the commit diff; a file at a revision (`at:`) read-only, or, with `where: "compare"`, as a diff against the file now |
 | `results.more` | Loads the next page |
 | `replace.preview` | Asks the daemon what replacing the query's matches would change (`replace/plan`) |
 | `replace.apply` | Plans again and, if the matches are still the previewed count, applies the edits as one `WorkspaceEdit` |
@@ -30,7 +30,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | Host → webview | Drives |
 | --- | --- |
 | `parse.result` | Chips, errors, autocomplete, Aa, ab and .* toggles |
-| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), each result's CODEOWNERS owners, and the commits a watch found since the query last ran (`newCommits`, tagged New) |
+| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), each result's CODEOWNERS owners, the commits a watch found since the query last ran (`newCommits`, tagged New), and for `at:` the commit each repo read or why it has none (`revisions`) and how each result's file differs now (`sinceRevision`) |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings |
@@ -49,7 +49,8 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | `query/parse` | Request |
 | `search/start` → `search/batch` × n | Request, results streamed as notifications |
 | `$/cancelRequest` | Cancel a running search |
-| `preview/get`, `open/resolve` | Requests on a result's `ref` |
+| `preview/get`, `open/resolve` | Requests on a result's `ref`; a result at a revision (`at:`) previews the file from its commit, and opens with the commit's `revision` |
+| `revision/text` | Request: the whole text of the file a result at a revision names, for its read-only editor |
 | `replace/plan` | Request: every edit replacing a query's matches would make, as UTF-16 ranges into whole lines |
 | `index/status`, `index/progress`, `index/rebuild` | Index state |
 | `watch/matched` | Notification from the daemon: a watched query matched commits a history update brought in |

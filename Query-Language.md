@@ -92,7 +92,7 @@ plain word is just a character, and lowercase `and`, `or` and `not` are words to
 
 Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
 still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it. `content:` has no short name, since
-`c:` is `case:`, and neither has `owner:` or `struct:`.
+`c:` is `case:`, and neither has `owner:`, `struct:` or `at:` (`a:` is `author:`).
 
 | Full | Short | Takes | Example | Searches |
 | --- | --- | --- | --- | --- |
@@ -115,9 +115,10 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | `word:` | `w:` | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
 | `count:` | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
 | `order:` | `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |
+| `at:` | | A tag, branch or commit (`v1.0.0`, `main`, `3f9c2e1`, `HEAD~10`), or a time as `until:` takes it (`6m`, `2026-01-31`): the files as they were then (see [Past revisions](#past-revisions)) | `at:v1.0.0 retry_after` | Files only |
 
-`type:`, `case:`, `word:`, `count:` and `order:` apply to the whole query, so each may appear once, outside parentheses, `OR`,
-`-` and `NOT`.
+`type:`, `case:`, `word:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
+parentheses, `OR`, `-` and `NOT`.
 
 ### Text only
 
@@ -155,6 +156,28 @@ paler, underlined color, and a chip under the result says what each hole took (`
 event.body)`), its spaces squeezed and cut after 80 characters. Matches don't overlap, and a call inside another's hole
 is part of it. `case:` applies to the template's words and strings; `word:yes` changes nothing, since words already
 match whole. It never matches file names, works in current files only, and Replace can't change it.
+
+### Past revisions
+
+`at:` searches the files as they were at a revision instead of today's: `at:v1.0.0 retry_after` finds `retry_after`
+in the code you released as v1.0.0, including in files deleted since. It takes a tag, a branch or a commit, in full or
+in part (`3f9c2e1`), or one of those with `~` or `^` after it (`HEAD~10`), or a time as `until:` takes it: `at:6m` is
+the newest commit made six months ago, `at:2026-01-31` the newest by the end of that day, on the first-parent line of
+the branch you have checked out. A value that reads as a time is one. Each repo reads its own commit of that name; one
+without it, or outside Git, is left out, and a note under the results says why ("v1.0.0 isn't a tag, branch or commit
+in web-checkout").
+
+Nothing is indexed ahead of time: the first search of a revision reads its files from Git (the ones the index would
+hold: `index.exclude` and `index.maxFileSizeKB` apply) and keeps them in memory for the next search, the two newest
+revisions at a time. Everything that searches current files works there: words, regexes, `file:`, `symbol:`, `kind:`,
+`ref:`, `struct:`, `is:test`, best-match order, facets and context lines. Each result whose file was deleted since, or
+changed since, says so, and the mode chip names the commit read and its date ("At v1.0.0 · 3f9c2e1 · 14 Mar 2026").
+A result opens read-only as the file was, and **Compare with now** in its preview shows what changed since as a
+diff.
+
+`is:open`, `is:changed`, `since:`, `until:` and `owner:` describe files as they are now, or when they last changed,
+which a past revision's files can't answer, so they're errors beside `at:`, each with a fix that removes it. `at:`
+searches files, not commits, so a commit search can't have it, and Replace changes current files only.
 
 ## Files or commits
 
@@ -209,7 +232,7 @@ email. A repo without a CODEOWNERS file matches no owner (so `-owner:@acme/platf
 open repo has one, or none names the owner you typed, the panel warns and offers the nearest owners. The file is read
 again whenever you save it.
 
-`symbol:`, `kind:`, `ref:`, `owner:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
+`symbol:`, `kind:`, `ref:`, `owner:`, `at:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
 on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.
 
@@ -227,6 +250,7 @@ same thing: `author:jane OR file:x` is an error.
 | Files nobody owns yet | `type:file owner:none` |
 | Lines that mention retry, without the files named after it | `content:retry` |
 | Every call of `backoff`, however its arguments are laid out | `struct:"backoff(:[call], tries=:[n])"` |
+| Where `retry_after` was used in the v1.0.0 release, deleted files included | `at:v1.0.0 retry_after` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
 | Python files with "retry" in the name | `type:file language:python retry` |
 | Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |

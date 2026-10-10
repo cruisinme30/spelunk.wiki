@@ -101,6 +101,14 @@ narrows them, with or without the `@`. With no CODEOWNERS file open there is not
 
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-values.png" alt="Built panel: values for owner:" width="900">
 
+### `at:`
+
+The open repos' tags come first, newest first, each with the day it was made and the repos that have it; then times
+(`yesterday`, `2h`, `2w`, `6m`, `1y` …), each saying when it is: "Files as they were on Fri, Apr 10". What you type
+narrows the tags anywhere in their name, and the times by how they start.
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/past-revision-values.png" alt="Built panel: values for at:" width="900">
+
 ### `sym:`
 
 <a href="images/mocks/OtherValues-sym.png"><img src="images/mocks/OtherValues-sym.png" alt="Mock 22: values for sym:" width="900"></a>
