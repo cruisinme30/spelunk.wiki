@@ -50,7 +50,7 @@ The wiki is its own repo (`spelunk.wiki.git`); commit its change alongside the c
 | `npm run presubmit` | Everything CI runs with CI's tool versions, plus the e2e tests and the wiki check; the pre-push hook runs it |
 | `npm run lint` | Every linter, zero warnings allowed |
 | `npm run gen` | Regenerate protocol types after editing the schema |
-| `node scripts/e2e.mjs` | End-to-end tests in a real VS Code |
+| `node scripts/e2e.mjs` | End-to-end tests in a real VS Code, of the version the script pins |
 | `npm run package` | A `.vsix` for this platform in `out/` |
 | `cd daemon && go test ./...` | Daemon tests only |
 
