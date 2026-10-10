@@ -169,8 +169,8 @@ without it, or outside Git, is left out, and a note under the results says why (
 in web-checkout").
 
 Nothing is indexed ahead of time: the first search of a revision reads its files from Git (the ones the index would
-hold: `index.exclude` and `index.maxFileSizeKB` apply) and keeps them in memory for the next search, the two newest
-revisions at a time. Everything that searches current files works there: words, regexes, `file:`, `symbol:`, `kind:`,
+hold: `index.exclude` and `index.maxFileSizeKB` apply) and keeps them in memory for the next search and for previewing
+and opening its results, the two newest revisions at a time. Everything that searches current files works there: words, regexes, `file:`, `symbol:`, `kind:`,
 `ref:`, `struct:`, `is:test`, best-match order, facets and context lines. Each result whose file was deleted since, or
 changed since, says so, and the mode chip names the commit read and its date ("At v1.0.0 · 3f9c2e1 · 14 Mar 2026").
 A result opens read-only as the file was, and **Compare with now** in its preview shows what changed since as a
