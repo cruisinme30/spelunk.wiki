@@ -2,6 +2,7 @@ What autocomplete offers after each operator.
 
 ## 19 Values: every author for `author:`
 
+<!-- screen:author-values -->
 Screen id `author-values` · milestone M3
 
 <a href="images/mocks/AuthorValues.png"><img src="images/mocks/AuthorValues.png" alt="Mock 19: Values: every author for author:" width="900"></a>
@@ -12,8 +13,11 @@ Screen id `author-values` · milestone M3
 
 </details>
 
+<!-- /screen -->
+
 ## 20 Values: time windows for `since:`
 
+<!-- screen:since-values -->
 Screen id `since-values` · milestone M2
 
 <a href="images/mocks/SinceValues.png"><img src="images/mocks/SinceValues.png" alt="Mock 20: Values: time windows for since:" width="900"></a>
@@ -28,8 +32,11 @@ Screen id `since-values` · milestone M2
 ago · Before Sat, Sep 19", with how many files haven't changed since, under the headings Calendar days, Hours ago and
 Longer ago. Neither suggests dates; type one (`2026-09-30` or `2026-09`) and it's checked as you go.
 
+<!-- /screen -->
+
 ## 21 Values: file types and folders for `f:`
 
+<!-- screen:path-values -->
 Screen id `path-values` · milestone M2
 
 <a href="images/mocks/PathValues.png"><img src="images/mocks/PathValues.png" alt="Mock 21: Values: file types and folders for f:" width="900"></a>
@@ -40,8 +47,11 @@ Screen id `path-values` · milestone M2
 
 </details>
 
+<!-- /screen -->
+
 ## 22 Values: `repo:`, `lang:`, `type:`, `kind:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`
 
+<!-- screen:other-values -->
 Screen id `other-values` · milestone M2
 
 One board on the canvas, switched by its operator tweak. Each operator's values:
@@ -118,3 +128,5 @@ narrows the tags anywhere in their name, and the times by how they start.
 ### `msg:`
 
 <a href="images/mocks/OtherValues-msg.png"><img src="images/mocks/OtherValues-msg.png" alt="Mock 22: values for msg:" width="900"></a>
+
+<!-- /screen -->

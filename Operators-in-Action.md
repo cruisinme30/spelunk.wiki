@@ -2,6 +2,7 @@ Each operator family on real results.
 
 ## 7 AND / OR / ( ) / - / `since:` in history
 
+<!-- screen:boolean-history -->
 Screen id `boolean-history` · milestone M3
 
 <a href="images/mocks/BooleanLogic.png"><img src="images/mocks/BooleanLogic.png" alt="Mock 7: AND / OR / ( ) / - / since: in history" width="900"></a>
@@ -12,8 +13,11 @@ Screen id `boolean-history` · milestone M3
 
 </details>
 
+<!-- /screen -->
+
 ## 8 `case:` + `/regex/` + `lang:`
 
+<!-- screen:case-regex-language -->
 Screen id `case-regex-language` · milestone M1
 
 <a href="images/mocks/Matching.png"><img src="images/mocks/Matching.png" alt="Mock 8: case: + /regex/ + lang:" width="900"></a>
@@ -24,8 +28,11 @@ Screen id `case-regex-language` · milestone M1
 
 </details>
 
+<!-- /screen -->
+
 ## 9 `sym:` definitions
 
+<!-- screen:symbol-definitions -->
 Screen id `symbol-definitions` · milestone M4
 
 <a href="images/mocks/Symbols.png"><img src="images/mocks/Symbols.png" alt="Mock 9: sym: definitions" width="900"></a>
@@ -36,8 +43,11 @@ Screen id `symbol-definitions` · milestone M4
 
 </details>
 
+<!-- /screen -->
+
 ## 10 `since:` on current files
 
+<!-- screen:since-on-files -->
 Screen id `since-on-files` · milestone M4
 
 <a href="images/mocks/SinceWorkingTree.png"><img src="images/mocks/SinceWorkingTree.png" alt="Mock 10: since: on current files" width="900"></a>
@@ -48,8 +58,11 @@ Screen id `since-on-files` · milestone M4
 
 </details>
 
+<!-- /screen -->
+
 ## 11 `msg:"phrase"` + `repo:` + `count:`
 
+<!-- screen:message-repo-count -->
 Screen id `message-repo-count` · milestone M3
 
 <a href="images/mocks/MessageCount.png"><img src="images/mocks/MessageCount.png" alt="Mock 11: msg:"phrase" + repo: + count:" width="900"></a>
@@ -60,8 +73,11 @@ Screen id `message-repo-count` · milestone M3
 
 </details>
 
+<!-- /screen -->
+
 ## 12 `type:file` + `lang:`
 
+<!-- screen:file-names-only -->
 Screen id `file-names-only` · milestone M2
 
 <a href="images/mocks/TypeFile.png"><img src="images/mocks/TypeFile.png" alt="Mock 12: type:file + lang:" width="900"></a>
@@ -72,8 +88,11 @@ Screen id `file-names-only` · milestone M2
 
 </details>
 
+<!-- /screen -->
+
 ## 23 Bare words match commit messages too
 
+<!-- screen:words-in-messages -->
 Screen id `words-in-messages` · milestone M3
 
 <a href="images/mocks/MessageWords.png"><img src="images/mocks/MessageWords.png" alt="Mock 23: Bare words match commit messages too" width="900"></a>
@@ -84,8 +103,11 @@ Screen id `words-in-messages` · milestone M3
 
 </details>
 
+<!-- /screen -->
+
 ## 24 Best match first: definitions and names first, tests last
 
+<!-- screen:ranked-results -->
 Screen id `ranked-results` · milestone 1.1
 
 Results from current files come best match first: `http/retry.py` defines `retry` and is named after it, so it leads
@@ -101,8 +123,11 @@ path reads dimmer.
 
 </details>
 
+<!-- /screen -->
+
 ## 25 `order:path` keeps path order
 
+<!-- screen:path-order -->
 Screen id `path-order` · milestone 1.1
 
 `order:path`, or the `spelunk.results.order` setting, sorts by repo, then path, then line, as before ranking.
@@ -115,8 +140,11 @@ Screen id `path-order` · milestone 1.1
 
 </details>
 
+<!-- /screen -->
+
 ## 26 `is:test` keeps test files
 
+<!-- screen:test-files -->
 Screen id `test-files` · milestone 1.1
 
 `is:test` keeps the test files, here the two that mention `retry`; `-is:test` leaves them out instead. `is:open`
@@ -130,8 +158,11 @@ keeps the files open in editor tabs and `is:changed` the ones with uncommitted c
 
 </details>
 
+<!-- /screen -->
+
 ## 27 `author:` + `is:test` → the test changes in commits
 
+<!-- screen:test-history -->
 Screen id `test-history` · milestone 1.1
 
 In a commit search `is:test` works like `file:`: Jane's commits that touched a test file, with the other files
@@ -145,8 +176,11 @@ hidden until **Show all**.
 
 </details>
 
+<!-- /screen -->
+
 ## 28 `word:yes` keeps whole words
 
+<!-- screen:whole-words -->
 Screen id `whole-words` · milestone 1.1
 
 `word:yes` keeps only the matches that are whole words: `retry()` and `import retry`, but not `retry_policy.py`,
@@ -161,8 +195,11 @@ Screen id `whole-words` · milestone 1.1
 
 </details>
 
+<!-- /screen -->
+
 ## 29 `case:smart` matches case when the query has a capital
 
+<!-- screen:smart-case -->
 Screen id `smart-case` · milestone 1.1
 
 `case:smart Retry` matches case because `Retry` has a capital letter: `RetryPolicy` and `RetryConfig`, but not
@@ -178,8 +215,11 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 
 </details>
 
+<!-- /screen -->
+
 ## 30 Facets — counts by repo, language and folder (author and month for commits) narrow the results
 
+<!-- screen:result-facets -->
 Screen id `result-facets` · milestone 1.1
 
 A row between the query chips and the results counts every result the search found, not just the page shown: by
@@ -201,8 +241,11 @@ row hides when there's nothing to choose between, such as one repo and one langu
 
 </details>
 
+<!-- /screen -->
+
 ## 32 Replace in current files: preview every edit, then one undoable change
 
+<!-- screen:replace-in-files -->
 Screen id `replace-in-files` · milestone 1.1
 
 **⇄** (or ⌥⌘F) opens the Replace row under the box. As you type `BackoffPolicy`, every code match of
@@ -218,8 +261,11 @@ code matches in one undoable edit; the files stay unsaved.
 
 </details>
 
+<!-- /screen -->
+
 ## 33 Bare words find file names by their letters in order
 
+<!-- screen:fuzzy-file-names -->
 Screen id `fuzzy-file-names` · milestone 1.1
 
 `cfg` finds `http/config.py` and `http/config.yaml`, whose names have c, f and g in order from the start of a word,
@@ -234,8 +280,11 @@ section lists only the lines that say `cfg`. A name that contains the word itsel
 
 </details>
 
+<!-- /screen -->
+
 ## 34 `type:added` finds the commits that added a line
 
+<!-- screen:added-removed-lines -->
 Screen id `added-removed-lines` · milestone 1.1
 
 `type:added retry_policy` lists the commits whose added lines mention `retry_policy`: who introduced it, and where.
@@ -252,8 +301,11 @@ same for `-` lines: when something went away.
 
 </details>
 
+<!-- /screen -->
+
 ## 35 `kind:` keeps one kind of definition; `ref:` finds a name's uses
 
+<!-- screen:symbol-kinds -->
 Screen id `symbol-kinds` · milestone 1.1
 
 `sym:retry kind:class` keeps the classes whose names contain `retry`, `RetryPolicy` and `RetryConfig`, and a note
@@ -271,8 +323,11 @@ return annotation, but not `class RetryPolicy:`, which defines it, nor `RetryPol
 
 </details>
 
+<!-- /screen -->
+
 ## 36 Context lines: a few lines around each code match, merged when they touch
 
+<!-- screen:context-lines -->
 Screen id `context-lines` · milestone 1.2
 
 With **±2** pressed in the Code heading, each match of `_retry` shows two dimmed lines above and below it. The
@@ -289,8 +344,11 @@ matching lines. The buttons save `spelunk.results.contextLines`.
 
 </details>
 
+<!-- /screen -->
+
 ## 37 `-is:generated` / `-is:vendored` leave tool-written and third-party files out
 
+<!-- screen:generated-vendored -->
 Screen id `generated-vendored` · milestone 1.2
 
 Renaming `RetryPolicy` to `BackoffPolicy` would also edit protoc's `retry_pb2.py`, a copy of someone else's code in
@@ -310,8 +368,11 @@ shows 1.1, before the two filters, when `retry_pb2.py` wasn't even recognised as
 
 </details>
 
+<!-- /screen -->
+
 ## 39 Multiline regex: a regex with `\n` matches across lines, one result per match
 
+<!-- screen:multiline-regex -->
 Screen id `multiline-regex` · milestone 1.2
 
 `/@retry\(.*\)\n\s*async def/` finds the async functions decorated with `@retry`: the decorator on one line, `async
@@ -329,8 +390,11 @@ more lines, to line 25"; with context lines, they sit above its first line and b
 
 </details>
 
+<!-- /screen -->
+
 ## 40 `struct:` finds code by its shape: a template's holes take any code, over lines
 
+<!-- screen:structural-search -->
 Screen id `structural-search` · milestone 1.2
 
 `struct:"backoff(:[call], tries=:[n])"` finds the three calls of `backoff` in `http/webhooks.py`: one over three
@@ -355,8 +419,11 @@ the same, and opening the result selects the whole call.
 
 </details>
 
+<!-- /screen -->
+
 ## 41 `at:` searches the files as they were at a tag, branch, commit or time
 
+<!-- screen:past-revision -->
 Screen id `past-revision` · milestone 1.2
 
 `at:v1.0.0 retry_after` searches each repo's files as they were at its v1.0.0 tag. In payments-api, `backoff.py`
@@ -378,8 +445,11 @@ Nothing was indexed for this: the first search of v1.0.0 read its files from Git
 
 </details>
 
+<!-- /screen -->
+
 ## 42 `owner:` keeps the files a team owns in CODEOWNERS
 
+<!-- screen:owner-filter -->
 Screen id `owner-filter` · milestone 1.2
 
 payments-api's `.github/CODEOWNERS` gives `src/payments/` and `tests/` to `@acme/payments-core`, so
@@ -400,3 +470,5 @@ has, and `none`; an owner no file names gets a warning that offers the nearest o
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-warning.png" alt="Built panel for owner-filter: retry owner:payment-core warns and offers owner:@acme/payments-core" width="900">
 
 </details>
+
+<!-- /screen -->

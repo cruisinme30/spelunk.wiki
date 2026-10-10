@@ -2,6 +2,7 @@ How you learn the language without leaving the box.
 
 ## 4 Empty box: recent queries + operator sheet
 
+<!-- screen:empty-box -->
 Screen id `empty-box` · milestone M2
 
 <a href="images/mocks/EmptyState.png"><img src="images/mocks/EmptyState.png" alt="Mock 4: Empty box: recent queries + operator sheet" width="900"></a>
@@ -12,8 +13,11 @@ Screen id `empty-box` · milestone M2
 
 </details>
 
+<!-- /screen -->
+
 ## 5 Autocomplete: operators
 
+<!-- screen:operator-suggestions -->
 Screen id `operator-suggestions` · milestone M2
 
 <a href="images/mocks/OperatorSuggest.png"><img src="images/mocks/OperatorSuggest.png" alt="Mock 5: Autocomplete: operators" width="900"></a>
@@ -24,8 +28,11 @@ Screen id `operator-suggestions` · milestone M2
 
 </details>
 
+<!-- /screen -->
+
 ## 6 Autocomplete: author values
 
+<!-- screen:value-suggestions -->
 Screen id `value-suggestions` · milestone M3
 
 <a href="images/mocks/ValueSuggest.png"><img src="images/mocks/ValueSuggest.png" alt="Mock 6: Autocomplete: author values" width="900"></a>
@@ -36,8 +43,11 @@ Screen id `value-suggestions` · milestone M3
 
 </details>
 
+<!-- /screen -->
+
 ## 31 Pinned queries: star a recent query, name it, keep it on top
 
+<!-- screen:pinned-queries -->
 Screen id `pinned-queries` · milestone 1.1
 
 <a href="images/mocks/PinnedQueries.png"><img src="images/mocks/PinnedQueries.png" alt="Mock 31: Pinned queries: star a recent query, name it, keep it on top" width="900"></a>
@@ -56,8 +66,11 @@ settings shares those pins with everyone who opens it, and pinning there saves t
 
 </details>
 
+<!-- /screen -->
+
 ## 38 Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag
 
+<!-- screen:query-watches -->
 Screen id `query-watches` · milestone 1.2
 
 <a href="images/mocks/QueryWatches.png"><img src="images/mocks/QueryWatches.png" alt="Mock 38: a watched pin with 2 new commits, and the notification" width="900"></a>
@@ -83,3 +96,5 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/query-watches-results.png" alt="Built panel for query-watches: the watched query's new commits tagged New" width="900">
 
 </details>
+
+<!-- /screen -->
