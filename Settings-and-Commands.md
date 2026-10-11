@@ -13,6 +13,25 @@ Run from the Command Palette.
 | **Spelunk: Restart Search** | Restart the search process |
 | **Spelunk: Show Welcome** | Reopen the welcome page |
 
+### The result menu
+
+Right-click a result in the panel. These commands are on that menu only, not in the Command Palette, and act on the
+result clicked. See [Sharing a result](Using-the-Panel#sharing-a-result).
+
+| Command | Does |
+| --- | --- |
+| **Open** / **Open to the Side** (`spelunk.result.open`, `spelunk.result.openToSide`) | Open the result, as ↵ and ⌘↵ do |
+| **Copy** (`spelunk.result.copy`) | Copy the path, line and code: `src/payments/client.py:46: for attempt in range(3):` |
+| **Copy Path** (`spelunk.result.copyPath`) | Copy the file's full path and line. ⌥⌘C (Shift+Alt+C) while the panel has the focus, on the selected result |
+| **Copy Relative Path** (`spelunk.result.copyRelativePath`) | Copy the path from the workspace folder and line: `src/payments/client.py:46`. ⇧⌥⌘C (Ctrl+K Ctrl+Shift+C) |
+| **Copy SHA** / **Copy SHA and Subject** (`spelunk.result.copySha`, `spelunk.result.copyShaAndSubject`) | On a commit: its full sha, or `4421bd6 Retry charges` |
+| **Copy GitHub Permalink** / **Open on GitHub** (`spelunk.result.copyPermalink.github`, `spelunk.result.openOnRemote.github`) | Copy, or open in the browser, the result's address on GitHub: the line in the file, or the commit |
+| **Copy GitLab Permalink** / **Open on GitLab**, **Copy Bitbucket Permalink** / **Open on Bitbucket**, **Copy Gitea Permalink** / **Open on Gitea**, **Copy Azure DevOps Permalink** / **Open on Azure DevOps** (`.gitlab`, `.bitbucket`, `.gitea`, `.azure`) | The same, named after the repo's host; the menu shows the pair for that host only |
+| **Copy Permalink** / **Open on Remote** (`spelunk.result.copyPermalink`, `spelunk.result.openOnRemote`) | The same, for a host Spelunk can't name (it says which setting to add), a repo with several remotes (it asks which), or one with none (greyed out) |
+| **Copy All Results** (`spelunk.results.copyAll`) | Copy the results loaded so far as text, one per line; it says when the search found more |
+| **Export Results** › **Text (.txt)**, **Markdown (.md)**, **CSV (.csv)**, **JSON (.json)** (`spelunk.results.exportText`, `spelunk.results.exportMarkdown`, `spelunk.results.exportCsv`, `spelunk.results.exportJson`) | Save every result, up to 10,000, to a file; Markdown, CSV and JSON link each to its permalink |
+| **Copy Link to This Search** (`spelunk.results.copySearchLink`) | Copy `vscode://spelunk.spelunk/search?q=…`, which opens Spelunk on the query when clicked |
+
 ## Settings
 
 Search for "Spelunk" in Settings. They're grouped the way the Settings page lists them, and each key starts with its
@@ -84,6 +103,12 @@ and `index.location` only in this machine's user settings.
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.watch.notify` | `true` | Pop up a notification when new commits by others match a watched pin. Off, the pin still counts them |
+
+### Links
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.permalinks.hosts` | `{}` | Which kind of Git host a server is, for **Copy Permalink**: `{ "git.acme.corp": "gitlab" }`, by the host name in the remote's URL; one of `github`, `gitlab`, `bitbucket`, `gitea` or `azure`. github.com, gitlab.com, bitbucket.org, codeberg.org and dev.azure.com need none, and a name with `github`, `gitlab`, `gitea` or `forgejo` in it is guessed |
 
 ### Moved settings
 

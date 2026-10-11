@@ -140,6 +140,7 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 | Open it beside the editor | ⌘↵. The panel stays open |
 | Open the file at a line in the preview | Double-click a word in a code preview: the file opens beside the editor with that word selected, at its line and column; a double-click on a line number opens at the start of that line. The panel stays open, and a single click or a drag still just selects text. Commit diffs don't open this way |
 | See the file's definitions | **Outline** in a code preview's header. See [The Outline](#the-outline) |
+| Share it | Right-click it: copy it, its path or its link on GitHub, copy or export every result, or copy a link to the search. See [Sharing a result](#sharing-a-result) |
 | Step through results later | F4 and ⇧F4, except where VS Code's Search or References lists have the focus. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
 
@@ -153,6 +154,50 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 <!-- /screen -->
 
 After you open a result the panel hides (`open.closeOnOpen`), except when opened to the side.
+
+### Sharing a result
+
+<!-- screen:share-result -->
+**Screen 53: Result menu: right-click a result to copy it, its path, its link on GitHub (or GitLab, Bitbucket, Gitea, Azure DevOps), every result, or a link to the search** · Screen id `share-result` · milestone 2.1
+
+Right-click a result for VS Code's own menu, made for results: VS Code's Cut, Copy and Paste, which act on text, are
+left off.
+
+| Item | Copies, or does |
+| --- | --- |
+| **Open**, **Open to the Side** | Opens the result, as ↵ and ⌘↵ do |
+| **Copy** | The path, line and code: `src/payments/client.py:46: for attempt in range(3):`. A file name copies its path |
+| **Copy Path**, **Copy Relative Path** | The file's full path, or its path from the workspace folder, then the line: `src/payments/client.py:46`. ⌥⌘C and ⇧⌥⌘C copy the selected result's, as in VS Code's Explorer |
+| **Copy SHA**, **Copy SHA and Subject** | On a commit: `4421bd6…`, or `4421bd6 Retry charges with the shared retry_policy` |
+| **Copy GitHub Permalink**, **Open on GitHub** | The result's address on its repo's host: the line in the file, a match over lines as a range, a file name as the whole file, a commit as its page. The items name the host: GitHub, GitLab, Bitbucket, Gitea or Azure DevOps |
+| **Copy All Results** | The results loaded so far, one per line; it says "the 50 shown of 1,240" when the search found more |
+| **Export Results** | Text, Markdown, CSV or JSON, to a file you pick: every result, up to 10,000, the last three linking each to its permalink |
+| **Copy Link to This Search** | `vscode://spelunk.spelunk/search?q=retry_policy`. Whoever clicks it gets Spelunk open in VS Code on the same query, over their own repos |
+
+A permalink points at a commit the remote has, so it keeps working when the file changes:
+
+- **Your edits above the line** that aren't pushed yet move it on disk; the link points at the line it is on in the
+  newest pushed commit, the same code.
+- **The line itself changed** and isn't pushed, or the commit is only on your machine: choosing the item copies
+  nothing and says why. It works again once you push.
+- **A file renamed** since links to its old path. A workspace folder inside a bigger repo links with the folder's path
+  in front.
+- **No remote**, or not a Git repository: the link items are greyed out. Paths still copy.
+- **Several remotes**, and the branch tracks none: choosing the item asks which.
+- **A server Spelunk can't place**, such as `git.acme.corp`: choosing the item says to name its kind in
+  `spelunk.permalinks.hosts`, with a button that opens the setting. A URL's user name and token never reach a link.
+
+<a href="images/mocks/Permalinks.png"><img src="images/mocks/Permalinks.png" alt="Mock 53: Result menu: right-click a result to copy it, its path, its link on GitHub, every result, or a link to the search" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/share-result.png" alt="Built panel for share-result: retry_policy's result menu in VS Code, Copy GitHub Permalink chosen, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/share-result-light.png" alt="Built panel for share-result: retry_policy's result menu in VS Code, Copy GitHub Permalink chosen, under Light Modern" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ### The Outline
 

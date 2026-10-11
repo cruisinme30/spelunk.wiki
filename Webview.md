@@ -4,7 +4,7 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | File | Owns |
 | --- | --- |
 | [`panel.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/panel.ts) | `SearchPanel`: input, keyboard, host messages; calls the renderers |
-| [`state.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/state.ts) | `ViewState` |
+| [`state.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/state.ts) | `ViewState`, and `menuContext`: what each result row's `data-vscode-context` tells VS Code's right-click menu (the result's ref and kind, and its repo's Git host from `remotes.state`, which `render/menuContext.ts` applies to rows already drawn) |
 | [`resultSelection.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/resultSelection.ts) | Which result is selected: ↑↓ and clicks move it, and the host is asked for its preview |
 | [`host.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/host.ts) | The only code that talks to VS Code |
 | [`render/`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/render) | DOM writers: chrome, suggestions, repo menu, empty state, facets, results, preview. The results go in chunks of 100 rows that the browser lays out only near the view (`chunkedList.ts`), and an index finds a row, the next one for ↑↓ and the lines a replace changes without scanning them all (`resultIndex.ts`) |

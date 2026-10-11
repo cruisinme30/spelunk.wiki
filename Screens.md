@@ -95,6 +95,7 @@ The empty box, pins, watches, opening, Replace and Help.
 | 32 | [Replace in current files: preview every edit, then one undoable change](Using-the-Panel#replace) | `replace-in-files` | 1.1 | ✓ screenshot |
 | 38 | [Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag](Using-the-Panel#query-watches) | `query-watches` | 1.2 | ✓ screenshot |
 | 44 | [Outline: the previewed file's definitions, members under their type, closed until opened](Using-the-Panel#the-outline) | `file-outline` | 2.1 | ✓ screenshot |
+| 53 | [Result menu: right-click a result to copy it, its path, its link on GitHub (or GitLab, Bitbucket, Gitea, Azure DevOps), every result, or a link to the search](Using-the-Panel#sharing-a-result) | `share-result` | 2.1 | ✓ screenshot |
 
 ## [[Autocomplete]]
 

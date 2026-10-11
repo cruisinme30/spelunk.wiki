@@ -36,6 +36,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings; after a settings change, all but the box, which keeps what is being typed |
 | `watch.state` | Which pins search history (and get a bell), and each watched pin's count of new commits |
 | `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
+| `remotes.state` | Which kind of Git host each repo's links go to (`github`, `gitlab`, `bitbucket`, `gitea`, `azure`, `other`, `none`, or `pick` for several remotes), sent each time the panel gets its state. Each result row puts it, with its `ref` and kind, in `data-vscode-context`, which VS Code's right-click menu reads to name its link items |
 | `syntax.lines` | Syntax colors: the theme's colors, and each line's tokens by its file and text, sent after the batch or preview that shows the line; `reset` drops the colors sent before (a theme change, or colors turned off) |
 
 ## Extension host ↔ daemon
@@ -53,6 +54,8 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | `preview/get`, `open/resolve` | Requests on a result's `ref`; a result at a revision (`at:`) previews the file from its commit, and opens with the commit's `revision` |
 | `revision/text` | Request: the whole text of the file a result at a revision names, for its read-only editor |
 | `replace/plan` | Request: every edit replacing a query's matches would make, as UTF-16 ranges into whole lines |
+| `repo/remotes` | Request: a repo's Git remotes, and the one links go to (the one its branch tracks, else `origin`, else the only one) |
+| `link/resolve` | Request: for each `ref`, what its permalink names: the remote, the commit (HEAD when the remote has it, else the newest commit of the remote's branch HEAD builds on; an `at:` result's revision; a commit result's own), the path in the repository (the old path of a file renamed since) and the lines, mapped from the file on disk by git's diff. Or why there's none: `notGit`, `noRemote`, `pickRemote` (with the remotes), `notPushed`, `lineChanged` or `notOnRemote`. An export sends every result at once |
 | `index/status`, `index/progress`, `index/rebuild` | Index state |
 | `watch/matched` | Notification from the daemon: a watched query matched commits a history update brought in |
 
