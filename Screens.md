@@ -1,4 +1,4 @@
-The 43 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 44 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -94,6 +94,7 @@ The empty box, pins, watches, opening, Replace and Help.
 | 31 | [Pinned queries: star a recent query, name it, keep it on top](Using-the-Panel#pinned-queries) | `pinned-queries` | 1.1 | ✓ screenshot |
 | 32 | [Replace in current files: preview every edit, then one undoable change](Using-the-Panel#replace) | `replace-in-files` | 1.1 | ✓ screenshot |
 | 38 | [Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag](Using-the-Panel#query-watches) | `query-watches` | 1.2 | ✓ screenshot |
+| 44 | [Outline: the previewed file's definitions, members under their type, closed until opened](Using-the-Panel#the-outline) | `file-outline` | 2.1 | ✓ screenshot |
 
 ## [[Autocomplete]]
 

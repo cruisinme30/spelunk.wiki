@@ -133,11 +133,12 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 
 | To | Do |
 | --- | --- |
-| Preview a result | Click it, or ↑ ↓; after a click the keys still work from the box. When the search runs again (Esc, or a changed setting) the result you were on stays selected if it is still found, keys pressed meanwhile included. Code previews highlight every term, and list the members of a class or interface defined on the match line, or else the file's definitions. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
+| Preview a result | Click it, or ↑ ↓; after a click the keys still work from the box. When the search runs again (Esc, or a changed setting) the result you were on stays selected if it is still found, keys pressed meanwhile included. Code previews highlight every term. Commit previews show the message and the diff, with files outside `file:` behind **Show all**; a commit that matched only in its message says so |
 | Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff, and a result at a revision (`at:`) as the file was then, read-only |
 | See what changed since a revision | **Compare with now** in the preview of an `at:` result opens a diff of the file then against the file now. It's off when the file was deleted since, or is the same now |
 | Open it beside the editor | ⌘↵. The panel stays open |
 | Open the file at a line in the preview | Double-click a word in a code preview: the file opens beside the editor with that word selected, at its line and column; a double-click on a line number opens at the start of that line. The panel stays open, and a single click or a drag still just selects text. Commit diffs don't open this way |
+| See the file's definitions | **Outline** in a code preview's header. See [The Outline](#the-outline) |
 | Step through results later | F4 and ⇧F4, except where VS Code's Search or References lists have the focus. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
 
@@ -151,6 +152,38 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 <!-- /screen -->
 
 After you open a result the panel hides (`open.closeOnOpen`), except when opened to the side.
+
+### The Outline
+
+<!-- screen:file-outline -->
+**Screen 44: Outline: the previewed file's definitions, members under their type, closed until opened** · Screen id `file-outline` · milestone 2.1
+
+**Outline** in a code preview's header, with how many definitions the file has, opens a column beside the code that
+lists them all, as VS Code's Outline does: each class, interface, type or module with its members indented under it,
+a letter for its kind (**C** class, **I** interface, **T** type, **ƒ** function, **m** method) and its line. The
+definition the match is in is marked. Click one to open the file beside the editor at that line; the panel stays
+open. The column scrolls on its own, so a long outline never pushes the code away.
+
+It's closed until you open it, and stays open or closed as you leave it, from file to file and across reloads. A file
+with no definitions Spelunk can find, and a commit diff, has no Outline.
+
+<a href="images/mocks/FileOutline.png"><img src="images/mocks/FileOutline.png" alt="Mock 44: Outline: the previewed file's definitions, members under their type, closed until opened" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/file-outline.png" alt="Built panel for file-outline: retry_policy's client.py with its Outline open, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/file-outline-light.png" alt="Built panel for file-outline: retry_policy's client.py with its Outline open, under Light Modern" width="900">
+
+</details>
+
+<!-- /screen -->
+
+The definitions come from Spelunk's own index, so the Outline works in every repo and at a past revision (`at:`),
+with no language extension installed. Members are found by indentation: a definition indented under a class,
+interface or module belongs to it until a line as far left ends it. A Go method goes under the type its receiver
+names, and a Rust method under the type its `impl` block names, when the file defines that type. A file with more than
+1,000 definitions lists the first 1,000.
 
 ## Replace
 
