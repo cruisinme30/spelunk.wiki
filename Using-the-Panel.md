@@ -102,7 +102,8 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 
 - Results are grouped: **file names**, **code** (grouped by file), **definitions**, or **commits**, each with a count.
 - **The preview** sits to the right of the results in a panel wider than 640 px. In a narrower one it hides, and
-  isn't read until the panel is wide enough to show it.
+  isn't read until the panel is wide enough to show it. Drag the line between them, or focus it and press ← →, to
+  give either more room; double-click it to reset. The width is remembered.
 - **Results stream in** as they're found. The first page holds 500 (`results.count`, or `count:`); **Load more**
   fetches the next.
 - **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
@@ -162,7 +163,8 @@ After you open a result the panel hides (`open.closeOnOpen`), except when opened
 lists them all, as VS Code's Outline does: each class, interface, type or module with its members indented under it,
 a letter for its kind (**C** class, **I** interface, **T** type, **ƒ** function, **m** method) and its line. The
 definition the match is in is marked. Click one to open the file beside the editor at that line; the panel stays
-open. The column scrolls on its own, so a long outline never pushes the code away.
+open. The column scrolls on its own, so a long outline never pushes the code away. Drag its left edge, or focus it
+and press ← →, to widen or narrow it; double-click the edge to reset it. The width is remembered.
 
 It's closed until you open it, and stays open or closed as you leave it, from file to file and across reloads. A file
 with no definitions Spelunk can find, and a commit diff, has no Outline.
