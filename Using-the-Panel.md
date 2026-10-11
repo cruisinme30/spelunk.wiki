@@ -15,9 +15,11 @@ Select text in the editor and press the search key: the box holds that text, sel
 results are there. ⌘Z in the box brings back the query it replaced, which also stays under **Recent**. With nothing
 selected the key reopens your last query, as before.
 
-- **One line** is searched as you selected it: a word as a word, anything else as a `"phrase"`. So a selection that
-  looks like query syntax, such as `content:"retry"`, `TransientError:`, `-v` or `OR`, is searched as text, and its
-  quotes and backslashes are escaped.
+- **One line** is searched exactly as you selected it, as a `"phrase"`, even a single word: `RetryPolicy` finds the
+  lines that say `RetryPolicy`, and no file names, so not `retry_policy.py` (a word you type also finds file names by
+  their letters; see [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)). A selection that looks like query
+  syntax, such as `content:"retry"`, `TransientError:`, `-v` or `OR`, is searched as text, and its quotes and
+  backslashes are escaped.
 - **Aa and ab** stay as they were in the last query, and with **.\*** pressed the selection is a regex that matches
   it exactly: `self.retry_policy.next_delay(attempt)` becomes `/self\.retry_policy\.next_delay\(attempt\)/`.
 - **Several lines** are one regex across them, with indentation and blank lines ignored, as in
