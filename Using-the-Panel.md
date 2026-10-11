@@ -116,8 +116,10 @@ nothing is searched. Add what was missing and ask again, or press **Search these
 always has, and so does one that uses search words (`type:file other?`), `?` and all: only **Generate query** sends
 such a box to the AI.
 
-An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set Anthropic API Key**
-asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on. **Spelunk: Choose Ask
+An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set or Change Anthropic API Key**
+asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on; run it again, or use the link on the
+provider setting, to replace or remove the saved key. In Settings, the Ask settings come in the order you set them up:
+provider, model, effort. **Spelunk: Choose Ask
 Model** lists the models that key can use and sets `spelunk.ask.model` and `spelunk.ask.effort` (how long the model
 thinks) from your pick. Only the question goes to the provider, with the repo names and the CODEOWNERS team names so
 a query can name them (`spelunk.ask.shareNames` sends the question alone); your code never leaves your machine. The provider sees the query language's guide and a
