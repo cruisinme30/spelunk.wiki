@@ -26,6 +26,7 @@ flowchart TB
 | --- | --- |
 | A file is saved | Re-read into a small overlay shard that masks its old copy, until the next build folds it in |
 | A folder is created, copied in, renamed or deleted | The editor reports only the folder: the files now in it are read into the overlay, and the indexed files of a folder that is gone are masked |
+| A file changes where VS Code doesn't look, or while it was closed | A folder `files.watcherExclude` leaves out, a disk VS Code can't watch, or edits made with VS Code closed: the window lists its repos' files a few seconds after it opens and every two minutes after, and re-reads those whose time changed, as it does a saved file |
 | New commits | HEAD is polled; new commits become searchable within seconds, as a small segment that merges with the ones before it (at most 2,000 commits each), so a day of commits leaves a few segments, not one apiece |
 | A folder becomes a Git repo, or stops being one | Noticed at the next HEAD poll: history is read or turned off, and the files are rebuilt with or without `.gitignore` |
 | A second VS Code window opens the same repo | Only one writes a repo's index: the first to take its lock (`locks/` beside the indexes). The second serves the saved index, loads each newer save at the HEAD poll, re-reads the files its editor saves, and reads new commits without saving them; it takes over when the first window closes |

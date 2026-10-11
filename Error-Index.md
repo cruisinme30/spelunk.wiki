@@ -170,9 +170,14 @@ that has gone, or `path:`, says the search word it became and offers that one: *
 
 **Each side of OR must search the same thing:** commits (`author:`, `msg:`) or current files. See [Files or commits](Commits-and-Time#files-or-commits).
 
+**Each side of OR must find the same thing:** definitions (`symbol:`, `kind:`) or code and file names. One list can't
+hold both, and showing one side alone would drop the other's results without a word. AND binds tighter than OR, so
+`kind:function parse OR lex` means `(kind:function parse) OR lex`; write `kind:function (parse OR lex)`.
+
 | You type | Fix it offers |
 | --- | --- |
 | `author:jane OR f:x` | None |
+| `symbol:Parse OR timeout` | None |
 
 ### `op_wrong_mode`
 
@@ -183,6 +188,16 @@ that has gone, or `path:`, says the search word it became and offers that one: *
 | `author:jane sym:Foo` | Remove `sym:Foo` |
 | `author:jane struct:"retry(:[a])"` | Remove it |
 | `at:v1.0.0 author:jane retry` | Remove `at:v1.0.0` |
+
+It also says when `type:` rules out what an operator finds: `symbol:` and `kind:` list definitions, which neither
+`type:file` (file names only) nor `type:code` (code lines only) lists, and `ref:`, `content:` and `struct:` find code
+lines, which `type:file` doesn't list. Left out, as in `type:file -content:TODO`, they still work.
+
+| You type | Fix it offers |
+| --- | --- |
+| `type:file symbol:Parse` | Remove `symbol:Parse`, or remove `type:file` |
+| `type:code kind:function` | Remove `kind:function`, or remove `type:code` |
+| `type:file ref:Parse` | Remove `ref:Parse`, or remove `type:file` |
 
 ### `op_with_at`
 

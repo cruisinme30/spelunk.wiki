@@ -262,6 +262,9 @@ and in its comment, only the comment's is marked, in the list and the preview, a
 plain word is just a character, and lowercase `and`, `or` and `not` are words to search for: `daemon|search` matches the text `daemon|search`, and the panel warns and offers
 `daemon OR search` or `/daemon|search/` instead.
 
+A word left out leaves out every file whose name or text has it: `-inputGrace file:daemon/` lists neither the code
+lines nor the file names of the files that mention `inputGrace`.
+
 A `-` excludes only what starts like a word, a `"phrase"`, a `/regex/`, an operator or a group. Before punctuation it
 is part of the text: `->`, `-=` and `--verbose` search for themselves.
 
