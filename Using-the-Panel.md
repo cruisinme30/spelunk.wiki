@@ -101,8 +101,8 @@ folder, and ⌘Z brings back the box as it was, which also stays under **Recent*
 
 ## Asking in plain words
 
-Type a question the way you'd say it and end it with `?`, or press **Ask** in the toolbar, and Spelunk writes the
-query for you, shows it under the box and runs it: `which methods use RetryPolicy?` becomes
+Type a question the way you'd say it and end it with `?`, or press **Generate query** (first in the toolbar, left of
+**Aa**), and Spelunk writes the query for you, shows it under the box and runs it: `which methods use RetryPolicy?` becomes
 `kind:method ref:RetryPolicy`, and the line under the box says **You asked** `which methods use RetryPolicy?` ·
 **Searched as** `kind:method ref:RetryPolicy`, with one sentence on what it finds and anything the query had to
 assume, such as "last month" read as the last 30 days. The query is in the box like any other: edit it, or press
@@ -113,7 +113,8 @@ asks for one looser query for the same question.
 A question too vague to search without guessing gets a question back instead of a query: `where are other files?`
 leaves "other" unnamed, so the line says **Spelunk asks** "Other than which files?", the box keeps your question, and
 nothing is searched. Add what was missing and ask again, or press **Search these words instead**. A `?` on an empty box still opens the list of operators; a plain query without a final `?` searches as it
-always has.
+always has, and so does one that uses search words (`type:file other?`), `?` and all: only **Generate query** sends
+such a box to the AI.
 
 An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set Anthropic API Key**
 asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on. **Spelunk: Choose Ask

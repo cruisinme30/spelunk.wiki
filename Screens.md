@@ -106,7 +106,7 @@ The empty box, pins, watches, opening, Replace and Help.
 | 59 | [History through renames: a file's commits under every name it had, renames marked, and the name each file has now](Commits-and-Time#renames-and-merged-branches) | `history-renames` | 2.1 | ✓ screenshot |
 | 60 | [Jupyter notebooks: searched by their cells, each result under its cell, opened at that cell](Using-the-Panel#jupyter-notebooks) | `notebook-cells` | 2.1 | ✓ screenshot |
 | 61 | [Hover labels: rest the mouse on an icon and its name shows in a third of a second](Using-the-Panel#names-on-hover) | `hover-labels` | 2.1 | ✓ screenshot |
-| 62 | [Ask in plain words: a question ending in ?, or the Ask button, becomes a query shown under the box, which runs](Using-the-Panel#asking-in-plain-words) | `ask-in-words` | 2.1 | ✓ screenshot |
+| 62 | [Ask in plain words: a question ending in ?, or the Generate query button, becomes a query shown under the box, which runs](Using-the-Panel#asking-in-plain-words) | `ask-in-words` | 2.1 | ✓ screenshot |
 
 ## [[Autocomplete]]
 
