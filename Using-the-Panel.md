@@ -229,8 +229,10 @@ A permalink points at a commit the remote has, so it keeps working when the file
   in front.
 - **No remote**, or not a Git repository: the link items are greyed out. Paths still copy.
 - **Several remotes**, and the branch tracks none: choosing the item asks which.
-- **A server Spelunk can't place**, such as `git.acme.corp`: choosing the item says to name its kind in
-  `spelunk.permalinks.hosts`, with a button that opens the setting. A URL's user name and token never reach a link.
+- **A server Spelunk can't place**, such as `git.acme.corp`: the first time, choosing the item asks which kind of
+  server it is (GitHub, GitLab, Bitbucket, Gitea or Azure DevOps), saves the answer in your user settings
+  (`spelunk.permalinks.hosts`), and copies the link. It isn't asked again. A URL's user name and token never reach a
+  link.
 
 <a href="images/mocks/Permalinks.png"><img src="images/mocks/Permalinks.png" alt="Mock 53: Result menu: right-click a result to copy it, its path, its link on GitHub, every result, or a link to the search" width="900"></a>
 
