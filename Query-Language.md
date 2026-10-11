@@ -27,7 +27,7 @@ AND binds tighter than OR, so use parentheses whenever you mix them. [More on lo
 
 Every operator has a full name and a one-letter short name; they mean the same thing. `lang:`, `sym:` and `msg:` also
 still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it. `content:` has no short name, since
-`c:` is `case:`, and neither has `owner:`, `struct:` or `at:` (`a:` is `author:`).
+`c:` is `case:`, and neither has `owner:`, `struct:`, `excludes:` or `at:` (`a:` is `author:`).
 
 | Full | Short | Takes | Example | Searches |
 | --- | --- | --- | --- | --- |
@@ -44,6 +44,7 @@ still work, and so does `path:` for `file:`, as GitHub and Sourcegraph spell it.
 | [`struct:`](Definitions-and-Code-Shape#struct) | | A `"quoted template"`: code with `:[holes]`, matched by its shape in file text (see [Code by its shape](Definitions-and-Code-Shape#struct)) | `struct:"backoff(:[call], tries=:[n])"` | Files only |
 | [`is:`](Files-and-Repos#is) | `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | `RetryPolicy -is:generated -is:vendored` | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) |
 | [`owner:`](Files-and-Repos#owner) | | An owner in the repo's CODEOWNERS file: a team (`@acme/payments-core`, or `payments-core` alone), a person (`@jane` or `jane`) or an email, matched whole and ignoring case; or `none`, for files no line gives an owner | `owner:payments-core retry` | Files only |
+| [`excludes:`](Files-and-Repos#excludes) | | `yes` (leave out the files VS Code's `files.exclude` and `search.exclude` hide, the default) or `no` (show them too, marked excluded and last) | `excludes:no retry` | Both |
 | [`author:`](Commits-and-Time#author) | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
 | [`message:`](Commits-and-Time#message) | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | [`case:`](Words-Regex-and-Logic#case) | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |

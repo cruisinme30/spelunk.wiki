@@ -1,5 +1,5 @@
 Narrow a search to some files: by path, repo, language, file state (open, uncommitted, tests, generated, vendored)
-or CODEOWNERS owner. Each of these works on current files, and most also keep the commits that changed those files.
+or CODEOWNERS owner. The files VS Code's excludes hide are left out unless you ask for them. Each of these works on current files, and most also keep the commits that changed those files.
 
 ## `file:`
 
@@ -150,6 +150,57 @@ has, and `none`; an owner no file names gets a warning that offers the nearest o
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-values.png" alt="Built panel for owner-filter: retry owner: lists the owners" width="900">
 
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/owner-warning.png" alt="Built panel for owner-filter: retry owner:payment-core warns and offers owner:@acme/payments-core" width="900">
+
+</details>
+
+<!-- /screen -->
+
+## `excludes:`
+
+| Short | Takes | Searches | Example |
+| --- | --- | --- | --- |
+| none | `yes` (leave out what VS Code's excludes hide, the default) or `no` (show it too) | Current files and commits | `excludes:no retry` |
+
+Files you hide from VS Code with `files.exclude` or `search.exclude` (a build folder, a coverage report, generated docs,
+compiled `.js` beside its `.ts`) are left out of every search, as VS Code's own search leaves them out. Each workspace
+folder uses its own settings, with your user settings, the workspace's and the folder's merged as VS Code merges them,
+and `search.exclude` can turn off a `files.exclude` pattern by setting it to `false`. Patterns read the way VS Code
+reads them, which differs from `spelunk.index.exclude`: one without a slash matches at the top of the folder only
+(`build` hides `build/`, not `http/build/`), `{dist,out}` and `[Tt]emp` work, and a pattern that matches a folder
+hides everything in it. A `when` clause hides a file only beside its sibling: `"**/*.js": { "when": "$(basename).ts" }`
+hides `checkout.js` next to `checkout.ts` and keeps `legacy.js`.
+
+A note under the results counts what was left out and names the patterns that did it, and the summary at the top
+counts it too. **Show them** adds `excludes:no` to the query, so the choice shows in the box and stays in a pinned
+query: the hidden files come back last, marked `excluded`, and the note offers **Hide them**. A search whose every
+match is hidden says so, with Show them, even when `file:` names the hidden folder (VS Code does the same). History
+leaves out the commits that only change hidden files, and drops hidden files from the other commits' file lists and
+diffs. Replace changes only the files that show and says how many matches in hidden files it left alone.
+
+Excludes apply when searching, not when indexing, so changing them, or turning `spelunk.search.useExcludeSettings`
+off, changes the next search at once and an open panel searches again. `spelunk.index.exclude` is different: those
+files are never indexed, so `excludes:no` can't show them.
+
+<!-- screen:editor-excludes -->
+**Screen 52: VS Code's `files.exclude` and `search.exclude` hide results too; a note counts them, and Show them adds `excludes:no`** · Screen id `editor-excludes` · milestone 2.1
+
+Three folders hide their build copy (`build`), coverage report (`**/coverage`), generated docs (`docs/generated`),
+bundle (`dist`) and compiled `.js` beside its `.ts`. `retry_policy` shows only the real source files, the facets count
+only them, and the note names the patterns that hid 6 matches. `excludes:no retry_policy` brings them back last,
+marked `excluded`; a history search hides the commit that only rebuilt the bundle; and Replace leaves the hidden
+matches alone and counts them.
+
+<a href="images/mocks/EditorExcludes.png"><img src="images/mocks/EditorExcludes.png" alt="Mock 52: VS Code's excludes hide results, Before and After" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-excludes.png" alt="Built panel for editor-excludes: retry_policy with 6 matches hidden by VS Code's excludes" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-excludes-shown.png" alt="Built panel for editor-excludes: excludes:no retry_policy shows the hidden files last, marked excluded" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-excludes-history.png" alt="Built panel for editor-excludes: type:commit retry_policy hides the commit that only rebuilt the bundle" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-excludes-replace.png" alt="Built panel for editor-excludes: Replace leaves 6 matches in excluded files alone" width="900">
 
 </details>
 

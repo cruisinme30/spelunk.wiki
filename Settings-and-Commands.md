@@ -55,6 +55,7 @@ and `index.location` only in this machine's user settings.
 | --- | --- | --- |
 | `spelunk.search.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. |
 | `spelunk.search.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
+| `spelunk.search.useExcludeSettings` | `true` | Leave out the files `files.exclude` and `search.exclude` hide, as VS Code's own search does; a note under the results counts them, and its Show them adds `excludes:no`. Off, every indexed file shows |
 | `spelunk.search.seedFromSelection` | `true` | Search the editor's selection when the search key is pressed in the editor. Off, the panel reopens with the last query, as it does with nothing selected |
 | `spelunk.search.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
 | `spelunk.search.timeLimitMs` | `2000` | Milliseconds one search may run, 100 to 60000, before it shows what it found so far, marked truncated. Raise it for very large workspaces |

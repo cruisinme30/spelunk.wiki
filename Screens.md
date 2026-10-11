@@ -1,4 +1,4 @@
-The 47 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 48 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -28,7 +28,7 @@ How words, regexes, case and logic match.
 
 ## [[Files and repos|Files and Repos]]
 
-Narrowing by path, repo, language, file state and owner.
+Narrowing by path, repo, language, file state, owner and VS Code's excludes.
 
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ Narrowing by path, repo, language, file state and owner.
 | 26 | [`is:test` keeps test files](Files-and-Repos#is) | `test-files` | 1.1 | ✓ screenshot |
 | 37 | [`-is:generated` / `-is:vendored` leave tool-written and third-party files out](Files-and-Repos#is) | `generated-vendored` | 1.2 | ✓ screenshot |
 | 42 | [`owner:` keeps the files a team owns in CODEOWNERS](Files-and-Repos#owner) | `owner-filter` | 1.2 | ✓ screenshot |
+| 52 | [VS Code's `files.exclude` and `search.exclude` hide results too; a note counts them, and Show them adds `excludes:no`](Files-and-Repos#excludes) | `editor-excludes` | 2.1 | ✓ screenshot |
 
 ## [[Definitions and code shape|Definitions and Code Shape]]
 
