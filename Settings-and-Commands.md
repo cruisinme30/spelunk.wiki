@@ -127,6 +127,14 @@ and `index.location` only in this machine's user settings.
 | `spelunk.agent.offerToCopilot` | `true` | List Spelunk's read-only tools for Copilot and other agents in VS Code (VS Code 1.101 or later) |
 | `spelunk.agent.timeLimitMs` | `30000` | How long a search from the `spelunk` command or an agent may run before it returns what it found, marked as stopped early (1,000–600,000) |
 
+### Editor navigation
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.editor.workspaceSymbols` | `true` | List Spelunk's definitions in **Go to Symbol in Workspace** (⌘T), in every repo and language, by a few letters of their names ([how](Using-the-Panel#go-to-symbol-and-go-to-definition)) |
+| `spelunk.editor.definitions` | `off` | Whether **Go to Definition** and **Find References** use the index: `off`, `fallback` (only when no language server answers) or `always` (added to theirs). By name, not meaning |
+| `spelunk.editor.includeGeneratedAndVendored` | `false` | Include definitions and uses in generated and vendored files in all three, marked and listed last |
+
 ### Moved settings
 
 Five settings moved into their groups. A value saved under an old key, in user or workspace settings, moves to the new

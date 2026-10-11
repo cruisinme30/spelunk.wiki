@@ -99,6 +99,61 @@ folder, and ⌘Z brings back the box as it was, which also stays under **Recent*
 
 <!-- /screen -->
 
+## Go to Symbol and Go to Definition
+
+Spelunk also answers VS Code's own navigation, outside the panel, from the same index.
+
+<!-- screen:editor-navigation -->
+**Screen 55: Jump to a definition by name: ⌘T finds functions and classes in every repo and language; Go to Definition and Find References can fall back to Spelunk** · Screen id `editor-navigation` · milestone 2.1
+
+Press ⌘T (Ctrl+T), or type `#` in Quick Open, and type part of a name: **Go to Symbol in Workspace** lists the
+functions, classes, interfaces and types Spelunk found in every open repo, in every language it reads, even where no
+language extension is installed. Pick one and it opens at its name.
+
+- **A few letters are enough**, in order: `retpol` finds `RetryPolicy` and `NewRetryPolicy`, as VS Code matches. Case
+  doesn't matter, and spaces are ignored.
+- **The best come first**: the exact name, then names that start with what you typed, then names that hold it, then
+  the rest, shorter names first. At most 200 are listed; type more to narrow them.
+- **Next to a language server.** Where VS Code already has one (TypeScript's, say), its results and Spelunk's are
+  listed together, and a definition both find shows once.
+- **Generated and vendored files are left out**, as `-is:generated -is:vendored` would (see
+  [`is:`](Files-and-Repos#is)), and so is what VS Code's `files.exclude` and `search.exclude` hide.
+  `spelunk.editor.includeGeneratedAndVendored` lists them too, marked **generated** or **vendored** and after the
+  others; files `spelunk.index.exclude` leaves out (`vendor/` and `node_modules/` by default) aren't indexed at all.
+- **The index is as of the last save**: a function you just typed shows once you save the file. While a repo is
+  indexed for the first time it adds nothing, and the status bar says **Indexing**.
+- `spelunk.editor.workspaceSymbols` turns this off. It needs `spelunk.index.symbols`, which keeps the definitions.
+
+**Go to Definition** (F12) and **Find References** (⇧F12) can use the index too, with
+`spelunk.editor.definitions`. It is **off** by default, because Spelunk goes by a name's spelling, not its meaning:
+another `RetryPolicy` in another repo counts too, as does the name in a comment.
+
+| `spelunk.editor.definitions` | Go to Definition and Find References |
+| --- | --- |
+| `off` (default) | VS Code's language servers only, as without Spelunk |
+| `fallback` | Spelunk answers only when no language server does, so where one does nothing changes |
+| `always` | Spelunk's answers are added to the language servers'; one both find shows once |
+
+- **Go to Definition** finds the definitions named exactly so, case and all, like [`symbol:`](Definitions-and-Code-Shape#symbol)
+  with the whole name. From a Go file it keeps to Go's when Go has any, so the Python and TypeScript `RetryPolicy`
+  don't come too; from a language that has none, every language's are listed.
+- **Find References** lists the lines that use the name as a whole word, without the lines defining it, as
+  [`ref:`](Definitions-and-Code-Shape#ref) does, in the same language when it has any, at most 200.
+
+<a href="images/mocks/EditorNavigation.png"><img src="images/mocks/EditorNavigation.png" alt="Mock 55: before and after, task by task: ⌘T, a few letters, a language server, Linux, Go to Definition, Find References and Settings" width="900"></a>
+
+<details><summary>Built: ⌘T, Go to Definition and Find References</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-navigation.png" alt="Built: ⌘T retpol lists RetryPolicy in Python, TypeScript and Go, and NewRetryPolicy, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-navigation-definition.png" alt="Built: Peek Definition on RetryPolicy in a Go file with spelunk.editor.definitions set to fallback shows the Go struct" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/editor-navigation-references.png" alt="Built: Peek References on RetryPolicy in a Go file with fallback lists its uses in Go" width="900">
+
+</details>
+
+<!-- /screen -->
+
 ## The empty box
 
 <!-- screen:empty-box -->
