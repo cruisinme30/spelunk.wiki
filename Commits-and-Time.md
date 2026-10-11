@@ -29,6 +29,69 @@ numbers) changed nothing a search sees, and a one-line edit counts as one line, 
 on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.
 
+## Renames and merged branches
+
+History follows a file through its renames. `file:retry_policy.py` finds every commit that changed the file,
+including the ones made while it was called `backoff.py` or `policy.py`: each of those says what the file is called
+now (**now src/payments/retry_policy.py**), and the commit that renamed it lists it as
+**src/payments/policy.py → src/payments/retry_policy.py**, marked **renamed**. A rename is one change: a commit that
+only moved a file adds and removes no lines, so `type:added "def next_delay"` finds the commit that wrote the line,
+not every commit that moved it, and previewing a pure rename says "Renamed from src/payments/policy.py; no lines
+changed." With `file:` the mode chip says **Commit history · follows renames**.
+
+`file:` matches a commit's file by its path then, its old path in the commit that renamed it, or its name now. So an
+old name finds the file while it had that name, and the commit that renamed it away, not what came after;
+`-file:retry_policy.py` leaves the file out under every one of its names. Git decides what a rename is: a file moved
+with at most half its lines changed. A file rewritten beyond that, or copied (the original stays), starts a history of
+its own. Git also leaves out renames in a commit that renames more files than its rename limit (1,000 by default):
+such a commit shows as deletes and adds.
+
+**Merged branches** are off by default: history follows the line of the branch you have checked out, where a merge
+holds everything its branch changed, credited to whoever merged it. With `spelunk.index.mergedBranches` on, history
+also reads each commit a merge brought in from another branch, under its own author:
+
+- `author:bob` finds Bob's commits on a branch Jane merged, each marked **merged in cd1cc79 · 2 days ago**.
+- A line that only ever existed on the branch, changed again before or during the merge, is found in the commit that
+  wrote it.
+- `since:`, `until:`, the order of results (newest first) and the month facet go by when a commit landed: the date of
+  the merge that brought it in. So `since:1w` still finds work merged this week, even if it was written a month ago,
+  and each branch's commits come right after their merge.
+- A merge, marked **merge**, holds only what it changed itself: the lines it resolved a conflict with, marked
+  **conflict resolved**, without the conflict's two sides. A merge that needed no resolution, like an octopus merge of
+  several branches, has no changes of its own, and its preview says so.
+- Query watches count each new matching commit a merge brings in.
+
+Reading every merged branch costs time and memory on a busy repo: the Linux kernel's last 2 years hold 5,702 commits
+on the branch's own line and 175,670 with every merged branch, read in 2 min 13 s instead of 56 s, using about 3 times
+the memory (1.8 GB instead of 535 MB) and a saved index of 530 MB instead of 344 MB. It needs Git 2.36 or later; with an older Git, history keeps to the branch's own line. Changing the
+setting reads each repo's history again.
+
+<!-- screen:history-renames -->
+**Screen 59: History through renames: a file's commits under every name it had, renames marked, and the name each file has now** · Screen id `history-renames` · milestone 2.1
+
+`file:retry_policy.py type:commit` lists all five commits of a file that started as `backoff.py`, was renamed to
+`policy.py` with an edit, then moved to `retry_policy.py` unchanged: the two renames say **renamed** and show the old
+and new path with only the lines they edited, and the older commits say **now src/payments/retry_policy.py**. Before,
+only the last two showed, the move as 39 added lines. `type:added "def next_delay"` finds only the commit that wrote
+the line. With `spelunk.index.mergedBranches` on, `author:bob type:commit` lists Bob's two commits from a branch Jane
+merged, each **merged in cd1cc79 · 2 days ago**, and the merge itself shows the one line it resolved a conflict with,
+**conflict resolved**. `at:v0.1.0 next_delay` says `backoff.py` was **renamed since → retry_policy.py** rather than
+deleted.
+
+<a href="images/mocks/HistoryRenamesMerges.png"><img src="images/mocks/HistoryRenamesMerges.png" alt="Mock 59: history through renames and merged branches, Before and After" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/history-renames.png" alt="Built panel for history-renames: file:retry_policy.py lists the file's commits under every name, renames marked" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/history-renames-merged.png" alt="Built panel for history-renames: with index.mergedBranches, Bob's branch commits marked merged in" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/history-renames-at.png" alt="Built panel for history-renames: at:v0.1.0 says backoff.py was renamed since to retry_policy.py" width="900">
+
+</details>
+
+<!-- /screen -->
+
 ## `author:`
 
 | Short | Takes | Searches | Example |
@@ -167,7 +230,7 @@ commits' changes to those files too.
 | none | A tag, branch or commit (`v1.0.0`, `main`, `3f9c2e1`, `HEAD~10`), or a time as `until:` takes it (`6m`, `2026-01-31`): the files as they were then (see [Past revisions](Commits-and-Time#at)) | Current files only | `at:v1.0.0 retry_after` |
 
 `at:` searches the files as they were at a revision instead of today's: `at:v1.0.0 retry_after` finds `retry_after`
-in the code you released as v1.0.0, including in files deleted since. It takes a tag, a branch or a commit, in full or
+in the code you released as v1.0.0, including in files deleted or renamed since. It takes a tag, a branch or a commit, in full or
 in part (`3f9c2e1`), or one of those with `~` or `^` after it (`HEAD~10`), or a time as `until:` takes it: `at:6m` is
 the newest commit made six months ago, `at:2026-01-31` the newest by the end of that day, on the first-parent line of
 the branch you have checked out. A value that reads as a time is one, unless it's quoted: `at:"6m"` is a branch or tag
@@ -178,8 +241,9 @@ in web-checkout").
 Nothing is indexed ahead of time: the first search of a revision reads its files from Git, every open repo at once (the
 ones the index would hold: `index.exclude` and `index.maxFileSizeKB` apply), and keeps them in memory for the next search and for previewing
 and opening its results, the two newest revisions at a time. Everything that searches current files works there: words, regexes, `file:`, `symbol:`, `kind:`,
-`ref:`, `struct:`, `is:test`, best-match order, facets and context lines. Each result whose file was deleted since, or
-changed since, says so, and the mode chip names the commit read and its date ("At v1.0.0 · 3f9c2e1 · 14 Mar 2026").
+`ref:`, `struct:`, `is:test`, best-match order, facets and context lines. Each result whose file was deleted since,
+changed since, or renamed since says so (**renamed since → retry_policy.py**, its full path in the tooltip), and
+`file:` finds a renamed file by its name then or its name now: `at:v0.1.0 file:retry_policy.py` finds `backoff.py`. The mode chip names the commit read and its date ("At v1.0.0 · 3f9c2e1 · 14 Mar 2026").
 A result opens read-only as the file was, and **Compare with now** in its preview shows what changed since as a
 diff.
 

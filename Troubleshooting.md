@@ -65,7 +65,8 @@ indexing. Recent history is searchable first: Git is read newest commit first.
 | Files over 1 MB, or binary | Skipped (`index.maxFileSizeKB`) |
 | UTF-16 files, byte order marks, CR line endings | Searched as the editor shows them |
 | History older than 2 years | Not indexed unless `index.historyDepth` is `all` |
-| Merge commits | History follows first parents only, so a merge shows as one commit with its first-parent diff |
+| Merge commits | History follows the branch's own line, so a merge shows as one commit holding its whole branch. Turn on `index.mergedBranches` to also search the branch's commits, under their own authors (Git 2.36 or later) |
+| Renamed files | Followed: `file:` finds a file's commits under every name it had. A copy, or a file rewritten by more than half, starts its own history |
 
 ## What are the limits?
 

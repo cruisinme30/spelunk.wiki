@@ -4,7 +4,7 @@ Each workspace root has two indexes, both built in-house on trigram posting list
 | Index | Package | Holds | Powers |
 | --- | --- | --- | --- |
 | Working tree | `daemon/internal/trigram` | Shards of file contents and paths | Text, `file:`, `language:`, `symbol:`, `kind:`, `ref:`, `type:file` |
-| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines with their `+` or `-` | `author:`, `message:`, `type:commit`, `type:added`, `type:removed`, `since:`, `until:` |
+| History | `daemon/internal/history` | Segments of commits: author, date, message, changed lines with their `+` or `-`, each file's old path in a rename and its name now, and with `index.mergedBranches` the merge that brought a commit in | `author:`, `message:`, `type:commit`, `type:added`, `type:removed`, `since:`, `until:` |
 
 ```mermaid
 flowchart TB
@@ -32,7 +32,7 @@ flowchart TB
 | A second VS Code window opens the same repo | Only one writes a repo's index: the first to take its lock (`locks/` beside the indexes). The second serves the saved index, loads each newer save at the HEAD poll, re-reads the files its editor saves, and reads new commits without saving them; it takes over when the first window closes |
 | Time passes | Each update drops commits made before the `index.historyDepth` window, which moves on with the clock |
 | First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
-| Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format, or under another `index.historyDepth` or `index.exclude`, is read again from scratch, once |
+| Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format, or under another `index.historyDepth`, `index.exclude` or `index.mergedBranches`, is read again from scratch, once |
 
 ## Jupyter notebooks
 

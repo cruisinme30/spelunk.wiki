@@ -9,7 +9,9 @@ or CODEOWNERS owner. The files VS Code's excludes hide are left out unless you a
 
 A value with `*` is a glob (`src/**/*.ts`); anything
 else is a regex on the path (`_test\.py$`). In a commit search `file:` keeps the commits that
-changed a matching path, and the preview hides the other files until **Show all**.
+changed a matching path, and the preview hides the other files until **Show all**. It follows a file through its
+renames: `file:retry_policy.py` also finds the commits made while the file had an older name (see
+[Renames and merged branches](Commits-and-Time#renames-and-merged-branches)).
 
 
 Right-click a folder in the Explorer and **Search in Folder with Spelunk** writes it for you, anchored at its repo's
