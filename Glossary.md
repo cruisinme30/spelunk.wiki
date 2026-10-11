@@ -5,7 +5,7 @@ Words the wiki and the code use, in one place.
 | **Working tree** | The files as they are on disk now, including uncommitted edits. Queries without a history operator search it |
 | **History** | The commits on each repo's checked-out branch, first parents only. `author:`, `message:` and `type:commit`, `type:added` or `type:removed` search it |
 | **Revision** | A tag, branch, commit or time that `at:` reads the files at |
-| **Operator** | A `name:value` part of a query, such as `file:*.py`. Each has a full name and most a one-letter short one |
+| **Operator** | A `name:value` part of a query, such as `file:*.py`. Each has a full name; `file:`, `author:`, `symbol:`, `language:` and `message:` also have a short one (`f:`, `a:`, `sym:`, `lang:`, `msg:`) |
 | **Global operator** | One that applies to the whole query: `type:`, `case:`, `word:`, `count:`, `order:`, `at:` |
 | **Chip** | One piece of the query as the daemon read it, shown under the box |
 | **Diagnostic** | An error or warning about the query, with a code from the [[Error index|Error Index]] |

@@ -4,7 +4,7 @@ operator's values it is typed like any other character, since globs (`f:*.ts?`) 
 
 ## Operators
 
-From the first letter, the box lists the matching operators; a one-letter short name lists its operator first. Each
+From the first letter, the box lists the matching operators; a short name (`a`, `sym`) lists its operator first. Each
 shows a short title, then a line on what it does: `struct:` reads **Structural search**, then "Code shaped like a
 template; each :[hole] takes any code."
 

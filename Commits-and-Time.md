@@ -68,7 +68,7 @@ hidden until **Show all**.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | Commits only | `message:"fix flaky"` |
+| `msg:` | Words, a `"phrase"` or a `/regex/` on the commit message | Commits only | `message:"fix flaky"` |
 
 Bare words match commit messages too, so `timeout` alone, in a commit search, finds commits that say it in their
 message or in a changed line. `message:` matches the message only.
@@ -103,7 +103,7 @@ message or in a changed line. `message:` matches the message only.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `t:` | `file` (names only), `code` (lines only), `commit` (switches to history), or `added` or `removed` (history, only the lines commits added or removed) | Current files and commits | `type:file retry` |
+| none | `file` (names only), `code` (lines only), `commit` (switches to history), or `added` or `removed` (history, only the lines commits added or removed) | Current files and commits | `type:file retry` |
 
 `type:commit` searches commits without naming an author or message. `type:added` and `type:removed` search only the
 lines commits added or removed, never their messages: who introduced a line, and when it went away.
@@ -131,7 +131,7 @@ same for `-` lines: when something went away.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `d:` | `today`, `yesterday`, a number + `min`, `h`, `d`, `w`, `m` (months), `y`, or a date: `2026-09-30` (from that day's midnight) or `2026-09` (from the 1st) | Current files and commits | `since:2w timeout` |
+| none | `today`, `yesterday`, a number + `min`, `h`, `d`, `w`, `m` (months), `y`, or a date: `2026-09-30` (from that day's midnight) or `2026-09` (from the 1st) | Current files and commits | `since:2w timeout` |
 
 <!-- screen:since-on-files -->
 **Screen 10: `since:` on current files** · Screen id `since-on-files` · milestone M4
@@ -150,7 +150,7 @@ same for `-` lines: when something went away.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `u:` | `since:`'s values; keeps what is before the end of the day or month (`until:2026-09` is before October), or older than the length of time (`until:2w`) | Current files and commits | `since:2026-09 until:2026-09 timeout` |
+| none | `since:`'s values; keeps what is before the end of the day or month (`until:2026-09` is before October), or older than the length of time (`until:2w`) | Current files and commits | `since:2026-09 until:2026-09 timeout` |
 
 `until:` is the other end of `since:`: `since:` keeps changes from when its value starts, `until:` keeps changes before
 its value ends. A day or a month counts in full, so `until:2026-09-30` and `until:2026-09` both keep everything

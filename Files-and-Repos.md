@@ -7,7 +7,7 @@ or CODEOWNERS owner. The files VS Code's excludes hide are left out unless you a
 | --- | --- | --- | --- |
 | `f:` | A regex on the path (`\.go$`) or a glob (`*.go`, `src/**/*.ts`) | Current files and commits | `file:_test\.py$ timeout` |
 
-`path:` is the same operator, as GitHub and Sourcegraph spell it. A value with `*` is a glob (`src/**/*.ts`); anything
+A value with `*` is a glob (`src/**/*.ts`); anything
 else is a regex on the path (`_test\.py$`). In a commit search `file:` keeps the commits that
 changed a matching path, and the preview hides the other files until **Show all**.
 
@@ -28,7 +28,7 @@ changed a matching path, and the preview hides the other files until **Show all*
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `r:` | A regex (`^web`) or a glob (`web-*`) on the repo name | Current files and commits | `repo:payments retry` |
+| none | A regex (`^web`) or a glob (`web-*`) on the repo name | Current files and commits | `repo:payments retry` |
 
 The repo menu (**All repos · N**) and the repo facet write it anchored to the whole name, `repo:^api$`, so picking
 `api` doesn't also search `payments-api`. See [Using the Panel](Using-the-Panel#while-you-type).
@@ -37,7 +37,7 @@ The repo menu (**All repos · N**) and the repo facet write it anchored to the w
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `l:` | A language or alias: `python`, `py`, `ts`, `golang` | Current files and commits | `language:python retry` |
+| `lang:` | A language or alias: `python`, `py`, `ts`, `golang` | Current files and commits | `language:python retry` |
 
 A Jupyter notebook is in its kernel's language: `language:python` keeps a Python notebook's cells (see
 [Jupyter notebooks](Using-the-Panel#jupyter-notebooks)). In a commit search it goes by file names, so it leaves
@@ -65,7 +65,7 @@ switch the search to commits.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `i:` | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) | `RetryPolicy -is:generated -is:vendored` |
+| none | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) | `RetryPolicy -is:generated -is:vendored` |
 
 A test file is one in a `test/`, `tests/`, `__tests__/`, `spec/`, `e2e/` or `testdata/` folder, or one named the
 way its language names tests: `client_test.go`, `test_client.py`, `client_test.py`, `conftest.py`,

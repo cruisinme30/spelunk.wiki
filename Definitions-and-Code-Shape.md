@@ -5,7 +5,7 @@ is used, and code that has a given shape however it is laid out. These search cu
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | Current files only | `symbol:RetryPolicy` |
+| `sym:` | Part of a definition's name, or a `/regex/`; returns definitions only | Current files only | `symbol:RetryPolicy` |
 
 `symbol:` returns definitions only: the function, method, class, interface or type whose name contains the value.
 With no match, the panel offers to search the name as text. **Spelunk: Find Definitions**, on the editor's right-click menu, searches
@@ -29,7 +29,7 @@ the name at the cursor exactly, as `sym:/^RetryPolicy$/` (see
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `k:` | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | Current files only | `kind:class symbol:Retry` |
+| none | `function`, `method`, `class`, `interface`, `type` or `other`; returns definitions of that kind only | Current files only | `kind:class symbol:Retry` |
 
 `symbol:` finds where things are defined; `kind:` keeps one kind of definition. The kinds are what Spelunk's
 per-language rules tell apart: `function` (top-level functions, and functions assigned to a name), `method` (functions
@@ -49,7 +49,7 @@ across lines also match the file's text.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `x:` | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | Current files only | `ref:RetryPolicy` |
+| none | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | Current files only | `ref:RetryPolicy` |
 
 `ref:RetryPolicy` finds the lines that use a name: it matches `RetryPolicy` as a whole word, whatever `word:` says,
 and leaves out the lines that define it, so `class RetryPolicy:` is not a result but `RetryPolicy(max_attempts=3)` is.

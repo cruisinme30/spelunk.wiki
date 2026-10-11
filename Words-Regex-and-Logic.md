@@ -84,7 +84,7 @@ more lines, to line 25"; with context lines, they sit above its first line and b
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | Current files and commits | `case:yes RetryPolicy` |
+| none | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | Current files and commits | `case:yes RetryPolicy` |
 
 With `case:smart`, or the Case Sensitive setting on `smart`, case matches only when what you search for has a capital
 letter: `retry` finds `retry`, `Retry` and `RETRY`, but `RetryPolicy` finds only `RetryPolicy`. As in ripgrep's
@@ -115,7 +115,7 @@ the Case Sensitive setting on `smart`, a plain `Retry` looks the same, without t
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `w:` | `yes` (whole words only) or `no` (parts of words too) | Current files and commits | `word:yes retry` |
+| none | `yes` (whole words only) or `no` (parts of words too) | Current files and commits | `word:yes retry` |
 
 With `word:yes`, a word, phrase or regex matches only where it is a whole word: `retry` finds `retry()` and
 `(retry)` but not `retryCount`, `autoretry` or `retry_policy`. Letters, digits and `_` make up words, in any

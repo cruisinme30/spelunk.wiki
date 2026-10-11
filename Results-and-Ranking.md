@@ -29,7 +29,7 @@ path reads dimmer.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `o:` | `best` (best match first, the default) or `path` (by repo, path and line) | Current files only | `order:path retry` |
+| none | `best` (best match first, the default) or `path` (by repo, path and line) | Current files only | `order:path retry` |
 
 <!-- screen:path-order -->
 **Screen 25: `order:path` keeps path order** · Screen id `path-order` · milestone 1.1
@@ -50,7 +50,7 @@ path reads dimmer.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| `n:` | A positive number (capped at 50,000), or `all` | Current files and commits | `count:all retry` |
+| none | A positive number (capped at 50,000), or `all` | Current files and commits | `count:all retry` |
 
 The first page holds 500 results (`spelunk.results.count`); **Load more** fetches the next. Any count over
 50,000 stops there, and the results say they were truncated.
