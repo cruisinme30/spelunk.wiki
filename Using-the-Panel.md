@@ -135,6 +135,7 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 | Open it at the match | Double-click or ↵ (`open.trigger` can make it a single click). Commits open as a read-only diff, and a result at a revision (`at:`) as the file was then, read-only |
 | See what changed since a revision | **Compare with now** in the preview of an `at:` result opens a diff of the file then against the file now. It's off when the file was deleted since, or is the same now |
 | Open it beside the editor | ⌘↵. The panel stays open |
+| Open the file at a line in the preview | Double-click a word in a code preview: the file opens beside the editor with that word selected, at its line and column; a double-click on a line number opens at the start of that line. The panel stays open, and a single click or a drag still just selects text. Commit diffs don't open this way |
 | Step through results later | F4 and ⇧F4, except where VS Code's Search or References lists have the focus. The status bar says "Opened from search · result 2 of 5"; click it to go back |
 | Close the panel | Esc. The query and results are kept |
 

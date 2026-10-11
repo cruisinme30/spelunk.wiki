@@ -51,7 +51,7 @@ sequenceDiagram
   H->>D: preview/get {ref}
   D-->>H: Preview
   H-->>W: preview.result
-  W->>H: result.open {ref, where}
+  W->>H: result.open {ref, where, position?}
   H->>D: open/resolve {ref}
   D-->>H: path + line, or repo + sha
   H->>H: open editor or commit diff
