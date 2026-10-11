@@ -11,6 +11,9 @@ A value with `*` is a glob (`src/**/*.ts`); anything
 else is a regex on the path (`_test\.py$`). In a commit search `file:` keeps the commits that
 changed a matching path, and the preview hides the other files until **Show all**.
 
+
+Right-click a folder in the Explorer and **Search in Folder with Spelunk** writes it for you, anchored at its repo's
+root: see [Searching a folder](Using-the-Panel#searching-a-folder).
 <!-- screen:path-scoped-search -->
 **Screen 2: `f:` path regex + text** · Screen id `path-scoped-search` · milestone M1
 

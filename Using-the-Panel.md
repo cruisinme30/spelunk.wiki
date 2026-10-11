@@ -4,7 +4,8 @@ How to drive the search panel: opening it, the empty box, what you see as you ty
 
 Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧⌘F (Ctrl+Shift+F). The command
 **Spelunk: Open** works too. The panel reopens with your last query and results, unless you press the key with text
-selected in the editor: then it searches that text ([below](#searching-from-your-code)).
+selected in the editor: then it searches that text ([below](#searching-from-your-code)). Right-click a folder in the
+Explorer to search only inside it ([Searching a folder](#searching-a-folder)).
 
 ### Searching from your code
 
@@ -46,6 +47,53 @@ nothing opens, and the status bar says to put the cursor on a name. They have no
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/seed-from-editor.png" alt="Built panel for seed-from-editor: RetryPolicy selected in client.py, then searched, under Dark Modern" width="900">
 
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/seed-from-editor-definitions.png" alt="Built panel for seed-from-editor: Find Definitions on RetryPolicy, under Dark Modern" width="900">
+
+</details>
+
+<!-- /screen -->
+
+### Searching a folder
+
+<!-- screen:search-in-folder -->
+**Screen 51: Search in Folder: right-click a folder in the Explorer to search only inside it** · Screen id `search-in-folder` · milestone 2.1
+
+Right-click a folder in the Explorer and pick **Search in Folder with Spelunk**, just under VS Code's own **Find in
+Folder…**. The panel opens with the folder at the front of the box and the cursor after it, so what you type searches
+that folder only; with nothing typed yet it lists the folder's files. A search already in the box stays after the
+folder, and ⌘Z brings back the box as it was, which also stays under **Recent**.
+
+| Right-click | The box starts with |
+| --- | --- |
+| A folder, with one workspace folder open | `f:^src/api/`: the path from the repo's root, so `e2e/src/api/` doesn't match |
+| A folder, with several open | `repo:^web-checkout$ f:^src/api/`, so another repo's `src/api/` doesn't match |
+| A workspace folder itself | `repo:^web-checkout$`: the whole repo |
+| A folder that is also a workspace folder of its own, inside another | That workspace folder: `repo:^http$`, as its files belong to it |
+| Several folders (⌘-click, then right-click one) | Each folder ORed, grouped by repo: `repo:^web-checkout$ (f:^src/api/ OR f:^e2e/)` |
+| A file selected with the folders | The file too, by its whole path: `f:^package\.json$` |
+
+- **Another folder adds to the first.** Right-click a second folder while the box still starts with the first one's
+  scope and the results come from either: `(repo:^payments-api$ f:^src/ OR repo:^web-checkout$ f:^src/api/) retry`. A
+  folder already covered, or inside one that is, changes nothing. Clear the box to start over; once you edit the scope
+  yourself, the next folder goes in front of what you typed instead.
+- **Any folder name works.** Regex characters are escaped (`a.b` is `f:^a\.b/`), and a name with a space, a bracket or
+  a quote takes the slash form, `f:/^src\/app\/\(shop\)\/orders\/\[id\]\//`, which a bare value can't hold.
+- **A folder whose files aren't searched says why**, under the results: "dist/ isn't searched: .gitignore leaves it
+  out", with **Include ignored files** to open `spelunk.index.includeIgnored`; one that `spelunk.index.exclude` leaves
+  out offers that setting; a folder reached through a symlink, which Spelunk never follows, or one with no files says
+  so. No results then points to the note.
+- **A folder in a Git repo of its own** (a submodule, or a repo cloned inside another) is searched like any other, but
+  its commits aren't in the outer repo's history, so a history search there says "plugins/stripe-adapter/ is a Git repo
+  of its own: its files are searched, but not its commits".
+- The item shows on folders only, as Find in Folder does, and only for files on this machine. It isn't in the Command
+  Palette, since it needs a folder, and has no key of its own.
+
+<a href="images/mocks/SearchInFolder.png"><img src="images/mocks/SearchInFolder.png" alt="Mock 51: right-click a folder and pick Search in Folder with Spelunk: today you type the folder yourself; now the box starts with it" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/search-in-folder.png" alt="Built panel for search-in-folder: Search in Folder with Spelunk on web-checkout's src/api, with retry typed, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/search-in-folder-notes.png" alt="Built panel for search-in-folder: dist/ isn't searched, .gitignore leaves it out, under Dark Modern" width="900">
 
 </details>
 

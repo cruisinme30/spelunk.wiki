@@ -23,6 +23,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `replace.apply` | Plans again and, if the matches are still the previewed count, applies the edits as one `WorkspaceEdit` |
 | `replace.save` | Saves the files the last replace changed |
 | `panel.close` | Hides the panel, keeps the query |
+| `settings.open` | Opens Settings at Spelunk's settings, or at the `spelunk.*` setting it names, as a folder note's fix does; any other setting opens Spelunk's |
 | `pinned.save` / `pinned.remove` | Pins, renames or unpins a query in `spelunk.ui.pinnedQueries` |
 | `pinned.watch` | Starts or stops watching a pinned query (the bell), for a query that searches history only |
 | `context.set` | Saves `spelunk.results.contextLines` from the Context buttons; the settings change runs the query again, and each code result then carries `contextBefore` and `contextAfter` |
@@ -30,10 +31,10 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | Host → webview | Drives |
 | --- | --- |
 | `parse.result` | Chips, errors, autocomplete, Aa, ab and .* toggles |
-| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), each result's CODEOWNERS owners, the commits a watch found since the query last ran (`newCommits`, tagged New), and for `at:` the commit each repo read or why it has none (`revisions`) and how each result's file differs now (`sinceRevision`) |
+| `search.batch` / `search.done` | Streaming results, counts, Load more, hidden-result notes, facets (each bucket's count and the filter that keeps it), each result's CODEOWNERS owners, the commits a watch found since the query last ran (`newCommits`, tagged New), and for `at:` the commit each repo read or why it has none (`revisions`) and how each result's file differs now (`sinceRevision`). After Search in Folder, `folderNotes` says which picked folders' files aren't searched, and why, and, in a history search, which are in a Git repo of their own |
 | `preview.result` | The right-hand preview |
 | `index.status` | Header dot and indexing banner |
-| `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings; after a settings change, all but the box, which keeps what is being typed. `seeded` marks a query from the editor, which the box types in over the last one, selected |
+| `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings; after a settings change, all but the box, which keeps what is being typed. `seeded` marks a query from the editor, which the box types in over the last one, selected; with `keepTyping` too, as Search in Folder's scope is, the cursor goes to its end instead |
 | `watch.state` | Which pins search history (and get a bell), and each watched pin's count of new commits |
 | `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
 | `remotes.state` | Which kind of Git host each repo's links go to (`github`, `gitlab`, `bitbucket`, `gitea`, `azure`, `other`, `none`, or `pick` for several remotes), sent each time the panel gets its state. Each result row puts it, with its `ref` and kind, in `data-vscode-context`, which VS Code's right-click menu reads to name its link items |
@@ -55,6 +56,7 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | `revision/text` | Request: the whole text of the file a result at a revision names, for its read-only editor |
 | `replace/plan` | Request: every edit replacing a query's matches would make, as UTF-16 ranges into whole lines |
 | `repo/remotes` | Request: a repo's Git remotes, and the one links go to (the one its branch tracks, else `origin`, else the only one) |
+| `folder/explain` | Request: for a folder of an open repo, why none of its files is indexed when the index holds none (`ignored` by `.gitignore`, `excluded` by `index.exclude`, reached through a `link`, or `empty`), and the Git repo inside the open one that holds it (`gitRepo`), whose commits history doesn't read |
 | `link/resolve` | Request: for each `ref`, what its permalink names: the remote, the commit (HEAD when the remote has it, else the newest commit of the remote's branch HEAD builds on; an `at:` result's revision; a commit result's own), the path in the repository (the old path of a file renamed since) and the lines, mapped from the file on disk by git's diff. Or why there's none: `notGit`, `noRemote`, `pickRemote` (with the remotes), `notPushed`, `lineChanged` or `notOnRemote`. An export sends every result at once |
 | `index/status`, `index/progress`, `index/rebuild` | Index state |
 | `watch/matched` | Notification from the daemon: a watched query matched commits a history update brought in |

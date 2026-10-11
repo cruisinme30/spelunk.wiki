@@ -1,4 +1,4 @@
-The 48 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 49 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -98,6 +98,7 @@ The empty box, pins, watches, opening, Replace and Help.
 | 38 | [Query watches: a bell on a pinned history query; new matching commits get a count, a notification and a New tag](Using-the-Panel#query-watches) | `query-watches` | 1.2 | ✓ screenshot |
 | 44 | [Outline: the previewed file's definitions, members under their type, closed until opened](Using-the-Panel#the-outline) | `file-outline` | 2.1 | ✓ screenshot |
 | 50 | [Search from your code: the editor's selection, or the name at the cursor, starts the search](Using-the-Panel#searching-from-your-code) | `seed-from-editor` | 2.1 | ✓ screenshot |
+| 51 | [Search in Folder: right-click a folder in the Explorer to search only inside it](Using-the-Panel#searching-a-folder) | `search-in-folder` | 2.1 | ✓ screenshot |
 | 53 | [Result menu: right-click a result to copy it, its path, its link on GitHub (or GitLab, Bitbucket, Gitea, Azure DevOps), every result, or a link to the search](Using-the-Panel#sharing-a-result) | `share-result` | 2.1 | ✓ screenshot |
 | 60 | [Jupyter notebooks: searched by their cells, each result under its cell, opened at that cell](Using-the-Panel#jupyter-notebooks) | `notebook-cells` | 2.1 | ✓ screenshot |
 | 61 | [Hover labels: rest the mouse on an icon and its name shows in a third of a second](Using-the-Panel#names-on-hover) | `hover-labels` | 2.1 | ✓ screenshot |

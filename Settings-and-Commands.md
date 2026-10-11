@@ -9,6 +9,7 @@ Run from the Command Palette.
 | **Spelunk: Open** | Open the search panel. Its key, pressed in the editor with text selected, searches that text (see [Searching from your code](Using-the-Panel#searching-from-your-code)) |
 | **Spelunk: Find Definitions** | Search where the name at the cursor is defined, exactly that name. Also on the editor's right-click menu |
 | **Spelunk: Find Uses** | Search the lines that use the name at the cursor. Also on the editor's right-click menu |
+| **Search in Folder with Spelunk** (`spelunk.searchInFolder`) | Search only inside the folders right-clicked in the Explorer. On the Explorer's right-click menu only, not in the Command Palette (see [Searching a folder](Using-the-Panel#searching-a-folder)) |
 | **Spelunk: Open Help** | The guide: operators, examples, keys |
 | **Spelunk: Next Result** / **Previous Result** | Step through results (F4 / ⇧F4); listed while there are results |
 | **Spelunk: Rebuild Index** | Pick a repo, or All repos, and build its index again from scratch |
