@@ -21,6 +21,10 @@ marked "Both" adapt: `file:` keeps commits that changed a matching path, and `si
 window. On current files, `since:` uses each file's last commit, and a file with uncommitted edits counts as
 changed now.
 
+A Jupyter notebook's changes are its cells' source: a commit that only re-ran a notebook (new outputs and run
+numbers) changed nothing a search sees, and a one-line edit counts as one line, shown in the preview under its cell
+(**Cell 2 · Python**), numbered within it.
+
 `symbol:`, `kind:`, `ref:`, `owner:`, `at:`, `is:open` and `is:changed` only work on current files, and `author:` and `message:` only
 on history, so the panel flags `author:jane symbol:Foo` and offers to remove `symbol:Foo`. For the same reason both sides of an `OR` must search the
 same thing: `author:jane OR file:x` is an error.

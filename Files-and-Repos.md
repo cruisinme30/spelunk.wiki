@@ -39,6 +39,10 @@ The repo menu (**All repos · N**) and the repo facet write it anchored to the w
 | --- | --- | --- | --- |
 | `l:` | A language or alias: `python`, `py`, `ts`, `golang` | Current files and commits | `language:python retry` |
 
+A Jupyter notebook is in its kernel's language: `language:python` keeps a Python notebook's cells (see
+[Jupyter notebooks](Using-the-Panel#jupyter-notebooks)). In a commit search it goes by file names, so it leaves
+notebooks out.
+
 ## Names only or code only
 
 `type:file` returns file names only, and `type:code` code lines only. The other values of [`type:`](Commits-and-Time#type)

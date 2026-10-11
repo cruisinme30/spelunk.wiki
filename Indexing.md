@@ -32,6 +32,20 @@ flowchart TB
 | First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
 | Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format, or under another `index.historyDepth` or `index.exclude`, is read again from scratch, once |
 
+## Jupyter notebooks
+
+A notebook (`.ipynb`) is indexed as its cells' text: each cell's source in turn, each followed by a line end, so a cell
+of n lines is n lines of the text and a line maps to its cell by counting (`daemon/internal/notebook`). The doc keeps
+the cells (number, kind, language, first line, run count, outputs), and results and previews carry the cell of each
+line. With `index.notebookOutputs`, code cells' text outputs follow every cell's source, so source lines number the
+same either way. `index.maxFileSizeKB` bounds the cells' text; the file is read up to 64 MB. A file that doesn't parse
+as nbformat 4 is indexed as text.
+
+History reads a notebook's diff through a Git textconv filter: the daemon's own executable, run as `spelunk-daemon
+notebook-text <file>`, prints the cells' source, so `git log -p` and `git show` diff notebooks by it. The filter is
+set for the daemon's Git commands only, by `-c` options: a `diff` driver for `*.ipynb` in an attributes file holding
+the user's global attributes too. A repo's own `.gitattributes` still wins.
+
 ## Matching
 
 The history engine reuses the working tree's line matcher (`trigram.LineFinder`), so a term, a regex and case

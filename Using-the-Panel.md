@@ -281,6 +281,56 @@ interface or module belongs to it until a line as far left ends it. A Go method 
 names, and a Rust method under the type its `impl` block names, when the file defines that type. A file with more than
 1,000 definitions lists the first 1,000.
 
+### Jupyter notebooks
+
+Spelunk searches a Jupyter notebook (`.ipynb`) by what its cells say, as it searches any other file: their code and
+notes, never the JSON the notebook is saved as, and never its plots and other images.
+
+<!-- screen:notebook-cells -->
+**Screen 60: Jupyter notebooks: searched by their cells, each result under its cell, opened at that cell** · Screen id `notebook-cells` · milestone 2.1
+
+`retry_policy` finds five lines in `churn_model.ipynb`, each under a small **Cell 2 · Python** heading (or **Cell 1 ·
+Markdown** for a note), numbered within its cell as Jupyter numbers them. The line that cell 4 printed when it ran isn't
+among them: what cells print isn't searched unless `index.notebookOutputs` says so. The preview shows the notebook's
+cells one after another, each under its heading and the number Jupyter shows beside a cell that ran (**[2] Cell 3 ·
+Python**), and says what a cell's outputs are, such as **Output: text · not searched**. The header says **cell 3, line
+1**, and the Outline lists each code cell's definitions by cell and line (**3:1**). **Open** (↵) opens the notebook in
+VS Code's notebook editor, scrolled to cell 3 with `retry_policy` selected in it; a note's cell is selected and left
+formatted for reading.
+
+<a href="images/mocks/NotebookCells.png"><img src="images/mocks/NotebookCells.png" alt="Mock 60: Jupyter notebooks: searched by their cells, each result under its cell, opened at that cell" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/notebook-cells.png" alt="Built panel for notebook-cells: retry_policy in churn_model.ipynb, results under their cells and cell 3 previewed, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/notebook-cells-light.png" alt="Built panel for notebook-cells: retry_policy in churn_model.ipynb, results under their cells and cell 3 previewed, under Light Modern" width="900">
+
+</details>
+
+<!-- /screen -->
+
+Everything else works on a notebook's cells as on a file's lines:
+
+- **Definitions.** `symbol:`, `kind:` and `ref:` find the functions and classes a code cell defines, in the cell's
+  language, and the Outline lists them.
+- **Languages.** A notebook is in its kernel's language, so `language:python` keeps a Python notebook, and the
+  Language facet counts it as Python. A cell VS Code switched to another language (`%%sql` or R, say) is colored as
+  that language.
+- **Size.** `index.maxFileSizeKB` counts only the cells' code and notes, not the outputs saved with them, so a
+  notebook full of plots is still searched. A notebook file over 64 MB is never read.
+- **Context lines and regexes** stay inside a cell: the lines around a match come from its cell, and a regex across
+  lines never runs from one cell into the next.
+- **Outputs.** With `index.notebookOutputs` on, the text a code cell printed or returned is searched too: a match in
+  it is a result under **Cell 4 · Output**, opens with its cell selected, and Replace never changes it. Plots and
+  other images never are.
+- **History.** A commit diffs a notebook by its cells' source, so re-running a notebook (new outputs and run numbers)
+  changes nothing a history search sees, and a one-line edit is one changed line, shown under its cell. See
+  [Commits and Time](Commits-and-Time#files-or-commits).
+- **Past revisions.** `at:` reads a notebook by its cells too, and opens it read-only in the notebook editor.
+- A file that ends `.ipynb` but isn't a notebook Spelunk can read (one with merge conflict marks, or the old nbformat
+  3) is searched as text, as before.
+
 ## Replace
 
 <!-- screen:replace-in-files -->
@@ -300,6 +350,10 @@ code matches in one undoable edit; the files stay unsaved.
 </details>
 
 <!-- /screen -->
+
+In a Jupyter notebook, Replace changes the cells' code and notes through VS Code's notebook editor, so the notebook
+stays valid whatever the new text holds (quotes and backslashes included), and ⌘Z undoes it there. What cells printed
+is never changed: running a cell writes its output.
 
 **⇄** beside **.\*** (or ⌥⌘F, or Ctrl+H) opens the Replace row. Type the replacement, and each code match shows
 struck out with its replacement after it, in the results and the preview; the row counts the matches and files.
