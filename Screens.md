@@ -1,4 +1,4 @@
-The 55 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 56 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -106,6 +106,7 @@ The empty box, pins, watches, opening, Replace and Help.
 | 59 | [History through renames: a file's commits under every name it had, renames marked, and the name each file has now](Commits-and-Time#renames-and-merged-branches) | `history-renames` | 2.1 | ✓ screenshot |
 | 60 | [Jupyter notebooks: searched by their cells, each result under its cell, opened at that cell](Using-the-Panel#jupyter-notebooks) | `notebook-cells` | 2.1 | ✓ screenshot |
 | 61 | [Hover labels: rest the mouse on an icon and its name shows in a third of a second](Using-the-Panel#names-on-hover) | `hover-labels` | 2.1 | ✓ screenshot |
+| 62 | [Ask in plain words: a question ending in ?, or the Ask button, becomes a query shown under the box, which runs](Using-the-Panel#asking-in-plain-words) | `ask-in-words` | 2.1 | ✓ screenshot |
 
 ## [[Autocomplete]]
 

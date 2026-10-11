@@ -99,6 +99,48 @@ folder, and ⌘Z brings back the box as it was, which also stays under **Recent*
 
 <!-- /screen -->
 
+## Asking in plain words
+
+Type a question the way you'd say it and end it with `?`, or press **Ask** in the toolbar, and Spelunk writes the
+query for you, shows it under the box and runs it: `which methods use RetryPolicy?` becomes
+`kind:method ref:RetryPolicy`, and the line under the box says **You asked** `which methods use RetryPolicy?` ·
+**Searched as** `kind:method ref:RetryPolicy`, with one sentence on what it finds and anything the query had to
+assume, such as "last month" read as the last 30 days. The query is in the box like any other: edit it, or press
+**Edit question** to get your words back, or **Ask again**. A question about who changed something, or when, becomes a
+history search. When the query finds nothing, a note offers **Broaden**, which asks for one looser query for the same
+question. A `?` on an empty box still opens the list of operators; a plain query without a final `?` searches as it
+always has.
+
+An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set Anthropic API Key**
+asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on. Only the question goes
+to the provider, with the repo names and the CODEOWNERS team names so a query can name them (`spelunk.ask.shareNames`
+sends the question alone); your code never leaves your machine. The provider sees the query language's guide and a
+few worked examples, and the daemon's parser checks what it writes: a query that doesn't parse goes back once for a
+repair, and if that fails too the box holds the query with its error, for you to fix. Without a key, or with Ask off,
+the line says so, with **Set API key** or **Turn on**, and **Search these words instead** runs the question as a plain
+query.
+
+<!-- screen:ask-in-words -->
+**Screen 62: Ask in plain words** · Screen id `ask-in-words` · milestone 2.1
+
+`which methods use RetryPolicy?` and ↵: the box now holds `kind:method ref:RetryPolicy`, the line under it says what
+was asked and what it was searched as, and the results are the usual ones. A question about the past
+(`what did Jane change about timeouts last month?`) becomes `type:commit author:jane since:30d timeout`, with the
+reading of "last month" said on the line. With no results, **Broaden** asks for a looser query; without a key, the
+line says what Ask needs.
+
+<a href="images/mocks/AskInWords.png"><img src="images/mocks/AskInWords.png" alt="Mock 62: a question in plain words becomes a query shown under the box, which runs" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/ask-in-words.png" alt="Built panel for ask-in-words: which methods use RetryPolicy? became kind:method ref:RetryPolicy" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/ask-in-words-broaden.png" alt="Built panel for ask-in-words: a question whose query found nothing, with Broaden" width="900">
+
+</details>
+
+<!-- /screen -->
+
 ## Go to Symbol and Go to Definition
 
 Spelunk also answers VS Code's own navigation, outside the panel, from the same index.

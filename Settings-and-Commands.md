@@ -17,6 +17,7 @@ Run from the Command Palette.
 | **Spelunk: Show Welcome** | Reopen the welcome page |
 | **Spelunk: Install 'spelunk' Command in PATH** | Put the `spelunk` command in `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\Spelunk`), kept current after updates (see [[Agents and the Terminal]]) |
 | **Spelunk: Add to Claude Code** | Ask, install the command, run Claude Code's `claude mcp add`, and offer a short note for the folder's `CLAUDE.md` |
+| **Spelunk: Set Anthropic API Key** | Ask for the key that lets Ask turn a question into a query, keep it in VS Code's secret storage, and turn Ask on (see [Asking in plain words](Using-the-Panel#asking-in-plain-words)). An empty key removes it |
 
 ### The result menu
 
@@ -135,6 +136,14 @@ and `index.location` only in this machine's user settings.
 | `spelunk.editor.workspaceSymbols` | `true` | List Spelunk's definitions in **Go to Symbol in Workspace** (⌘T), in every repo and language, by a few letters of their names ([how](Using-the-Panel#go-to-symbol-and-go-to-definition)) |
 | `spelunk.editor.definitions` | `off` | Whether **Go to Definition** and **Find References** use the index: `off`, `fallback` (only when no language server answers) or `always` (added to theirs). By name, not meaning |
 | `spelunk.editor.includeGeneratedAndVendored` | `false` | Include definitions and uses in generated and vendored files in all three, marked and listed last |
+
+### Ask in plain words
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.ask.provider` | `off` | Who turns a question ending in `?`, or one asked with the **Ask** button, into a query: `off`, or `anthropic` (Claude; needs **Spelunk: Set Anthropic API Key**). Only the question goes to the provider, never your code ([how](Using-the-Panel#asking-in-plain-words)) |
+| `spelunk.ask.model` | `claude-opus-5-5` | The provider's model that writes the query; `claude-haiku-4-5` answers faster and costs less |
+| `spelunk.ask.shareNames` | `true` | Send the repo names and the CODEOWNERS team names with the question, so a query can name them (`repo:web`, `owner:payments-core`). Off, the question goes alone |
 
 ### Moved settings
 
