@@ -28,6 +28,7 @@ flowchart TB
 | A folder is created, copied in, renamed or deleted | The editor reports only the folder: the files now in it are read into the overlay, and the indexed files of a folder that is gone are masked |
 | New commits | HEAD is polled; new commits become searchable within seconds, as a small segment that merges with the ones before it (at most 2,000 commits each), so a day of commits leaves a few segments, not one apiece |
 | A folder becomes a Git repo, or stops being one | Noticed at the next HEAD poll: history is read or turned off, and the files are rebuilt with or without `.gitignore` |
+| A second VS Code window opens the same repo | Only one writes a repo's index: the first to take its lock (`locks/` beside the indexes). The second serves the saved index, loads each newer save at the HEAD poll, re-reads the files its editor saves, and reads new commits without saving them; it takes over when the first window closes |
 | Time passes | Each update drops commits made before the `index.historyDepth` window, which moves on with the clock |
 | First build of history | Read newest first; a 200-commit segment is searchable within a second, later ones hold 2,000 |
 | Next window opens | Indexes saved under `index.location` give results at once. One saved by a version with another format, or under another `index.historyDepth` or `index.exclude`, is read again from scratch, once |

@@ -15,6 +15,8 @@ Run from the Command Palette.
 | **Spelunk: Rebuild Index** | Pick a repo, or All repos, and build its index again from scratch |
 | **Spelunk: Restart Search** | Restart the search process |
 | **Spelunk: Show Welcome** | Reopen the welcome page |
+| **Spelunk: Install 'spelunk' Command in PATH** | Put the `spelunk` command in `~/.local/bin` (Windows: `%LOCALAPPDATA%\Programs\Spelunk`), kept current after updates (see [[Agents and the Terminal]]) |
+| **Spelunk: Add to Claude Code** | Ask, install the command, run Claude Code's `claude mcp add`, and offer a short note for the folder's `CLAUDE.md` |
 
 ### The result menu
 
@@ -116,6 +118,14 @@ and `index.location` only in this machine's user settings.
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.permalinks.hosts` | `{}` | Which kind of Git host a server is, for **Copy Permalink**, which saves your answer here the first time it asks: `{ "git.acme.corp": "gitlab" }`, by the host name in the remote's URL; one of `github`, `gitlab`, `bitbucket`, `gitea` or `azure`. github.com, gitlab.com, bitbucket.org, codeberg.org and dev.azure.com need none, and a name with `github`, `gitlab`, `gitea` or `forgejo` in it is guessed |
+
+### Agents and terminal
+
+| Setting | Default | Does |
+| --- | --- | --- |
+| `spelunk.agent.shareWindow` | `true` | Let the `spelunk` command and AI agents on this computer search the folders open in this window, live. They only read. Off, they search the saved index through a background reader |
+| `spelunk.agent.offerToCopilot` | `true` | List Spelunk's read-only tools for Copilot and other agents in VS Code (VS Code 1.101 or later) |
+| `spelunk.agent.timeLimitMs` | `30000` | How long a search from the `spelunk` command or an agent may run before it returns what it found, marked as stopped early (1,000–600,000) |
 
 ### Moved settings
 

@@ -58,7 +58,8 @@ See [ADR 0001](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0001-go
 | `repo/remotes` | Request: a repo's Git remotes, and the one links go to (the one its branch tracks, else `origin`, else the only one) |
 | `folder/explain` | Request: for a folder of an open repo, why none of its files is indexed when the index holds none (`ignored` by `.gitignore`, `excluded` by `index.exclude`, reached through a `link`, or `empty`), and the Git repo inside the open one that holds it (`gitRepo`), whose commits history doesn't read |
 | `link/resolve` | Request: for each `ref`, what its permalink names: the remote, the commit (HEAD when the remote has it, else the newest commit of the remote's branch HEAD builds on; an `at:` result's revision; a commit result's own), the path in the repository (the old path of a file renamed since) and the lines, mapped from the file on disk by git's diff. Or why there's none: `notGit`, `noRemote`, `pickRemote` (with the remotes), `notPushed`, `lineChanged` or `notOnRemote`. An export sends every result at once |
-| `index/status`, `index/progress`, `index/rebuild` | Index state |
+| `index/status`, `index/progress`, `index/rebuild` | Index state. Each repo's status names its `root`, when its index was saved (`savedAt`), how many files were re-read since (`reread`), and whether this daemon writes it (`writer`) |
+| `share/hello`, `share/open` | Requests from the `spelunk` command and agents on a daemon's socket: which repos it has, and (the background reader only) to load the saved index of the root that holds a folder. A guest may also call `index/status`, `query/parse`, `search/start` (with `roots`, `timeLimitMs` and `count`) and `preview/get`, and nothing else ([[Agents and the Terminal]]) |
 | `watch/matched` | Notification from the daemon: a watched query matched commits a history update brought in |
 
 ## Changing the protocol

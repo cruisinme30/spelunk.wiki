@@ -3,7 +3,7 @@ Make your first change, from clone to a passing presubmit. The full guide, with 
 
 ## 1. Set up
 
-You need **Go 1.24+**, **Node 22+**, **Git** and golangci-lint v2.
+You need **Go 1.25+**, **Node 22+**, **Git** and golangci-lint v2.
 
 ```sh
 npm install

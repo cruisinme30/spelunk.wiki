@@ -1,4 +1,4 @@
-The 49 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 52 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -115,6 +115,14 @@ What the box suggests after each operator.
 | 20 | [Values: time windows for `since:`](Autocomplete#time-windows) | `since-values` | M2 | ✓ screenshot |
 | 21 | [Values: file types and folders for `f:`](Autocomplete#file-types-and-folders) | `path-values` | M2 | ✓ screenshot |
 | 22 | [Values: `repo:`, `lang:`, `type:`, `kind:`, `case:`, `word:`, `count:`, `order:`, `is:`, `sym:`, `msg:`](Autocomplete#every-other-operator) | `other-values` | M2 | ✓ screenshot |
+
+## [[Agents and the Terminal]]
+
+Claude Code, Copilot and the Terminal searching with Spelunk.
+
+| # | Screen | Screen id | Milestone | Built |
+| --- | --- | --- | --- | --- |
+| 56 | [Agents and the terminal: the `spelunk` command and Claude Code or Copilot search the same index, live from VS Code or from the saved index](Agents-and-the-Terminal#where-answers-come-from) | `agent-access` | 2.1 | ✓ screenshot |
 
 ## [[Settings and Commands]]
 

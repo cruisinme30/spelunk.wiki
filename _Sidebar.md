@@ -4,6 +4,7 @@
 - [[Why Spelunk]]
 - [[Getting Started]]
 - [[Recipes]]
+- [[Agents and the Terminal]]
 
 **Query reference**
 - [[All operators|Query Language]]
