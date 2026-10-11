@@ -106,7 +106,8 @@ Type a question the way you'd say it and end it with `?`, or press **Generate qu
 `kind:method ref:RetryPolicy`, and the line under the box says **You asked** `which methods use RetryPolicy?` ·
 **Searched as** `kind:method ref:RetryPolicy`, with one sentence on what it finds and anything the query had to
 assume, such as "last month" read as the last 30 days. The query is in the box like any other: edit it, or press
-**Edit question** to put your words back in the box, as if you had typed them, or **Ask again**. A question about who
+**Edit question** to put your words back in the box, as if you had typed them, or **Ask again**. The query goes under
+**Recent** at once, shown under your question, so it is still there after a reload. A question about who
 changed something, or when, becomes a history search. When the query finds nothing, a note offers **Broaden**, which
 asks for one looser query for the same question.
 
@@ -222,7 +223,11 @@ another `RetryPolicy` in another repo counts too, as does the name in a comment.
 <!-- /screen -->
 
 - **Recent queries** on the left: ↑ ↓ to pick, ↵ to run. Remove one with the **×** at the end of its row, or select it
-  and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`); lowering it forgets the oldest.
+  and press ⇧⌫. The panel remembers 20 by default (`ui.recentQueries`); lowering it forgets the oldest. A query goes
+  under Recent when you open one of its results, press Esc, or run Replace, and the query left in the box when the
+  window closes goes in when it opens again. A query [Ask](#asking-in-plain-words) wrote goes in as soon as it runs,
+  shown under your question: its row runs the query again without asking the AI, and its ☆ names the pin after the
+  question.
 - **Pinned queries** above them: the **☆** on a recent query pins it and asks for an optional name (↵ saves it, Esc
   skips it). The pencil renames a pin, and the filled **★** or ⇧⌫ unpins it. Pins live in `ui.pinnedQueries`
   ([below](#pinned-queries)).
