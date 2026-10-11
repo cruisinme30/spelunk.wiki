@@ -14,7 +14,7 @@ operator doing the work.
 | Where `RetryPolicy` is used, not defined | [`ref:`](Definitions-and-Code-Shape#ref) `ref:RetryPolicy` |
 | Every call of `backoff`, however its arguments are laid out | [`struct:`](Definitions-and-Code-Shape#struct) `struct:"backoff(:[call], tries=:[n])"` |
 | The async functions decorated with `@retry` | [Regex across lines](Words-Regex-and-Logic#regexes-across-lines) `/@retry\(.*\)\n\s*async def/` |
-| A file whose name you half remember | [Fuzzy names](Words-Regex-and-Logic#fuzzy-file-names) `usrsvc` finds `UserService.ts` |
+| A file whose name you half remember | [Fuzzy names](Words-Regex-and-Logic#fuzzy-file-names): `match:fuzzy usrsvc` finds `UserService.ts` |
 | Python files with "retry" in the name | [`type:`](Commits-and-Time#type) `type:file language:python retry` |
 | Lines that mention retry, without the files named after it | [`content:`](Words-Regex-and-Logic#content) `content:retry` |
 | Retries outside the tests | [`is:`](Files-and-Repos#is) `retry -is:test` |

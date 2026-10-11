@@ -55,6 +55,7 @@ and `index.location` only in this machine's user settings.
 | --- | --- | --- |
 | `spelunk.search.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. |
 | `spelunk.search.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
+| `spelunk.search.match` | `exact` | How a word matches file names by default: `exact`, its text only, or `fuzzy`, also file names that have its letters in order (`rtrypol` finds `retry_policy.py`). A `match:` in the query always wins; lines of code always match exactly |
 | `spelunk.search.useExcludeSettings` | `true` | Leave out the files `files.exclude` and `search.exclude` hide, as VS Code's own search does; a note under the results counts them, and its Show them adds `excludes:no`. Off, every indexed file shows |
 | `spelunk.search.seedFromSelection` | `true` | Search the editor's selection when the search key is pressed in the editor. Off, the panel reopens with the last query, as it does with nothing selected |
 | `spelunk.search.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |

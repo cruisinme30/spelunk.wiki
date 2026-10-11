@@ -6,7 +6,7 @@ terms with AND, OR and NOT. Every operator is on one screen in [[Query Language]
 | Write | Matches |
 | --- | --- |
 | `retry policy` | Files that contain **both** words, anywhere in the file or its name |
-| `usrsvc` | Also file names that have its letters in order, like `UserService.ts` (see [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)) |
+| `match:fuzzy usrsvc` | Also file names that have its letters in order, like `UserService.ts` (see [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)) |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
 | `/except TransientError:\n\s*delay/` | A regex with `\n` in it: matches across lines (see [Regexes across lines](Words-Regex-and-Logic#regexes-across-lines)) |
@@ -143,8 +143,10 @@ affected.
 
 ## Fuzzy file names
 
-A word also finds file names that have its letters in order, as VS Code's Quick Open does: `usrsvc` finds
-`UserService.ts`, `rtrypol` finds `retry_policy.py`, and `cfg` finds `config.py`. The first letter must start a word
+A word matches its exact text: `RetryPolicy` finds the files and lines that say `RetryPolicy`, never
+`retry_policy.py`. Add `match:fuzzy` and a word also finds file names that have its letters in order, as VS Code's
+Quick Open does: `match:fuzzy usrsvc` finds `UserService.ts`, `match:fuzzy rtrypol` finds `retry_policy.py`, and
+`match:fuzzy cfg` finds `config.py`. The first letter must start a word
 of the name (the name's start, after `_`, `-` or `.`, a capital after a lower-case letter, or a digit after a letter),
 so letters scattered through unrelated names don't match. A word without a `/` matches the file's name; one with a
 `/` matches the whole path, so `pay/rtry` finds `payments/retry_policy.py`. The matched letters are highlighted, and
@@ -153,18 +155,29 @@ in best-match order such a name comes after the names that contain the word, bes
 Only file names match this way: code lines still need the exact text. A `"phrase"`, a `/regex/`, a `-word` and any
 word under `word:yes` match exactly, and `case:yes` (or smart case) makes the letters match case.
 
+Without `match:fuzzy`, when a word would have found more file names this way a note under the results counts them,
+**3 file names have these letters in order**, and its **Show them** adds `match:fuzzy` to the query (or turns a
+`match:exact` into it). `spelunk.search.match` set to `fuzzy` makes every query fuzzy unless it says `match:exact`.
+
+| Short | Takes | Searches | Example |
+| --- | --- | --- | --- |
+| | `exact` (a word matches its text only, the default) or `fuzzy` (file names by their letters too) | Current files | `match:fuzzy rtrypol` |
+
 <!-- screen:fuzzy-file-names -->
-**Screen 33: Bare words find file names by their letters in order** · Screen id `fuzzy-file-names` · milestone 1.1
+**Screen 33: `match:fuzzy` finds file names by their letters in order; without it, a note offers them** · Screen id `fuzzy-file-names` · milestone 2.1
 
-`cfg` finds `http/config.py` and `http/config.yaml`, whose names have c, f and g in order from the start of a word,
-the way Quick Open finds files; each matched letter is highlighted. Code still needs the exact text, so the code
-section lists only the lines that say `cfg`. A name that contains the word itself, like `cfg.py`, would come first.
+`match:fuzzy rtrypol` finds `retry_policy.py`, `retry_policy.md` and `retry_policy_test.py`, whose names have those
+letters in order from the start of a word, the way Quick Open finds files; each matched letter is highlighted. Code
+still needs the exact text. Without `match:fuzzy`, `rtrypol` finds nothing exactly, and the note under the results
+says **3 file names have these letters in order** with **Show them**.
 
-<a href="images/mocks/FuzzyNames.png"><img src="images/mocks/FuzzyNames.png" alt="Mock 33: Bare words find file names by their letters in order" width="900"></a>
+<a href="images/mocks/FuzzyNames.png"><img src="images/mocks/FuzzyNames.png" alt="Mock 33: rtrypol finds nothing exactly and a note offers 3 file names; match:fuzzy rtrypol finds them" width="900"></a>
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names.png" alt="Built panel for fuzzy-file-names" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names.png" alt="Built panel for fuzzy-file-names: match:fuzzy rtrypol" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names-note.png" alt="Built panel for fuzzy-file-names: rtrypol, exact, with the note offering 3 file names" width="900">
 
 </details>
 

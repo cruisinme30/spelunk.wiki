@@ -8,7 +8,7 @@ its full card, with what it takes, how it combines and the screen it produces.
 | `retry policy` | Files that contain **both** words, anywhere in the file or its name |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression ([more](Words-Regex-and-Logic#regexes)) |
-| `usrsvc` | Also file names with those letters in order, like `UserService.ts` ([more](Words-Regex-and-Logic#fuzzy-file-names)) |
+| `match:fuzzy usrsvc` | Also file names with those letters in order, like `UserService.ts` ([more](Words-Regex-and-Logic#fuzzy-file-names)) |
 
 Matching ignores case and matches inside longer words, unless you add `case:yes` or `word:yes`.
 
@@ -50,11 +50,12 @@ operator, and its fix changes it to the full name: `s:Retry` becomes `symbol:Ret
 | [`message:`](Commits-and-Time#message) | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
 | [`case:`](Words-Regex-and-Logic#case) | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
 | [`word:`](Words-Regex-and-Logic#word) | `w:` | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
+| [`match:`](Words-Regex-and-Logic#fuzzy-file-names) | | `exact` (a word matches its text only, the default) or `fuzzy` (file names by their letters too, as Quick Open finds files) | `match:fuzzy rtrypol` | Files only |
 | [`count:`](Results-and-Ranking#count) | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
 | [`order:`](Results-and-Ranking#order) | | `best` (best match first, the default), `file:asc` or `file:desc` (by file path, A to Z or Z to A), or `recent:desc` or `recent:asc` (by when each file last changed, newest or oldest first) | `order:recent:desc retry` | Files only |
 | [`at:`](Commits-and-Time#at) | | A tag, branch or commit (`v1.0.0`, `main`, `3f9c2e1`, `HEAD~10`), or a time as `until:` takes it (`6m`, `2026-01-31`): the files as they were then (see [Past revisions](Commits-and-Time#at)) | `at:v1.0.0 retry_after` | Files only |
 
-`type:`, `case:`, `word:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
+`type:`, `case:`, `word:`, `match:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
 parentheses, `OR`, `-` and `NOT`.
 
 ## Files or commits

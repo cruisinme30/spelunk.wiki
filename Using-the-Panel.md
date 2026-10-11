@@ -16,9 +16,8 @@ results are there. ⌘Z in the box brings back the query it replaced, which also
 selected the key reopens your last query, as before.
 
 - **One line** is searched exactly as you selected it, as a `"phrase"`, even a single word: `RetryPolicy` finds the
-  lines that say `RetryPolicy`, and no file names, so not `retry_policy.py` (a word you type also finds file names by
-  their letters; see [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)). A selection that looks like query
-  syntax, such as `content:"retry"`, `TransientError:`, `-v` or `OR`, is searched as text, and its quotes and
+  lines that say `RetryPolicy`, and no file names, so not `retry_policy.py`, even under `match:fuzzy` (see
+  [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)). A selection that looks like query syntax, such as `content:"retry"`, `TransientError:`, `-v` or `OR`, is searched as text, and its quotes and
   backslashes are escaped.
 - **Aa and ab** stay as they were in the last query, and with **.\*** pressed the selection is a regex that matches
   it exactly: `self.retry_policy.next_delay(attempt)` becomes `/self\.retry_policy\.next_delay\(attempt\)/`.
@@ -153,8 +152,10 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
   give either more room; double-click it to reset. The width is remembered.
 - **Results stream in** as they're found. The first page holds 500 (`results.count`, or `count:`); **Load more**
   fetches the next.
-- **File names by their letters.** A word also finds file names that have its letters in order, as Quick Open does,
-  with the matched letters highlighted: `usrsvc` finds `UserService.ts`. Code lines still match exactly.
+- **Exact by default, file names by their letters on request.** A word matches its exact text. With `match:fuzzy` it
+  also finds file names that have its letters in order, as Quick Open does, with the matched letters highlighted:
+  `match:fuzzy usrsvc` finds `UserService.ts`. Without it, a note counts the names it would add, with **Show them**.
+  Code lines always match exactly.
 - **Best match first.** Files that define what you searched for, are open in the editor, or are named after it come
   first, then recently changed ones; tests, vendored and generated files come last. A badge says why, and
   `-is:generated -is:vendored` leaves the last two out altogether. `order:file` (or the `spelunk.results.order` setting) sorts by path

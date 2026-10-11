@@ -23,7 +23,7 @@ How words, regexes, case and logic match.
 | 8 | [`case:` + `/regex/` + `lang:`](Words-Regex-and-Logic#regexes) | `case-regex-language` | M1 | ✓ screenshot |
 | 28 | [`word:yes` keeps whole words](Words-Regex-and-Logic#word) | `whole-words` | 1.1 | ✓ screenshot |
 | 29 | [`case:smart` matches case when the query has a capital](Words-Regex-and-Logic#case) | `smart-case` | 1.1 | ✓ screenshot |
-| 33 | [Bare words find file names by their letters in order](Words-Regex-and-Logic#fuzzy-file-names) | `fuzzy-file-names` | 1.1 | ✓ screenshot |
+| 33 | [`match:fuzzy` finds file names by their letters in order; without it, a note offers them](Words-Regex-and-Logic#fuzzy-file-names) | `fuzzy-file-names` | 2.1 | ✓ screenshot |
 | 39 | [Multiline regex: a regex with `\n` matches across lines, one result per match](Words-Regex-and-Logic#regexes-across-lines) | `multiline-regex` | 1.2 | ✓ screenshot |
 
 ## [[Files and repos|Files and Repos]]
