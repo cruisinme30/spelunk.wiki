@@ -122,14 +122,14 @@ shape the search, **Add something to search for: case:yes only shapes the search
 
 ### `unknown_operator`
 
-**Unknown operator.** The fix offers the nearest one, or quoting the word when nothing is close. A one-letter name
-that has gone, or `path:`, says the operator it became and offers that one: **Unknown operator s: (now symbol:)**.
+**Unknown search word.** The fix offers the nearest one, or quoting the word when nothing is close. A one-letter name
+that has gone, or `path:`, says the search word it became and offers that one: **Unknown search word s: (now symbol:)**.
 
 | You type | Fix it offers |
 | --- | --- |
 | `sinse:6m timeout` | The nearest one: `since:6m` |
-| `s:Retry` | The operator it became: `symbol:Retry` |
-| `path:src/ retry` | The operator it became: `file:src/` |
+| `s:Retry` | The search word it became: `symbol:Retry` |
+| `path:src/ retry` | The search word it became: `file:src/` |
 | `wibble:x y` | Quote it: `"wibble:x"` |
 
 ### `bad_value`
