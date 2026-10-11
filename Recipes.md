@@ -19,6 +19,7 @@ operator doing the work.
 | Lines that mention retry, without the files named after it | [`content:`](Words-Regex-and-Logic#content) `content:retry` |
 | What the comments and docstrings say about retrying | [`in:`](Words-Regex-and-Logic#in) `retry in:comments` |
 | The error message users see, not the code around it | [`in:`](Words-Regex-and-Logic#in) `"budget spent" in:strings` |
+| The functions where retrying actually happens, not in comments or quoted text, outside tests and generated files | [`in:`](Words-Regex-and-Logic#in) `kind:function content:retry in:code -is:test -is:generated` |
 | Retries outside the tests | [`is:`](Files-and-Repos#is) `retry -is:test` |
 | Timeouts outside vendored code, either spelling | [Logic](Words-Regex-and-Logic#logic) `(timeout OR time_out) -file:vendor/` |
 
