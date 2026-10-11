@@ -1,4 +1,4 @@
-The 52 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 53 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -47,6 +47,7 @@ Definitions, uses and code by its shape.
 | --- | --- | --- | --- | --- |
 | 9 | [`sym:` definitions](Definitions-and-Code-Shape#symbol) | `symbol-definitions` | M4 | ✓ screenshot |
 | 35 | [`kind:` keeps one kind of definition; `ref:` finds a name's uses](Definitions-and-Code-Shape#ref) | `symbol-kinds` | 1.1 | ✓ screenshot |
+| 45 | [Uses inside definitions: `kind:` with `ref:`, `content:` or `struct:` lists each line inside the definitions it keeps, naming the one it is in](Definitions-and-Code-Shape#inside-definitions) | `uses-in-definitions` | 2.1 | ✓ screenshot |
 | 40 | [`struct:` finds code by its shape: a template's holes take any code, over lines](Definitions-and-Code-Shape#struct) | `structural-search` | 1.2 | ✓ screenshot |
 
 ## [[Commits and time|Commits and Time]]

@@ -41,9 +41,42 @@ many, with **Show every kind**.
 
 A word or regex next to `kind:` or `symbol:` matches the definition's name, as `symbol:` does: `kind:function parse`
 returns the functions whose names contain `parse`, such as `parseLine`, and `kind:function -test` leaves out the ones
-named for tests. To keep the definitions in files that mention a word instead, use `content:`:
-`kind:function content:parse` returns every function in a file that has `parse` in it. `ref:`, `struct:` and a regex
-across lines also match the file's text.
+named for tests.
+
+### Inside definitions
+
+`ref:`, `content:`, `struct:` and a regex across lines next to `kind:` or `symbol:` match inside the definitions it
+keeps, from a definition's first line to its last. `kind:function ref:RetryPolicy` lists each line that uses
+`RetryPolicy` inside a function, and each result ends in the function it is in (**in function build_client**); a
+use inside a method of a class names the method, the innermost definition the query keeps. `kind:method
+content:timeout` lists the lines inside methods that mention `timeout`, and `kind:function parse ref:RetryPolicy` the
+uses inside functions named for parsing. Left out, they leave out definitions: `kind:function -ref:RetryPolicy` lists
+the functions that never use it.
+
+A definition ends at the last line indented under it, or at the `}` or `end` that lines up with it, as Python's
+indentation and the usual brace styles both show. Selecting a result marks those lines in the preview, which says
+**In method from_config, lines 40–45** under its title. The uses outside every definition the query keeps, such as an
+import, are counted in a note: "2 matches outside a method hidden by `kind:method`", with **Show every match**, which
+removes `kind:`.
+
+<!-- screen:uses-in-definitions -->
+**Screen 45: Uses inside definitions** · Screen id `uses-in-definitions` · milestone 2.1
+
+`kind:method ref:RetryPolicy` lists the two uses of `RetryPolicy` inside methods, `from_config` and `__init__`, each
+row naming its method, and the note counts the two outside one: the import and a test's module-level line. The
+preview marks `from_config`'s lines. `kind:method content:timeout` does the same for any text.
+
+<a href="images/mocks/UsesInDefinitions.png"><img src="images/mocks/UsesInDefinitions.png" alt="Mock 45: uses inside definitions, each row naming the definition it is in" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/uses-in-definitions.png" alt="Built panel for uses-in-definitions: kind:method ref:RetryPolicy" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/uses-in-definitions-content.png" alt="Built panel for uses-in-definitions: kind:method content:timeout" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ## `ref:`
 

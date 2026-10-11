@@ -5,7 +5,7 @@ its full card, with what it takes, how it combines and the screen it produces.
 
 | Write | Matches |
 | --- | --- |
-| `retry policy` | Files that contain **both** words, anywhere in the file or its name |
+| `retry policy` | The lines of files whose text has **both** words, and the files whose name has both |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression ([more](Words-Regex-and-Logic#regexes)) |
 | `match:fuzzy usrsvc` | Also file names with those letters in order, like `UserService.ts` ([more](Words-Regex-and-Logic#fuzzy-file-names)) |
@@ -72,6 +72,7 @@ A query searches **either** current files **or** Git history, never both. `autho
 | Where `RetryPolicy` is defined | `symbol:RetryPolicy` |
 | Every interface whose name has "Retry" | `kind:interface symbol:Retry` |
 | Where `RetryPolicy` is used, not defined | `ref:RetryPolicy` |
+| Every use of `RetryPolicy` inside a function, with the function it's in | `kind:function ref:RetryPolicy` |
 | Retries outside the tests | `retry -is:test` |
 | Rename `RetryPolicy` without touching generated or copied-in code | `RetryPolicy -is:generated -is:vendored` |
 | Retries in the files the payments team owns | `retry owner:payments-core` |

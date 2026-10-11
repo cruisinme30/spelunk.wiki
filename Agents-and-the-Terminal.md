@@ -32,7 +32,7 @@ daemon/internal/trigram/savefile.go:50:function LoadGob
 | Option | Does |
 | --- | --- |
 | `-n N`, `--count N` | Show up to N results (default 50) |
-| `--json` | One JSON object per result (`type`, `repo`, `path`, `line`, `column`, `text`; `kind` and `name` for a definition; `sha`, `date`, `author` and `subject` for a commit), then one `summary` object |
+| `--json` | One JSON object per result (`type`, `repo`, `path`, `line`, `column`, `text`; `kind` and `name` for a definition; `within` (the `kind`, `name` and first `line` of the definition it is in) for a line found inside the definitions `kind:` or `symbol:` asked for; `sha`, `date`, `author` and `subject` for a commit), then one `summary` object |
 | `--vimgrep` | `path:line:column:text`, for editors' quickfix lists |
 | `--in DIR` | Search the repo that holds `DIR` instead |
 | `--timeout SECS` | Stop after `SECS` seconds and print what was found |

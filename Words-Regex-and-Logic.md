@@ -5,7 +5,7 @@ terms with AND, OR and NOT. Every operator is on one screen in [[Query Language]
 
 | Write | Matches |
 | --- | --- |
-| `retry policy` | Files that contain **both** words, anywhere in the file or its name |
+| `retry policy` | The lines of files whose text has **both** words, and the files whose name has both |
 | `match:fuzzy usrsvc` | Also file names that have its letters in order, like `UserService.ts` (see [Fuzzy file names](Words-Regex-and-Logic#fuzzy-file-names)) |
 | `"read timeout"` | The exact phrase, spaces included |
 | `/Retry(Policy\|Config)/` | A regular expression (RE2: no backreferences or lookaround) |
@@ -189,7 +189,10 @@ says **3 file names have these letters in order** with **Show them**.
 | --- | --- | --- | --- |
 | none | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | Current files and commits | `content:retry` |
 
-A word matches file names as well as the text inside files. `content:retry` matches only the text: it lists the lines
+A word matches file names as well as the text inside files, but a file's name and its text are searched apart:
+`main_test inputGrace` finds files whose text has both words, or whose name has both, not a file named `main_test`
+that mentions `inputGrace`. Say which word is the name with `file:`: `file:main_test inputGrace`. `content:retry`
+matches only the text: it lists the lines
 that mention `retry` but not `retry.ts` as a file name, and in a commit search it matches the changed lines but not
 the message. It is a word in every other way: it takes a `"phrase"` or a `/regex/`, counts for smart case, gets its
 own highlight color, and `word:yes` applies to it. Its value is searched as written, so `content:"type:file"` finds
