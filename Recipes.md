@@ -10,6 +10,7 @@ operator doing the work.
 | --- | --- |
 | Where is `RetryPolicy` defined? | [`symbol:`](Definitions-and-Code-Shape#symbol) `symbol:RetryPolicy` |
 | Every interface whose name has "Retry" | [`kind:`](Definitions-and-Code-Shape#kind) `kind:interface symbol:Retry` |
+| Every Go function whose name has "parse" | [`kind:`](Definitions-and-Code-Shape#kind) `kind:function parse lang:go` |
 | Where `RetryPolicy` is used, not defined | [`ref:`](Definitions-and-Code-Shape#ref) `ref:RetryPolicy` |
 | Every call of `backoff`, however its arguments are laid out | [`struct:`](Definitions-and-Code-Shape#struct) `struct:"backoff(:[call], tries=:[n])"` |
 | The async functions decorated with `@retry` | [Regex across lines](Words-Regex-and-Logic#regexes-across-lines) `/@retry\(.*\)\n\s*async def/` |

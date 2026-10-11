@@ -37,6 +37,12 @@ Rust and C) and `other` (Ruby modules). `kind:` returns definitions on its own t
 the classes under `models/`, and `-kind:method` leaves methods out. When `kind:` hides definitions the panel says how
 many, with **Show every kind**.
 
+A word or regex next to `kind:` or `symbol:` matches the definition's name, as `symbol:` does: `kind:function parse`
+returns the functions whose names contain `parse`, such as `parseLine`, and `kind:function -test` leaves out the ones
+named for tests. To keep the definitions in files that mention a word instead, use `content:`:
+`kind:function content:parse` returns every function in a file that has `parse` in it. `ref:`, `struct:` and a regex
+across lines also match the file's text.
+
 ## `ref:`
 
 | Short | Takes | Searches | Example |
