@@ -175,9 +175,9 @@ says **3 file names have these letters in order** with **Show them**.
 
 <details><summary>The built panel</summary>
 
-<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names.png" alt="Built panel for fuzzy-file-names: match:fuzzy rtrypol" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names.png" alt="Built panel for fuzzy-file-names: match:fuzzy cfg finds config.py and config.yaml by their letters" width="900">
 
-<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names-note.png" alt="Built panel for fuzzy-file-names: rtrypol, exact, with the note offering 3 file names" width="900">
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/fuzzy-file-names-note.png" alt="Built panel for fuzzy-file-names: cfg, exact, with the note offering 2 file names" width="900">
 
 </details>
 
