@@ -116,17 +116,18 @@ nothing is searched. Add what was missing and ask again, or press **Search these
 always has, and so does one that uses search words (`type:file other?`), `?` and all: only **Generate query** sends
 such a box to the AI.
 
-An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set or Change Anthropic API Key**
-asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on; run it again, or use the link on the
-provider setting, to replace or remove the saved key. In Settings, the Ask settings come in the order you set them up:
-provider, model, effort. **Spelunk: Choose Ask
-Model** lists the models that key can use and sets `spelunk.ask.model` and `spelunk.ask.effort` (how long the model
-thinks) from your pick. Only the question goes to the provider, with the repo names and the CODEOWNERS team names so
-a query can name them (`spelunk.ask.shareNames` sends the question alone); your code never leaves your machine. The provider sees the query language's guide and a
-few worked examples, and the daemon's parser checks what it writes: a query that doesn't parse goes back once for a
-repair, and if that fails too the box holds the query with its error, for you to fix. Without a key, or with Ask off,
-the line says so, with **Set API key** or **Turn on**, and **Search these words instead** runs the question as a plain
-query.
+An AI provider writes the query: `spelunk.ask.provider`, off until you pick one. **Spelunk: Set or Change Anthropic API
+Key** asks for the key, keeps it in VS Code's secret storage (never a settings file) and turns Ask on; run it again, or
+use the link on the provider setting, to replace or remove the saved key. In Settings, the Ask settings come in the
+order you set them up: provider, model, effort. **Spelunk: Choose Ask Model** lists the models that key can use and sets
+`spelunk.ask.model` and `spelunk.ask.effort` (how long the model thinks) from your pick. Only the question goes to the
+provider, with the repo names and the CODEOWNERS team names so a query can name them (`spelunk.ask.shareNames` sends the
+question alone); your code never leaves your machine. The provider gets a full guide to the search language: how a
+search works, every search word and when to use it, a step-by-step way to choose, what never to do (guess, invent names,
+search filler words) and fifty worked examples, each checked to be a valid search; and the daemon's parser checks what
+it writes: a query that doesn't parse goes back once for a repair, and if that fails too the box holds the query with
+its error, for you to fix. Without a key, or with Ask off, the line says so, with **Set API key** or **Turn on**, and
+**Search these words instead** runs the question as a plain query.
 
 <!-- screen:ask-in-words -->
 **Screen 62: Ask in plain words** · Screen id `ask-in-words` · milestone 2.1
