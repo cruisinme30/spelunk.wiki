@@ -18,7 +18,8 @@ Run from the Command Palette.
 Search for "Spelunk" in Settings. They're grouped the way the Settings page lists them, and each key starts with its
 group's name. One value serves the whole window, so they're set in user or workspace settings (a folder's
 `.vscode/settings.json` when you open just that folder), never per folder of a multi-root workspace. Some only in
-user settings: the shortcut, the typing delay, the three opening choices, `ui.showParsedQuery` and `ui.recentQueries`;
+user settings: the shortcut, the typing delay, the three opening choices, `ui.showParsedQuery`, `ui.recentQueries`,
+`ui.syntaxHighlighting` and `ui.renderWhitespace`;
 and `index.location` only in this machine's user settings.
 
 ### Shortcut
@@ -74,6 +75,8 @@ and `index.location` only in this machine's user settings.
 | `spelunk.ui.showParsedQuery` | `true` | Show the chips under the box |
 | `spelunk.ui.recentQueries` | `20` | How many recent queries to remember, 0 to 100. Lowering it forgets the oldest; 0 keeps none |
 | `spelunk.ui.previewContextLines` | `7` | Lines the file preview shows above and below the selected match, 0 to 100 |
+| `spelunk.ui.syntaxHighlighting` | `true` | Color code in results and the preview with the color theme's syntax colors, by the grammars VS Code colors the editor with. See [Syntax colors](Results-and-Ranking#syntax-colors-and-whitespace) |
+| `spelunk.ui.renderWhitespace` | `editor` | Which whitespace the preview marks: `editor` follows `editor.renderWhitespace`; or `none`, `boundary`, `selection` (the matched line), `trailing` or `all` |
 | `spelunk.ui.pinnedQueries` | `[]` | Starred queries, each `{ "query": …, "name": … }` with an optional name, and `"watch": true` on a watched one (the bell). A query listed twice is one pin, in its first place, watched if either entry is. Set it in a workspace to share pins; pinning then saves there |
 
 ### Watches

@@ -7,6 +7,7 @@ contributor might question; never edit an accepted one, supersede it.
 | [0002](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0002-json-schema-as-protocol-source.md) | One JSON Schema generates all cross-process types | Hand-written types; Go as the source | Accepted |
 | [0003](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0003-in-house-trigram-index.md) | In-house trigram index for the working tree | Zoekt; ripgrep per query | Accepted, revisit when modules can be fetched |
 | [0004](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0004-in-house-history-index.md) | History index reuses the trigram package | SQLite FTS5; `git log` per query | Accepted |
+| [0005](https://github.com/cruisinme30/spelunk/blob/main/docs/adr/0005-vscode-grammar-engine-for-syntax-colors.md) | Code is colored by VS Code's grammar engine, in the extension host | A small lexer per language; the engine in the webview | Accepted |
 
 > The [implementation plan](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/implementation-plan.md) still describes Zoekt and SQLite; ADRs 0003 and 0004
 > replaced those parts.

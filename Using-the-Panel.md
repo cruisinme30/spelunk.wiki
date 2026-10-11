@@ -114,6 +114,8 @@ watched. `spelunk.watch.notify` turns the notification off and keeps the count; 
 - **Context lines.** **Context 0 · ±1 · ±2 · ±3** in the Code heading shows up to three dimmed lines above and
   below each code match (`results.contextLines`, 0 by default). Matches close together share one run of lines, so
   none shows twice, and **⋯** marks the lines skipped between runs. ↑ ↓ still step from match to match. See [Context lines](Results-and-Ranking#context-lines).
+- **Syntax colors.** Code is colored as your editor colors it, with your theme, and the preview marks whitespace as
+  `editor.renderWhitespace` says. See [Syntax colors](Results-and-Ranking#syntax-colors-and-whitespace).
 - Files with uncommitted edits carry an **Uncommitted changes** badge, and `is:changed` keeps only them; a result
   whose file is gone shows **No longer exists**.
 - **Owners.** In a repo with a CODEOWNERS file, each result's badge names its file's owner (`payments-core +1`), the

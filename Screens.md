@@ -1,4 +1,4 @@
-The 42 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 43 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -64,7 +64,7 @@ Commits, time windows and past revisions.
 
 ## [[Results and ranking|Results and Ranking]]
 
-Order, counts, facets and context lines.
+Order, counts, facets, context lines and syntax colors.
 
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ Order, counts, facets and context lines.
 | 25 | [`order:path` keeps path order](Results-and-Ranking#order) | `path-order` | 1.1 | ✓ screenshot |
 | 30 | [Facets — counts by repo, language and folder (author and month for commits) narrow the results](Results-and-Ranking#facets) | `result-facets` | 1.1 | ✓ screenshot |
 | 36 | [Context lines: a few lines around each code match, merged when they touch](Results-and-Ranking#context-lines) | `context-lines` | 1.2 | ✓ screenshot |
+| 43 | [Syntax colors and whitespace: code in the theme's colors, by VS Code's grammars](Results-and-Ranking#syntax-colors-and-whitespace) | `syntax-colors` | 2.1 | ✓ screenshot |
 
 ## [[Error index|Error Index]]
 

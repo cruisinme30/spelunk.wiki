@@ -36,6 +36,7 @@ Envelope: `{ v: 1, type, seq?, payload }` over `postMessage`.
 | `state.restore` | Reopening where you left off: the box, recent and pinned queries, and settings; after a settings change, all but the box, which keeps what is being typed |
 | `watch.state` | Which pins search history (and get a bell), and each watched pin's count of new commits |
 | `replace.plan` / `replace.done` | The Replace row: the preview, then what Replace all changed and skipped |
+| `syntax.lines` | Syntax colors: the theme's colors, and each line's tokens by its file and text, sent after the batch or preview that shows the line; `reset` drops the colors sent before (a theme change, or colors turned off) |
 
 ## Extension host ↔ daemon
 

@@ -108,6 +108,39 @@ matching lines. The buttons save `spelunk.results.contextLines`.
 
 <!-- /screen -->
 
+## Syntax colors and whitespace
+
+<!-- screen:syntax-colors -->
+**Screen 43: Syntax colors and whitespace: code in the theme's colors, by VS Code's grammars** · Screen id `syntax-colors` · milestone 2.1
+
+Code reads as it does in the editor. Results, their context lines and the preview take the active color theme's
+syntax colors, worked out by the same grammars VS Code colors the editor with, so a keyword, a string or a comment is
+the color it is in your editor, and a match keeps its highlight on top. Switching the theme, or customizing it with
+`editor.tokenColorCustomizations`, colors the panel again. A file no installed grammar knows stays plain, and so does
+a line the Replace row shows replaced. Code shows first and its colors follow a moment later, so they never slow
+results down.
+
+The preview marks whitespace as `editor.renderWhitespace` says: a faint dot for each space and an arrow for each tab,
+drawn over the character, so the code keeps its width and copies as written. By default (`selection`) that's the
+matched line, as the editor marks a selection; `boundary` marks indentation, trailing whitespace and runs of spaces,
+`trailing` only trailing whitespace, and `all` every space. Code also follows `editor.tabSize`, `editor.fontSize` and
+`editor.fontLigatures`.
+
+`spelunk.ui.syntaxHighlighting` turns the colors off, and `spelunk.ui.renderWhitespace` picks whitespace marks for the
+panel alone (`editor`, the default, follows the editor).
+
+<a href="images/mocks/SyntaxColors.png"><img src="images/mocks/SyntaxColors.png" alt="Mock 43: Syntax colors and whitespace: code in the theme's colors, by VS Code's grammars" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/syntax-colors.png" alt="Built panel for syntax-colors: retry_policy under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/syntax-colors-light.png" alt="Built panel for syntax-colors: retry_policy under Light Modern" width="900">
+
+</details>
+
+<!-- /screen -->
+
 ---
 
 **Next:** [[Error index|Error Index]]: what each error and warning means, and the fix it offers.
