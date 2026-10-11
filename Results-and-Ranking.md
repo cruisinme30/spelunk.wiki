@@ -1,5 +1,5 @@
-What comes back and in what order: best match first, path order, how many results, the facet row that narrows
-them, and the lines shown around each match.
+What comes back and in what order: best match first, path order, recently changed first, how many results, the
+facet row that narrows them, and the lines shown around each match.
 
 ## Best match first
 
@@ -29,18 +29,53 @@ path reads dimmer.
 
 | Short | Takes | Searches | Example |
 | --- | --- | --- | --- |
-| none | `best` (best match first, the default) or `path` (by repo, path and line) | Current files only | `order:path retry` |
+| none | `best` (best match first, the default), `file:asc` or `file:desc` (by repo, file path and line, A to Z or Z to A), or `recent:desc` or `recent:asc` (by when each file last changed, newest or oldest first) | Current files only | `order:recent:desc retry` |
+
+The order name in each results heading (**Best match first**) is a menu of the three orders, with an arrow beside it
+for the direction, so you don't have to type one. A pick saves `spelunk.results.order`, the order a query without
+`order:` uses; when the query has an `order:`, the menu and arrow rewrite it there instead. Plain `order:file` runs A
+to Z and plain `order:recent` newest first. Path order is `file`, as `file:` names paths: `order:path`, its old name,
+is an error whose fix is `order:file:asc`. Lines inside a file always stay top to bottom, and commits are always
+newest first, so the Commits heading has no menu.
 
 <!-- screen:path-order -->
-**Screen 25: `order:path` keeps path order** · Screen id `path-order` · milestone 1.1
+**Screen 25: `order:file` keeps path order** · Screen id `path-order` · milestone 1.1
 
-`order:path`, or the `spelunk.results.order` setting, sorts by repo, then path, then line, as before ranking.
+`order:file`, or the `spelunk.results.order` setting, sorts by repo, then path, then line, as before ranking.
 
-<a href="images/mocks/PathOrder.png"><img src="images/mocks/PathOrder.png" alt="Mock 25: order:path keeps path order" width="900"></a>
+<a href="images/mocks/PathOrder.png"><img src="images/mocks/PathOrder.png" alt="Mock 25: order:file keeps path order" width="900"></a>
 
 <details><summary>The built panel</summary>
 
 <img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/path-order.png" alt="Built panel for path-order" width="900">
+
+</details>
+
+<!-- /screen -->
+
+<!-- screen:recent-order -->
+**Screen 54: Recently changed first: the order name above the results is a menu, with an arrow for the direction; each code result says when its file changed** · Screen id `recent-order` · milestone 2.1
+
+Pick **Recently changed** from the menu in a results heading and the files changed most recently come first: one
+saved 10 minutes ago with uncommitted edits, then one committed 2 hours ago, then one outside Git saved yesterday.
+A file's time is its save time when it has uncommitted edits or is outside Git, otherwise its newest commit, and each
+code result says it ("Uncommitted · 10 minutes ago", "2 hours ago", with the author in the tooltip). The arrow flips
+to oldest first (`↑ oldest`); a file with no commit in the history window Spelunk reads goes last either way, with no
+time. Files changed in the same commit fall back to best match, and tests aren't moved down. Path order gets the
+arrow too (`↑ a to z`, `↓ z to a`); best match runs one way, so its arrow is greyed out. At a past revision (`at:`)
+the files have no last change: Recently changed is greyed out there, a setting of it falls back to best match, and a
+typed `order:recent` is an error with **Remove**. Spelunk already knows each file's last commit, so the order costs no
+extra Git work.
+
+<a href="images/mocks/RecentOrder.png"><img src="images/mocks/RecentOrder.png" alt="Mock 54: Recently changed first: the order name above the results is a menu, with an arrow for the direction" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/recent-order.png" alt="Built panel for recent-order: retry, recently changed newest first" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/recent-order-menu.png" alt="Built panel for recent-order: the order menu open" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/recent-order-light.png" alt="Built panel for recent-order under Light Modern" width="900">
 
 </details>
 

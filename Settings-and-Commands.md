@@ -65,7 +65,7 @@ and `index.location` only in this machine's user settings.
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.results.count` | `500` | Results per page without `count:` |
-| `spelunk.results.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first) or `path` |
+| `spelunk.results.order` | `best` | How results from current files are sorted without `order:`: `best` (best match first), `file` or `file:desc` (path order, A to Z or Z to A; a value saved as `path` still works), or `recent` or `recent:asc` (recently changed, newest or oldest first). The order menu and arrow in each results heading set it, where its value comes from (workspace or user) |
 | `spelunk.results.contextLines` | `0` | Lines shown above and below each code match, 0 to 3. The **Context** buttons in the Code heading set it, where its value comes from (workspace or user) |
 
 ### Opening results

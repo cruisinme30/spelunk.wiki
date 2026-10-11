@@ -70,10 +70,11 @@ Order, counts, facets, context lines and syntax colors.
 | # | Screen | Screen id | Milestone | Built |
 | --- | --- | --- | --- | --- |
 | 24 | [Best match first: definitions and names first, tests last](Results-and-Ranking#best-match-first) | `ranked-results` | 1.1 | ✓ screenshot |
-| 25 | [`order:path` keeps path order](Results-and-Ranking#order) | `path-order` | 1.1 | ✓ screenshot |
+| 25 | [`order:file` keeps path order](Results-and-Ranking#order) | `path-order` | 1.1 | ✓ screenshot |
 | 30 | [Facets — counts by repo, language and folder (author and month for commits) narrow the results](Results-and-Ranking#facets) | `result-facets` | 1.1 | ✓ screenshot |
 | 36 | [Context lines: a few lines around each code match, merged when they touch](Results-and-Ranking#context-lines) | `context-lines` | 1.2 | ✓ screenshot |
 | 43 | [Syntax colors and whitespace: code in the theme's colors, by VS Code's grammars](Results-and-Ranking#syntax-colors-and-whitespace) | `syntax-colors` | 2.1 | ✓ screenshot |
+| 54 | [Recently changed first: the order name above the results is a menu, with an arrow for the direction; each code result says when its file changed](Results-and-Ranking#order) | `recent-order` | 2.1 | ✓ screenshot |
 
 ## [[Error index|Error Index]]
 

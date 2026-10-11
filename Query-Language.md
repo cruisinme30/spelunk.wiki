@@ -47,11 +47,11 @@ operator, and its fix changes it to the full name: `s:Retry` becomes `symbol:Ret
 | [`owner:`](Files-and-Repos#owner) | | An owner in the repo's CODEOWNERS file: a team (`@acme/payments-core`, or `payments-core` alone), a person (`@jane` or `jane`) or an email, matched whole and ignoring case; or `none`, for files no line gives an owner | `owner:payments-core retry` | Files only |
 | [`excludes:`](Files-and-Repos#excludes) | | `yes` (leave out the files VS Code's `files.exclude` and `search.exclude` hide, the default) or `no` (show them too, marked excluded and last) | `excludes:no retry` | Both |
 | [`author:`](Commits-and-Time#author) | `a:` | Part of a name or email (`jane`, `@acme.dev`), or an exact name in quotes (`"Jane Doe"`, not compared with emails), after `.mailmap` | `author:jane timeout` | Commits only |
-| [`message:`](Commits-and-Time#message) | `msg:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
-| [`case:`](Words-Regex-and-Logic#case) | | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
-| [`word:`](Words-Regex-and-Logic#word) | | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
-| [`count:`](Results-and-Ranking#count) | | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
-| [`order:`](Results-and-Ranking#order) | | `best` (best match first, the default) or `path` (by repo, path and line) | `order:path retry` | Files only |
+| [`message:`](Commits-and-Time#message) | `m:` | Words, a `"phrase"` or a `/regex/` on the commit message | `message:"fix flaky"` | Commits only |
+| [`case:`](Words-Regex-and-Logic#case) | `c:` | `yes`, `no`, or `smart` (match case only when the query has a capital letter) | `case:yes RetryPolicy` | Both |
+| [`word:`](Words-Regex-and-Logic#word) | `w:` | `yes` (whole words only) or `no` (parts of words too) | `word:yes retry` | Both |
+| [`count:`](Results-and-Ranking#count) | `n:` | A positive number (capped at 50,000), or `all` | `count:all retry` | Both |
+| [`order:`](Results-and-Ranking#order) | | `best` (best match first, the default), `file:asc` or `file:desc` (by file path, A to Z or Z to A), or `recent:desc` or `recent:asc` (by when each file last changed, newest or oldest first) | `order:recent:desc retry` | Files only |
 | [`at:`](Commits-and-Time#at) | | A tag, branch or commit (`v1.0.0`, `main`, `3f9c2e1`, `HEAD~10`), or a time as `until:` takes it (`6m`, `2026-01-31`): the files as they were then (see [Past revisions](Commits-and-Time#at)) | `at:v1.0.0 retry_after` | Files only |
 
 `type:`, `case:`, `word:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
