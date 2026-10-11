@@ -12,7 +12,9 @@ Lives in [`webview/src`](https://github.com/cruisinme30/spelunk/blob/main/webvie
 | [`operators.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/operators.ts) | The one operator reference, read by the cheat sheet, suggestions and help page |
 | [`emptyBox.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/emptyBox.ts) | What the empty box's recent and pinned queries do: run, pin, name, remove, and ↑↓ through them |
 | [`replace.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/replace.ts) | The Replace row: asks for a replace's preview, shows it on the rows, and asks the host to apply it |
+| [`hoverLabel.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/hoverLabel.ts) | The label that shows a control's `title` when the mouse rests on it, since VS Code's webviews show no tooltips of their own |
 | [`queryEdit.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/queryEdit.ts) | Pure text edits behind fix-its, the Aa / ab / .* toggles and the repo menu |
+| [`boxText.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/boxText.ts) | Puts a restored query in the box, or types one from the editor over the last, keeping ⌘Z |
 | [`pinnedQueries.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/pinnedQueries.ts) | What starring, naming, watching, unpinning and removing an empty-box query change, and the message for the host |
 | [`helpPage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpPage.ts), [`helpContent.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/helpContent.ts) | The help page; its examples are data, and a test runs each one against the real daemon |
 | [`welcomePage.ts`](https://github.com/cruisinme30/spelunk/blob/main/webview/src/welcomePage.ts) | First run: shortcut choice, what to index, per-repo progress |

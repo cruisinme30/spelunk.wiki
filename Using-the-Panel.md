@@ -3,7 +3,52 @@ How to drive the search panel: opening it, the empty box, what you see as you ty
 ## Opening it
 
 Press the key you picked on the welcome page: ⌘P (Ctrl+P) by default, or ⇧⌘F (Ctrl+Shift+F). The command
-**Spelunk: Open** works too. The panel reopens with your last query and results.
+**Spelunk: Open** works too. The panel reopens with your last query and results, unless you press the key with text
+selected in the editor: then it searches that text ([below](#searching-from-your-code)).
+
+### Searching from your code
+
+<!-- screen:seed-from-editor -->
+**Screen 50: Search from your code: the editor's selection, or the name at the cursor, starts the search** · Screen id `seed-from-editor` · milestone 2.1
+
+Select text in the editor and press the search key: the box holds that text, selected so typing replaces it, and the
+results are there. ⌘Z in the box brings back the query it replaced, which also stays under **Recent**. With nothing
+selected the key reopens your last query, as before.
+
+- **One line** is searched as you selected it: a word as a word, anything else as a `"phrase"`. So a selection that
+  looks like query syntax, such as `content:"retry"`, `TransientError:`, `-v` or `OR`, is searched as text, and its
+  quotes and backslashes are escaped.
+- **Aa and ab** stay as they were in the last query, and with **.\*** pressed the selection is a regex that matches
+  it exactly: `self.retry_policy.next_delay(attempt)` becomes `/self\.retry_policy\.next_delay\(attempt\)/`.
+- **Several lines** are one regex across them, with indentation and blank lines ignored, as in
+  [Regexes across lines](Words-Regex-and-Logic#regexes-across-lines).
+- **More than 10 lines, or 1,000 characters,** isn't searched: the last query stays, and the status bar says why.
+- **Only the editor counts.** With the focus in the Explorer, the terminal or the panel, or on **Spelunk: Open** in the
+  Command Palette, the key reopens the last query even if text is selected in a file.
+- `spelunk.search.seedFromSelection` turns this off. A key you bind yourself to `spelunk.open` searches the selection
+  when it passes `{ "fromEditor": true }` as its `args`.
+
+Right-click a name in the editor for two more:
+
+| Item | Searches |
+| --- | --- |
+| **Spelunk: Find Definitions** | Where the name is defined, exactly that name: `sym:/^RetryPolicy$/` finds `class RetryPolicy`, not `RetryPolicyConfig`. See [`symbol:`](Definitions-and-Code-Shape#symbol) |
+| **Spelunk: Find Uses** | The lines that use it as a whole word, without the ones that define it: `ref:RetryPolicy`. See [`ref:`](Definitions-and-Code-Shape#ref) |
+
+They take the name under the cursor, or a one-line selection, and are in the Command Palette too. On a blank line
+nothing opens, and the status bar says to put the cursor on a name. They have no key of their own.
+
+<a href="images/mocks/SeedFromEditor.png"><img src="images/mocks/SeedFromEditor.png" alt="Mock 50: select RetryPolicy and press ⌘P: today the last query comes back; now RetryPolicy is searched" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/seed-from-editor.png" alt="Built panel for seed-from-editor: RetryPolicy selected in client.py, then searched, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/seed-from-editor-definitions.png" alt="Built panel for seed-from-editor: Find Definitions on RetryPolicy, under Dark Modern" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ## The empty box
 
@@ -271,6 +316,30 @@ struck out with its replacement after it, in the results and the preview; the ro
 
 Esc closes the row, and the results show the search again. Closing it while Replace all runs doesn't stop the
 replace; opened again, the row waits for it to finish, then previews afresh.
+
+## Names on hover
+
+<!-- screen:hover-labels -->
+**Screen 61: Hover labels: rest the mouse on an icon and its name shows in a third of a second** · Screen id `hover-labels` · milestone 2.1
+
+Rest the mouse on any icon or button in the panel and, after a third of a second, a small label says what it does:
+**Replace in current files (⌥⌘F)** on ⇄, **Match case** on Aa, **Search settings** on the gear, **1 line above and
+below each match** on ±1, **Pin**, **Remove from recent**, **Rename** and the bell's watch on the empty box's
+queries, what a click on a facet keeps or leaves out, and so on. Move straight on to the next icon and its label
+shows at once. A click, a key or a scroll puts the label away. It uses your theme's hover colors, and near the panel's
+edge it moves inward so it's never cut off.
+
+<a href="images/mocks/HoverLabels.png"><img src="images/mocks/HoverLabels.png" alt="Mock 61: Hover labels, the mouse resting on each icon, Before and After" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/hover-labels.png" alt="Built panel for hover-labels: the mouse resting on ⇄ shows Replace in current files, under Dark Modern" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/hover-labels-light.png" alt="Built panel for hover-labels: the mouse resting on ⇄ shows Replace in current files, under Light Modern" width="900">
+
+</details>
+
+<!-- /screen -->
 
 ## Keys
 

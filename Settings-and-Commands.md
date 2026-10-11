@@ -6,7 +6,9 @@ Run from the Command Palette.
 
 | Command | Does |
 | --- | --- |
-| **Spelunk: Open** | Open the search panel |
+| **Spelunk: Open** | Open the search panel. Its key, pressed in the editor with text selected, searches that text (see [Searching from your code](Using-the-Panel#searching-from-your-code)) |
+| **Spelunk: Find Definitions** | Search where the name at the cursor is defined, exactly that name. Also on the editor's right-click menu |
+| **Spelunk: Find Uses** | Search the lines that use the name at the cursor. Also on the editor's right-click menu |
 | **Spelunk: Open Help** | The guide: operators, examples, keys |
 | **Spelunk: Next Result** / **Previous Result** | Step through results (F4 / ⇧F4); listed while there are results |
 | **Spelunk: Rebuild Index** | Pick a repo, or All repos, and build its index again from scratch |
@@ -53,6 +55,7 @@ and `index.location` only in this machine's user settings.
 | --- | --- | --- |
 | `spelunk.search.caseSensitive` | `off` | How capital letters match by default: `off` (ignore case), `on` (match case) or `smart` (match case only when the query has a capital letter). A `case:` in the query always wins. |
 | `spelunk.search.wholeWord` | `false` | Match whole words by default, so `retry` doesn't match `retryCount`. A `word:` in the query always wins |
+| `spelunk.search.seedFromSelection` | `true` | Search the editor's selection when the search key is pressed in the editor. Off, the panel reopens with the last query, as it does with nothing selected |
 | `spelunk.search.typingDelayMs` | `120` | Milliseconds to wait after a keystroke before searching |
 | `spelunk.search.timeLimitMs` | `2000` | Milliseconds one search may run, 100 to 60000, before it shows what it found so far, marked truncated. Raise it for very large workspaces |
 

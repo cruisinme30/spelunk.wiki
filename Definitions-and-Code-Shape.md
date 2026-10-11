@@ -8,7 +8,9 @@ is used, and code that has a given shape however it is laid out. These search cu
 | `s:` | Part of a definition's name, or a `/regex/`; returns definitions only | Current files only | `symbol:RetryPolicy` |
 
 `symbol:` returns definitions only: the function, method, class, interface or type whose name contains the value.
-With no match, the panel offers to search the name as text.
+With no match, the panel offers to search the name as text. **Spelunk: Find Definitions**, on the editor's right-click menu, searches
+the name at the cursor exactly, as `sym:/^RetryPolicy$/` (see
+[Searching from your code](Using-the-Panel#searching-from-your-code)).
 
 <!-- screen:symbol-definitions -->
 **Screen 9: `sym:` definitions** · Screen id `symbol-definitions` · milestone M4
@@ -52,7 +54,8 @@ across lines also match the file's text.
 `ref:RetryPolicy` finds the lines that use a name: it matches `RetryPolicy` as a whole word, whatever `word:` says,
 and leaves out the lines that define it, so `class RetryPolicy:` is not a result but `RetryPolicy(max_attempts=3)` is.
 It matches by name, not by meaning, unlike VS Code's Find All References: a different `RetryPolicy` in another repo
-counts too, and so does the name in a comment or a string.
+counts too, and so does the name in a comment or a string. **Spelunk: Find Uses**, on the editor's right-click menu, searches `ref:` for
+the name at the cursor.
 
 <!-- screen:symbol-kinds -->
 **Screen 35: `kind:` keeps one kind of definition; `ref:` finds a name's uses** · Screen id `symbol-kinds` · milestone 1.1
