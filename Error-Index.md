@@ -149,11 +149,12 @@ that has gone, or `path:`, says the search word it became and offers that one: *
 
 ### `global_misplaced`
 
-**This operator applies to the whole query**, so it can't be inside `( )`, after `-` or `NOT`, or in an OR branch. That holds for `type:`, `case:`, `word:`, `count:`, `order:` and `at:`.
+**This operator applies to the whole query**, so it can't be inside `( )`, after `-` or `NOT`, or in an OR branch. That holds for `type:`, `case:`, `word:`, `match:`, `count:`, `order:` and `at:`, and for `in:`, which may take a minus at the top level (`-in:comments`) and keeps it when it moves.
 
 | You type | Fix it offers |
 | --- | --- |
 | `(case:yes a) OR b` | Move it out: `case:yes ((a) OR b)` |
+| `retry (timeout -in:code)` | Move it out, minus and all: `-in:code retry (timeout)` |
 
 ### `duplicate_global`
 

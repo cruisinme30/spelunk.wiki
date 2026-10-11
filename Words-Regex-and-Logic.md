@@ -198,6 +198,56 @@ the message. It is a word in every other way: it takes a `"phrase"` or a `/regex
 own highlight color, and `word:yes` applies to it. Its value is searched as written, so `content:"type:file"` finds
 that text instead of reading it as an operator.
 
+## `in:`
+
+| Short | Takes | Searches | Example |
+| --- | --- | --- | --- |
+| none | `comments` (inside comments, Python docstrings too), `strings` (inside quoted text) or `code` (outside both); `-in:` leaves that place out | Current files | `in:comments retry` |
+
+`in:` says where a match has to be. `retry in:comments` finds the notes people left about retrying and skips the code;
+`"budget spent" in:strings` lands on the error message itself; `retry in:code` skips every comment and docstring that
+only talks about retrying; `retry -in:comments` keeps code and quoted text. Each file is read by its language's rules,
+the same ones `struct:` uses, and each match counts on its own: on `retryCount++; // retry again`, `in:comments`
+marks only the second `retry`, and Replace changes only that one. The facets count only what is kept, and a note says
+how many matches `in:` hid ("20 matches hidden by `in:comments` · Show them").
+
+- **Where it can go.** Like `case:`, it applies to the whole query: once, at the top level, never inside `( )` or an
+  `OR` branch. Unlike the others, it can take a minus: `-in:comments`.
+- **A match that crosses places**, such as `/retryCount\+\+; \/\/ retry/`, which starts in code and ends in a
+  comment, is in neither: `in:comments` and `in:code` skip it, and `-in:comments` keeps it.
+- **A regex across lines** counts when the whole match is in the place, such as two lines of one block comment.
+- **Plain text and Markdown** are people's writing, with no code to tell apart, so every `in:` keeps their matches.
+  A notebook's markdown cells are the same; its code cells are read by their language. A file in a language Spelunk
+  has no comment rules for (`.xml`, `.vue`) counts as code.
+- **File names and definitions.** A file's name is in no comment, so `in:` searches file text only. Definitions are
+  code: `symbol:` and `kind:` work with `in:code`, and with `in:comments` or `in:strings` a warning says they can find
+  nothing, as it does for `struct:` and `type:file`. Looking inside definitions works with any of them:
+  `kind:function content:TODO in:comments` finds the TODO comments inside functions.
+- **Excluded words follow it too.** `retry -budget in:code` leaves out only the files with `budget` in their code.
+- **Current files only**, at any revision `at:` names; a commit search says so, with a fix that removes `in:`.
+
+<!-- screen:comments-strings -->
+**Screen 57: Comments, quoted text or code: `in:comments`, `in:strings` and `in:code` keep each match by where it is; `-in:` leaves one place out** · Screen id `comments-strings` · milestone 2.1
+
+`retry` finds file names and 29 matches across code, comments, docstrings and quoted text. `retry in:comments` keeps
+the 9 in comments, docstrings and plain-text notes, the facets count only those, and a note offers the other 20. On a line with `retry` in its code
+and in its comment, only the comment's is marked, in the list and the preview, and Replace with `in:comments` changes
+5 matches instead of 11.
+
+<a href="images/mocks/CommentsStrings.png"><img src="images/mocks/CommentsStrings.png" alt="Mock 57: search only in comments, quoted text or code, Before and After" width="900"></a>
+
+<details><summary>The built panel</summary>
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/comments-strings.png" alt="Built panel for comments-strings: retry in:comments keeps the matches in comments, with a note for the rest" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/comments-strings-code.png" alt="Built panel for comments-strings: retry in:code marks retryCount but not the retry in its comment" width="900">
+
+<img src="https://raw.githubusercontent.com/cruisinme30/spelunk/main/docs/dev/proof/comments-strings-replace.png" alt="Built panel for comments-strings: Replace with in:comments changes only the matches in comments" width="900">
+
+</details>
+
+<!-- /screen -->
+
 ## Logic
 
 | Write | Means |

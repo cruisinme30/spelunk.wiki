@@ -43,6 +43,7 @@ operator, and its fix changes it to the full name: `s:Retry` becomes `symbol:Ret
 | [`ref:`](Definitions-and-Code-Shape#ref) | | A name, or a `"quoted name"`; returns the lines that use it as a whole word, without the lines that define it | `ref:RetryPolicy` | Files only |
 | [`content:`](Words-Regex-and-Logic#content) | | A word, a `"phrase"` or a `/regex/` matched in file text only, never in file names or commit messages | `content:retry` | Both |
 | [`struct:`](Definitions-and-Code-Shape#struct) | | A `"quoted template"`: code with `:[holes]`, matched by its shape in file text (see [Code by its shape](Definitions-and-Code-Shape#struct)) | `struct:"backoff(:[call], tries=:[n])"` | Files only |
+| [`in:`](Words-Regex-and-Logic#in) | | `comments`, `strings` or `code`: keeps only the matches inside comments (Python docstrings too), inside quoted text, or in code outside both; `-in:` leaves that place out. Plain text and Markdown always match | `in:comments retry` | Files only |
 | [`is:`](Files-and-Repos#is) | | `open` (open in an editor tab), `changed` (uncommitted: edited, added or staged), `test` (a test file), `generated` (written by a tool) or `vendored` (someone else's code, or a build's) | `RetryPolicy -is:generated -is:vendored` | Both (`test`, `generated`, `vendored`); files only (`open`, `changed`) |
 | [`owner:`](Files-and-Repos#owner) | | An owner in the repo's CODEOWNERS file: a team (`@acme/payments-core`, or `payments-core` alone), a person (`@jane` or `jane`) or an email, matched whole and ignoring case; or `none`, for files no line gives an owner | `owner:payments-core retry` | Files only |
 | [`excludes:`](Files-and-Repos#excludes) | | `yes` (leave out the files VS Code's `files.exclude` and `search.exclude` hide, the default) or `no` (show them too, marked excluded and last) | `excludes:no retry` | Both |
@@ -55,8 +56,8 @@ operator, and its fix changes it to the full name: `s:Retry` becomes `symbol:Ret
 | [`order:`](Results-and-Ranking#order) | | `best` (best match first, the default), `file:asc` or `file:desc` (by file path, A to Z or Z to A), or `recent:desc` or `recent:asc` (by when each file last changed, newest or oldest first) | `order:recent:desc retry` | Files only |
 | [`at:`](Commits-and-Time#at) | | A tag, branch or commit (`v1.0.0`, `main`, `3f9c2e1`, `HEAD~10`), or a time as `until:` takes it (`6m`, `2026-01-31`): the files as they were then (see [Past revisions](Commits-and-Time#at)) | `at:v1.0.0 retry_after` | Files only |
 
-`type:`, `case:`, `word:`, `match:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
-parentheses, `OR`, `-` and `NOT`.
+`type:`, `case:`, `word:`, `match:`, `in:`, `count:`, `order:` and `at:` apply to the whole query, so each may appear once, outside
+parentheses, `OR`, `-` and `NOT`; only `in:` may take a minus, as `-in:comments`.
 
 ## Files or commits
 
@@ -81,6 +82,8 @@ A query searches **either** current files **or** Git history, never both. `autho
 | Every call of `backoff`, however its arguments are laid out | `struct:"backoff(:[call], tries=:[n])"` |
 | Where `retry_after` was used in the v1.0.0 release, deleted files included | `at:v1.0.0 retry_after` |
 | TODOs in what you haven't committed yet | `is:changed TODO` |
+| Notes about retrying in comments and docstrings, not the code | `retry in:comments` |
+| Uses of `retry` in code, not in comments or messages | `retry in:code` |
 | Python files with "retry" in the name | `type:file language:python retry` |
 | Flaky-test fixes in the checkout repo | `message:"fix flaky" repo:web` |
 | Timeouts outside vendored code, either spelling | `(timeout OR time_out) -file:vendor/` |

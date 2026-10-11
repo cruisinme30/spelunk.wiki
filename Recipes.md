@@ -17,6 +17,8 @@ operator doing the work.
 | A file whose name you half remember | [Fuzzy names](Words-Regex-and-Logic#fuzzy-file-names): `match:fuzzy usrsvc` finds `UserService.ts` |
 | Python files with "retry" in the name | [`type:`](Commits-and-Time#type) `type:file language:python retry` |
 | Lines that mention retry, without the files named after it | [`content:`](Words-Regex-and-Logic#content) `content:retry` |
+| What the comments and docstrings say about retrying | [`in:`](Words-Regex-and-Logic#in) `retry in:comments` |
+| The error message users see, not the code around it | [`in:`](Words-Regex-and-Logic#in) `"budget spent" in:strings` |
 | Retries outside the tests | [`is:`](Files-and-Repos#is) `retry -is:test` |
 | Timeouts outside vendored code, either spelling | [Logic](Words-Regex-and-Logic#logic) `(timeout OR time_out) -file:vendor/` |
 

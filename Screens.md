@@ -1,4 +1,4 @@
-The 53 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
+The 55 design mocks from the [design canvas](https://claude.ai/artifact/GaBrpZJxgp9ZkJPKZqdq7F), grouped by the wiki page that documents each one. Tests cite them by screen id,
 e.g. `@covers screen:file-names-only` ([mocks.md](https://github.com/cruisinme30/spelunk/blob/main/docs/dev/mocks.md)).
 
 Each screen's block on that page shows the mock and, under **The built panel**, a screenshot of the real panel. Screens 16 and 18 are
@@ -25,6 +25,7 @@ How words, regexes, case and logic match.
 | 29 | [`case:smart` matches case when the query has a capital](Words-Regex-and-Logic#case) | `smart-case` | 1.1 | ✓ screenshot |
 | 33 | [`match:fuzzy` finds file names by their letters in order; without it, a note offers them](Words-Regex-and-Logic#fuzzy-file-names) | `fuzzy-file-names` | 2.1 | ✓ screenshot |
 | 39 | [Multiline regex: a regex with `\n` matches across lines, one result per match](Words-Regex-and-Logic#regexes-across-lines) | `multiline-regex` | 1.2 | ✓ screenshot |
+| 57 | [Comments, quoted text or code: `in:comments`, `in:strings` and `in:code` keep each match by where it is; `-in:` leaves one place out](Words-Regex-and-Logic#in) | `comments-strings` | 2.1 | ✓ screenshot |
 
 ## [[Files and repos|Files and Repos]]
 
