@@ -143,7 +143,7 @@ and `index.location` only in this machine's user settings.
 | Setting | Default | Does |
 | --- | --- | --- |
 | `spelunk.ask.provider` | `off` | Who turns a question ending in `?`, or one asked with the **Generate query** button, into a query: `off`, or `anthropic` (Claude; needs **Spelunk: Set Anthropic API Key**). Only the question goes to the provider, never your code ([how](Using-the-Panel#asking-in-plain-words)) |
-| `spelunk.ask.model` | `claude-opus-5-5` | The provider's model that writes the query; `claude-haiku-4-5` answers faster and costs less. **Spelunk: Choose Ask Model** lists the models your key can use and sets this |
+| `spelunk.ask.model` | `claude-opus-5-5` | The provider's model that writes the query; `claude-haiku-4-5` answers faster and costs less. The setting's **Choose from your Anthropic models** link (or **Spelunk: Choose Ask Model**) opens a list of the models your key can use, fetched from Anthropic, and sets this |
 | `spelunk.ask.effort` | `low` | How long the model thinks before writing the query: `low`, `medium`, `high` or `max`. Raise it when a question keeps becoming the wrong query. A level the model doesn't take becomes the nearest it does, and Claude 4.5 and older take none; the models list Anthropic gives says which |
 | `spelunk.ask.shareNames` | `true` | Send the repo names and the CODEOWNERS team names with the question, so a query can name them (`repo:web`, `owner:payments-core`). Off, the question goes alone |
 
